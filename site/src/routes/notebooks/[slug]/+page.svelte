@@ -41,6 +41,8 @@
 				</a>
 			{/if}
 		</div>
+		<!-- What this page is, before the notebook starts: quiet, as a note. -->
+		<p class="note">This is an embedded read-only copy with saved outputs.</p>
 	</header>
 
 	<!-- One grid with three widths on a shared center line: the reading column, a step out, and the schedule's
@@ -139,6 +141,18 @@
 		margin-top: 1.75rem;
 	}
 
+	/* A note on the page itself, under its ways out: the body's light weight, italic, in the quieter ink. */
+	.note {
+		margin: 1rem auto 0;
+		max-width: var(--measure);
+		font-size: 1rem;
+		font-style: italic;
+		font-weight: var(--body-weight);
+		line-height: 1.5;
+		color: var(--ink-soft);
+		text-wrap: balance;
+	}
+
 	/* Three widths on one center line, as Anthropic's, Notion's and Thinking Machines' articles step a few
 	   things out of the text: the reading column (700px) for text and code; a step out (840px) for tables,
 	   wide printouts and mid-sized figures; the schedule's width (960px) for big figures. Only figures and
@@ -213,27 +227,47 @@
 		display: none;
 	}
 
+	/* Sections and subsections in the one serif at two sizes, as Anthropic's articles (the designers: in the
+	   body's sans a subsection read as a bold sentence). Size and space tell them apart, with no rules; each
+	   has more room above than below, so it belongs to the text under it. The h4, rare, a run-in label in
+	   the body's sans. */
 	.md :global(h2) {
-		margin: 4rem 0 1.1rem;
+		margin: 4rem 0 1rem;
 		font-size: 2rem;
 		line-height: 1.15;
 		scroll-margin-top: 2rem;
 	}
 
 	.md :global(h3) {
-		margin: 1.25rem 0 0.75rem;
-		font-family: var(--font-body);
-		font-size: 1.125rem;
-		font-weight: 500;
-		line-height: 1.3;
+		margin: 2.5rem 0 0.5rem;
+		/* Forum has one weight, light at small sizes: 1.5rem holds its own beside the body, clearly under the
+		   sections' 2rem. */
+		font-size: 1.5rem;
+		line-height: 1.25;
 		scroll-margin-top: 2rem;
 	}
 
 	.md :global(h4) {
-		margin: 1rem 0 0.5rem;
+		margin: 1.75rem 0 0.25rem;
 		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	/* Phones: each a step smaller, and the room above three quarters as much. */
+	@media (max-width: 640px) {
+		.md :global(h2) {
+			margin-top: 3rem;
+			font-size: 1.75rem;
+		}
+		.md :global(h3) {
+			margin-top: 1.875rem;
+			font-size: 1.3125rem;
+		}
+		.md :global(h4) {
+			margin-top: 1.3rem;
+		}
 	}
 
 	.md :global(ul),
@@ -409,13 +443,11 @@
 		text-align: center;
 	}
 
-	/* At most a screen's worth tall (the graph drawings would fill one), never stretched. */
+	/* At the size the figures' rule gives it (notebook.ts: figureSize), narrower on a narrow screen. */
 	.out > img {
 		display: inline-block;
-		width: auto;
 		height: auto;
 		max-width: 100%;
-		max-height: 36rem;
 		vertical-align: top;
 	}
 

@@ -30,6 +30,25 @@ export function tierFor(w: number | undefined): Tier {
 	return w <= 840 ? 'wide' : 'content';
 }
 
+/**
+ * A figure's size on the page (the designers' rule, after Thinking Machines and Anthropic): two widths, so a
+ * notebook's figures read as a set and not as the four or five sizes their notebooks happened to give
+ * them. `w` is the width the notebook asks for; `real` the image's own pixels.
+ * - Under 480px: a small illustration, kept at its size (enlarged it only adds weight).
+ * - Up to 760px: the reading column, 700px, edge to edge with the code.
+ * - Wider: one step out, 840px, the most any figure takes.
+ * Never more than 1.25 of the image's own pixels per pixel (it stays sharp), nor taller than 36rem (a
+ * screen's worth). SVG and charts have no pixels to run out of.
+ */
+export function figureSize(w: number, real?: { width: number; height: number }): { width: number; height?: number; tier: Tier } {
+	let width = w < 480 ? w : w <= 760 ? 700 : 840;
+	if (real) {
+		width = Math.min(width, Math.round(real.width * 1.25), Math.round((576 * real.width) / real.height));
+		return { width, height: Math.round((width * real.height) / real.width), tier: width > 700 ? 'wide' : 'text' };
+	}
+	return { width, tier: width > 700 ? 'wide' : 'text' };
+}
+
 export type Output =
 	/** Printed text. `more` is what folds away behind "Show N more lines". */
 	| { t: 'text'; head: string; more?: string; tone?: 'quiet'; wrap?: boolean; tier: Tier }
@@ -148,7 +167,7 @@ function imageSize(buf: Buffer): { width: number; height: number } | undefined {
 /**
  * The notebook's own figures: served from the repo's figures/ folder (they are not all on main yet, and the
  * site then needs nothing from GitHub), at the width the notebook gives them, and stepping out of the text by
- * that width (as tierFor). A width in percent is a share of the reading column.
+ * the figures' rule (figureSize). A width in percent is a share of the reading column.
  */
 function figures(html: string, ctx: Ctx): string {
 	html = html.replace(/<img\b([^>]*?)\/?>/g, (tag, attrs: string) => {
@@ -168,14 +187,18 @@ function figures(html: string, ctx: Ctx): string {
 				size = imageSize(buf);
 			}
 		}
-		let w: number | undefined;
 		let style = '';
+		let dims = '';
+		let tier: Tier = 'text';
+		// A width in percent: a small illustration the notebook sized against its column, kept so.
 		if (wAttr?.endsWith('%')) style = `width: min(${(43.75 * parseFloat(wAttr)) / 100}rem, 100%)`;
-		else if (wAttr) w = Number(wAttr);
-		else w = size?.width ?? 840;
-		const tier = style ? 'text' : tierFor(w);
-		const h = w && size ? Math.round((w * size.height) / size.width) : undefined;
-		const dims = w ? ` width="${w}"${h ? ` height="${h}"` : ''}` : '';
+		else {
+			const raster = size && !/\.svg$/i.test(local?.[1] ?? src);
+			const fit = figureSize(wAttr ? Number(wAttr) : (size?.width ?? 840), raster ? size : undefined);
+			const h = fit.height ?? (size ? Math.round((fit.width * size.height) / size.width) : undefined);
+			dims = ` width="${fit.width}"${h ? ` height="${h}"` : ''}`;
+			tier = fit.tier;
+		}
 		return `<img data-tier="${tier}" src="${url}" alt="${alt}"${dims}${style ? ` style="${style}"` : ''} loading="lazy" decoding="async">`;
 	});
 	// A figure on its own line is a block at its tier; one inside a sentence stays where it is.
@@ -424,9 +447,11 @@ function build(file: string): { nb: RenderedNotebook; assets: Map<string, Asset>
 				hasCharts = true;
 				assets.set(`${name}.json`, { type: 'application/json', body: JSON.stringify(plotly) });
 				const lw = (plotly as { layout?: { width?: number } }).layout?.width;
-				outputs.push({ t: 'chart', data: `${name}.json`, ...pngFile, tier: lw ? tierFor(lw) : 'content' });
+				// A chart has no pixels to run out of: the column, or one step out when it is drawn wide or unsized.
+				outputs.push({ t: 'chart', data: `${name}.json`, ...pngFile, tier: lw ? figureSize(lw).tier : 'wide' });
 			} else if (pngFile) {
-				outputs.push({ t: 'img', ...pngFile, tier: tierFor(pngFile.width) });
+				const fit = figureSize(pngFile.width, pngFile);
+				outputs.push({ t: 'img', src: pngFile.src, width: fit.width, height: fit.height!, tier: fit.tier });
 			} else if (data['text/html']) {
 				const html = join(data['text/html'] as string[]);
 				// NDIF's job-status lines ("✓ [id] COMPLETED (3.5s)"): a record of the run, not a result.
