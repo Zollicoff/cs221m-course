@@ -171,6 +171,8 @@
 			max-content [arrow] minmax(1.5rem, 1fr) [end];
 		/* One gap between every two columns: label, title and each material are the same distance apart. */
 		column-gap: 2rem;
+		/* Where the materials go under the title: label, title and materials this far apart, letter to letter. */
+		--step: 0.75rem;
 	}
 	.weeks.dated {
 		grid-template-columns:
@@ -481,9 +483,7 @@
 		justify-self: end;
 		/* The quieter ink at rest, as every small icon; red on hover, as the materials. */
 		color: var(--ink-soft);
-		transition:
-			transform 160ms ease,
-			color 160ms ease;
+		transition: color 160ms ease;
 	}
 
 	/* Weeks away from the pointer (proximity.ts) lighten by color, not opacity, so the labels stay a red. */
@@ -503,7 +503,6 @@
 	.linked:has(.row-link:hover) .arrow,
 	.linked:has(.row-link:focus-visible) .arrow {
 		color: var(--cardinal);
-		transform: translateX(3px);
 	}
 
 	/* Too narrow for the materials' own columns beside the longest title on one line (about 59.5rem, all
@@ -522,6 +521,11 @@
 		.list {
 			padding-inline: 0;
 		}
+		/* Title and materials one even step apart, baseline to capitals: the title trimmed at its baseline
+		   (text-box; its top untrimmed, so it still lines up with the week and the label). */
+		.name {
+			text-box: trim-end alphabetic;
+		}
 		.mats {
 			grid-column: name;
 			grid-row: 2;
@@ -529,7 +533,7 @@
 			flex-wrap: wrap;
 			column-gap: 1.25rem;
 			row-gap: 0.5rem;
-			margin-top: 0.375rem;
+			margin-top: var(--step);
 		}
 		/* In a row under the title the gaps are smaller: the tail back in the word's width (taking back the
 		   button's own gap, so a plural's "s" stays against its word). */
@@ -564,6 +568,9 @@
 		.weeks.dated :is(.name, .list) {
 			padding-inline: 0;
 		}
+		:where(.weeks.dated) .name {
+			text-box: trim-end alphabetic;
+		}
 		.weeks.dated .mats {
 			grid-column: name;
 			grid-row: 2;
@@ -571,7 +578,7 @@
 			flex-wrap: wrap;
 			column-gap: 1.25rem;
 			row-gap: 0.5rem;
-			margin-top: 0.375rem;
+			margin-top: var(--step);
 		}
 		.weeks.dated .tail {
 			position: static;
@@ -623,8 +630,14 @@
 		.list {
 			flex-basis: 100%;
 		}
+		/* Label, title and materials one even step apart, letter to letter: each line trimmed to its capitals
+		   and baseline (text-box), so the step is the margin itself. */
+		.num,
 		.name {
-			margin-top: 0.15rem;
+			text-box: trim-both cap alphabetic;
+		}
+		.name {
+			margin-top: var(--step);
 			padding-inline: 0;
 		}
 		.list {
@@ -636,7 +649,7 @@
 			flex-wrap: wrap;
 			column-gap: 1.25rem;
 			row-gap: 0.5rem;
-			margin-top: 0.375rem;
+			margin-top: var(--step);
 			position: relative;
 			z-index: 1;
 		}
