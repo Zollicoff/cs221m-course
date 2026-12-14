@@ -11,6 +11,9 @@ export interface ContentsItem {
 	children?: ContentsItem[];
 	/** Name in the contents' label column, when the section has parts and its full label is too long there. */
 	short?: string;
+	/** A row under the row before it (a lecture's notebooks), which it lights up on hover as a section's
+	    part lights up its section. */
+	under?: boolean;
 }
 
 export interface ContentsGroup {
@@ -24,7 +27,7 @@ export interface ContentsGroup {
     a lecture has two, "Notebook 1" and "Notebook 2". */
 function notebookRows(lecture: Lecture): ContentsItem[] {
 	const pages = notebookPages.filter((p) => p.lecture === lecture);
-	return pages.map((p, i) => ({ href: p.href, label: pages.length > 1 ? `Notebook ${i + 1}` : 'Notebook' }));
+	return pages.map((p, i) => ({ href: p.href, label: pages.length > 1 ? `Notebook ${i + 1}` : 'Notebook', under: true }));
 }
 
 /** The page an href points at, without its #section. */

@@ -14,9 +14,9 @@ describe('contentsFor', () => {
 		expect(week2.items).toEqual([
 			{ href: '/week/2/materials', label: 'Materials' },
 			{ href: '/week/2/materials#lecture-3', label: 'Behavioral analysis and input attribution', tag: 'Lecture 3' },
-			{ href: '/notebooks/behavioral-analysis', label: 'Notebook' },
+			{ href: '/notebooks/behavioral-analysis', label: 'Notebook', under: true },
 			{ href: '/week/2/materials#lecture-4', label: 'Probes for decoding activations', tag: 'Lecture 4' },
-			{ href: '/notebooks/probes', label: 'Notebook' }
+			{ href: '/notebooks/probes', label: 'Notebook', under: true }
 		]);
 		// A lecture with two notebooks names each.
 		const week5 = contentsFor('self').find((g) => g.heading === 'Week 5: Lead-In')!;
@@ -55,9 +55,9 @@ describe('contentsFor', () => {
 		expect(groups.slice(-2).map((g) => g.href)).toEqual(['/closing', '/extras']);
 		expect(groups.at(-1)!.items).toEqual([
 			{ href: '/extras#topic-1', label: 'Pragmatic inference and Rational Speech Acts', tag: 'Topic 1' },
-			{ href: '/notebooks/rsa-pragmatics', label: 'Notebook' },
+			{ href: '/notebooks/rsa-pragmatics', label: 'Notebook', under: true },
 			{ href: '/extras#topic-2', label: 'Sparse autoencoders', tag: 'Topic 2' },
-			{ href: '/notebooks/sparse-autoencoders', label: 'Notebook' }
+			{ href: '/notebooks/sparse-autoencoders', label: 'Notebook', under: true }
 		]);
 	});
 	it('gives Logistics and the FAQ their parts in the Course archive view', () => {

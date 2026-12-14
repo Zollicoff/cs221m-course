@@ -8,7 +8,14 @@
 	import { href, sitePath } from '../paths';
 	import { proximity } from '../proximity';
 	/** A part of a section (Office hours under Logistics) keeps its section's label dark with it. */
-	const sectionOf = (el: HTMLElement) => (el.closest('.group')?.querySelector<HTMLElement>(':scope > .parent') ?? null);
+	const sectionOf = (el: HTMLElement): HTMLElement | null => {
+		const group = el.closest('.group')?.querySelector<HTMLElement>(':scope > .parent');
+		if (group) return group;
+		// A lecture's notebook: the lecture's row above it.
+		let li = el.closest('li[data-under]')?.previousElementSibling;
+		while (li?.hasAttribute('data-under')) li = li.previousElementSibling;
+		return li?.querySelector<HTMLElement>(':scope > .item') ?? null;
+	};
 	import { viewState } from '../view.svelte.ts';
 	import { animate } from '../trajectory/animate';
 	import ArrowGlyph from './ArrowGlyph.svelte';
@@ -356,7 +363,7 @@
 									</ul>
 								</li>
 							{:else}
-								<li>
+								<li data-under={item.under ? '' : undefined}>
 									<a
 										class="item"
 										href={href(item.href)}
