@@ -33,15 +33,20 @@
 	let count = $state<1 | 2 | 3>(3);
 
 	const done = $derived(intro.phase === 'done');
+	/** When the drawing looks finished (easeInOutCubic is about 99% drawn by then), the bars, buttons and
+	 *  page come in, so no still beat waits for the clock's end (Pentagram). */
+	const DRAW_MS = 2000; // IntroController's default draw time
+	const CHROME_AT = 1700;
+	const revealed = $derived(done || (started && intro.progress * DRAW_MS >= CHROME_AT));
 
 	// While the intro plays, the page below the hero stays hidden, so the plots have the screen to
 	// themselves; it fades in with the cue. (app.html marks a fresh homepage load before it paints.)
 	$effect(() => {
 		const root = document.documentElement;
-		if (started && !done) root.dataset.intro = 'playing';
+		if (started && !revealed) root.dataset.intro = 'playing';
 		else delete root.dataset.intro;
 		// The bars, held back on arrival (app.html), come in with the page.
-		if (done) delete root.dataset.entering;
+		if (revealed) delete root.dataset.entering;
 	});
 	let dragYaw = $state(0);
 	let dragPitch = $state(0);
@@ -58,9 +63,10 @@
 	// drawing ends, the top bar drops in, the navigator rises, and the buttons fade up together
 	// (CSS, on data-intro / data-entering). Each eases to a soft stop. Timed on the drawing's own clock, so
 	// the text keeps pace with the plots, and every step is finished by the time the drawing is.
-	const DRAW_MS = 2000; // IntroController's default draw time
-	const TITLE_AT = 1150;
-	const TITLE_MS = 590;
+	// One step every 0.3s, ending on the drawing's visual end: title 1100, lines 1400, bars and buttons
+	// 1700 (CHROME_AT).
+	const TITLE_AT = 1100;
+	const TITLE_MS = 600;
 	const DETAILS_AT = TITLE_AT + 300;
 	const DETAILS_MS = DRAW_MS - DETAILS_AT;
 	function rise(at: number, ms: number, dist: string): string | undefined {
@@ -466,10 +472,10 @@
 	let cueArmed = $state(false);
 	/** The hero buttons' intro state (styled below). */
 	const cueClass = $derived(
-		['cue', started && done && 'fade', started && !done && 'pending', (started || done) && !cueArmed && 'unarmed'].filter(Boolean).join(' ')
+		['cue', started && revealed && 'fade', started && !revealed && 'pending', (started || revealed) && !cueArmed && 'unarmed'].filter(Boolean).join(' ')
 	);
 	$effect(() => {
-		if (!done) {
+		if (!revealed) {
 			cueArmed = false;
 			return;
 		}
@@ -479,7 +485,7 @@
 
 	// While the intro plays, hold the page still; any input fast-forwards it.
 	$effect(() => {
-		if (!started || done) return;
+		if (!started || revealed) return;
 		const root = document.documentElement;
 		const prev = root.style.overflow;
 		root.style.overflow = 'hidden';
@@ -536,7 +542,7 @@
 	<div class="foot">
 		<!-- Always laid out so the plots do not shift when the cue appears after the intro. One button, Begin,
 		     which starts the course (Rhea: a Details button to scroll down was one too many). -->
-		<PillLink bind:el={cueEl} class={cueClass} href={href('/week/1')} tabindex={started && !done ? -1 : 0}>Begin</PillLink>
+		<PillLink bind:el={cueEl} class={cueClass} href={href('/week/1')} tabindex={started && !revealed ? -1 : 0}>Begin</PillLink>
 	</div>
 </section>
 

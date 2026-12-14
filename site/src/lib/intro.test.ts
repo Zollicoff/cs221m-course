@@ -67,8 +67,8 @@ describe('shouldPlayIntro', () => {
 		expect(shouldPlayIntro({ ...base, type: 'enter', fromPath: null })).toBe(true);
 	});
 
-	it('plays when arriving from another route', () => {
-		expect(shouldPlayIntro(base)).toBe(true);
+	it('does not play when coming back by a link', () => {
+		expect(shouldPlayIntro(base)).toBe(false);
 	});
 
 	it('does not play for a hash link on the page itself', () => {

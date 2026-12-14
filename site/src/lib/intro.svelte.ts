@@ -13,13 +13,14 @@ interface ArrivalInfo {
 }
 
 /**
- * Whether the homepage intro should play for this arrival: on load, or when coming from another route, as
- * the week pages draw in. Never for reduced motion, a hash target, Back/Forward, or in-page navigation
- * while already on the page.
+ * Whether the homepage intro should play for this arrival: only on a fresh load (opening the site, a
+ * refresh, or the logo on the homepage, which reloads it). Coming back by a link shows the plots drawn,
+ * with the page there at once: the intro holds the page back, and the schedule is what a reader returns
+ * for. Never for reduced motion or a hash target.
  */
-export function shouldPlayIntro({ type, fromPath, toPath, hash, reduced }: ArrivalInfo): boolean {
+export function shouldPlayIntro({ type, fromPath, hash, reduced }: ArrivalInfo): boolean {
 	if (reduced || hash !== '' || type === 'popstate') return false;
-	return fromPath === null || fromPath !== toPath;
+	return type === 'enter' && fromPath === null;
 }
 
 interface IntroOptions {
