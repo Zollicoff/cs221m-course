@@ -93,7 +93,9 @@
 		align-items: center;
 		justify-content: flex-start;
 		gap: 0.9rem;
-		padding: 0.5rem var(--gutter);
+		/* Notion's bar: 4rem (64px), the logo centered in it. */
+		height: 4rem;
+		padding: 0 var(--gutter);
 	}
 
 	/* In the label type of the buttons and "CS 221M": the steps above in soft ink, the page you are on in

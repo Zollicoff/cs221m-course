@@ -11,15 +11,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	/* A notebook's sections and their parts as a quiet rail on the window's left edge, as on Anthropic's
-	   articles: an arrow for each (a part's shorter), the one you are in longer and in the logo's colors. Pointing at an arrow names its section in
+	/* A notebook's sections as a quiet rail on the window's left edge, as on Anthropic's articles: a small
+	   trajectory arrow for each, the one you are in longer and in the logo's colors. Pointing at an arrow names its section in
 	   a small white pill beside it. Desktop only: phones keep the navigator's sheet. */
-	let { sections }: { sections: { id: string; label: string; level: 2 | 3 }[] } = $props();
-
-	// Parts too, unless that makes the rail taller than a laptop screen can hold (more than 24 arrows, about
-	// 28rem): then the sections alone.
-	const MOST = 24;
-	const rows = $derived(sections.length > MOST ? sections.filter((s) => s.level === 2) : sections);
+	let { sections }: { sections: { id: string; label: string }[] } = $props();
 
 	let active: string | null = $state(null);
 	const uid = $props.id();
@@ -35,7 +30,7 @@
 				const line = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
 				const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
 				let found: string | null = null;
-				for (const s of rows) {
+				for (const s of sections) {
 					const top = document.getElementById(s.id)?.getBoundingClientRect().top;
 					if (top !== undefined && (top <= line || (atEnd && top < innerHeight))) found = s.id;
 				}
@@ -53,13 +48,13 @@
 	});
 </script>
 
-{#if rows.length > 1}
+{#if sections.length > 1}
 	<nav class="toc" aria-label="Sections">
 		<ol>
-			{#each rows as s, i (s.id)}
+			{#each sections as s, i (s.id)}
 				{@const g = GLYPHS[i % GLYPHS.length]}
 				<li>
-					<a href={`#${s.id}`} class:part={s.level === 3} aria-current={active === s.id ? 'location' : undefined} aria-label={s.label}>
+					<a href={`#${s.id}`} aria-current={active === s.id ? 'location' : undefined} aria-label={s.label}>
 						<svg class="arrow" viewBox={`0 0 ${g.width} ${g.height}`} aria-hidden="true" focusable="false">
 							<defs>
 								<linearGradient id={`t-${uid}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={g.width} y2="0">
@@ -68,9 +63,8 @@
 									<stop offset="1" stop-color="#c4652d" />
 								</linearGradient>
 							</defs>
-							<path class="body" d={g.body} style:--hot={`url(#t-${uid}-${i})`} />
-							<path class="head" d={g.head} />
-							<circle class="tail" cx={g.tail[0]} cy={g.tail[1]} r="1.7" />
+							<path class="body" d={g.body} fill="none" stroke="rgba(26,26,26,0.5)" stroke-width="1.6" stroke-linecap="round" style:--hot={`url(#t-${uid}-${i})`} />
+							<path class="head" d={g.head} fill="none" stroke="rgba(26,26,26,0.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
 						<span class="name" aria-hidden="true">{s.label}</span>
 					</a>
@@ -109,7 +103,7 @@
 		display: flex;
 		align-items: center;
 		width: max-content;
-		height: 1.15rem;
+		height: 1.5rem;
 		padding-left: 0.6rem;
 		text-decoration: none;
 	}
@@ -132,21 +126,8 @@
 		transition: stroke 150ms ease;
 	}
 
-	/* The start dot only on the arrow you are in or pointing at, so at rest the rail reads as paths. */
-	.tail {
-		fill: transparent;
-	}
-
-	.part .arrow {
-		width: 1.1rem;
-	}
-
 	a[aria-current='location'] .arrow {
 		width: 2.1rem;
-	}
-
-	a.part[aria-current='location'] .arrow {
-		width: 1.6rem;
 	}
 
 	a[aria-current='location'] .body,
@@ -161,11 +142,6 @@
 		stroke: #c4652d;
 	}
 
-	a[aria-current='location'] .tail,
-	a:hover .tail,
-	a:focus-visible .tail {
-		fill: var(--ink);
-	}
 
 	/* The section's name, only for the arrow you point at: a small white pill in the navigator's outline and
 	   shadow, fading in beside it (Anthropic's is dark; this site's chrome is white). */
