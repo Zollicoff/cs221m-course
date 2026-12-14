@@ -23,7 +23,6 @@
 </svelte:head>
 
 <TopBar {storyId} />
-<NotebookToc sections={nb.sections} />
 
 <main>
 	<!-- As a week's lead-in: the name, then the line that places it ("Lecture 3 Title" there, "Lecture 4
@@ -46,7 +45,10 @@
 
 	<!-- One grid with three widths on a shared center line: the reading column, a step out, and the schedule's
 	     width. Text cells and code cells are rows of it (subgrid), so each thing in them takes its own width. -->
-	<div class="nb" data-toc-end>
+	<!-- The section rail rides in the notebook's own box, so it holds while you read and leaves with its end. -->
+	<div class="shell">
+	<NotebookToc sections={nb.sections} />
+	<div class="nb">
 		{#each nb.blocks as block, i (i)}
 			{#if block.t === 'md'}
 				<div class="md">{@html block.html}</div>
@@ -90,6 +92,7 @@
 				</div>
 			{/if}
 		{/each}
+	</div>
 	</div>
 
 	<NextStep />

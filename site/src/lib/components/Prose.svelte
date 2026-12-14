@@ -37,7 +37,7 @@
 
 	.prose :global(hr) {
 		border: 0;
-		border-top: 1px solid rgba(26, 26, 26, 0.15);
+		border-top: 1px solid var(--outline);
 		margin: 2.5rem 0;
 	}
 

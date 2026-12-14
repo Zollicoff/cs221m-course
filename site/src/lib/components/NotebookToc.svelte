@@ -2,7 +2,7 @@
 	import { arrowGlyph, bestSpan } from '../trajectory/arrow';
 
 	/* One small trajectory arrow per section, each the straightest stretch of a different story (none of them
-	   the navigator's or the homepage's), so the rail reads as a family of paths, not a ruler. Chosen once
+	   the navigator's two), so the rail reads as a family of paths, not a ruler. Chosen once
 	   from the stories that move forward most steadily. */
 	const STORIES = ['1469084', '1808033', '1596061', '942571', '1670970', '1692290', '748017', '539105'];
 	const GLYPHS = STORIES.map((id) => arrowGlyph(id, { tame: 0, span: bestSpan(id) }));
@@ -18,11 +18,6 @@
 
 	let active: string | null = $state(null);
 	const uid = $props.id();
-	/* How far the rail has been carried up by the end of the notebook: it stays put while you read, and once
-	   the notebook's last block rises past it, it leaves with the text, ahead of the buttons and the footer
-	   (as Thinking Machines' contents do). */
-	let lift = $state(0);
-	let rail: HTMLElement | undefined = $state();
 
 	onMount(() => {
 		let frame = 0;
@@ -40,8 +35,6 @@
 					if (top !== undefined && (top <= line || (atEnd && top < innerHeight))) found = s.id;
 				}
 				active = found;
-				const end = document.querySelector('[data-toc-end]')?.getBoundingClientRect().bottom;
-				if (rail && end !== undefined) lift = Math.max(0, innerHeight / 2 + rail.offsetHeight / 2 - end);
 			});
 		};
 		spy();
@@ -56,7 +49,7 @@
 </script>
 
 {#if sections.length > 1}
-	<nav class="toc" aria-label="Sections" bind:this={rail} style:--lift={`${lift}px`}>
+	<nav class="toc" aria-label="Sections">
 		<ol>
 			{#each sections as s, i (s.id)}
 				{@const g = GLYPHS[i % GLYPHS.length]}
@@ -88,14 +81,21 @@
 
 	/* Only where the window leaves room beside the widest figures (960px plus the rail on each side), and
 	   with a pointer to point with. */
+	/* Sticky inside the notebook, as Thinking Machines' contents are: the browser holds it at mid-screen while
+	   the notebook scrolls past and lets it go with the notebook's end, so it moves with the page itself.
+	   It takes no room (no height; its arrows hang from its middle). */
 	@media (hover: hover) and (pointer: fine) and (min-width: 68rem) {
 		.toc {
 			display: block;
-			position: fixed;
-			left: 0;
+			position: sticky;
 			top: 50%;
-			transform: translateY(calc(-50% - var(--lift, 0px)));
 			z-index: 15;
+			width: max-content;
+			height: 0;
+		}
+
+		.toc ol {
+			transform: translateY(-50%);
 		}
 	}
 
