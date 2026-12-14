@@ -7,11 +7,11 @@
 	import { storyPoints, tallestIn, plotCeiling, turnExtent, fitTurn as fit, fitPlot, PITCH } from '../trajectory/scene';
 	import { touchScreen } from '../screen';
 	import { tick, untrack } from 'svelte';
-	import { animate, easeInOutCubic, prefersReducedMotion } from '../trajectory/animate';
+	import { animate, cubicBezier, easeInOutCubic, prefersReducedMotion } from '../trajectory/animate';
 	import { pathGradients } from '../trajectory/palette';
 	import { homeStoryIds } from '../course';
 	import { viewState } from '../view.svelte.ts';
-	import { IntroController, shouldPlayIntro } from '../intro.svelte.ts';
+	import { INTRO_SEEN_KEY, IntroController, shouldPlayIntro } from '../intro.svelte.ts';
 	import stanfordLogo from '../../../../images/stanford_logo.png';
 	import goodfireLogo from '../../../../images/goodfire_logo.PNG';
 
@@ -21,7 +21,7 @@
 	const DRAG_PITCH = 0.006;
 	const MAX_PITCH = 0.6;
 	const SCROLL_DELAY_MS = 1800;
-	const SCROLL_MS = 2200;
+	const SCROLL_MS = 1200;
 
 	const intro = new IntroController({ onComplete: () => scheduleAutoScroll() });
 	const gradients = pathGradients.slice(0, 3);
@@ -46,9 +46,11 @@
 	let dragYaw = $state(0);
 	let dragPitch = $state(0);
 	let dragging = $state(false);
-	const yaw = $derived(intro.spin * 2 * Math.PI + dragYaw);
+	const yaw = $derived(dragYaw);
 	const pitch = $derived(dragPitch);
-	const draw = $derived(1 - Math.pow(1 - intro.progress, 2));
+	// No spin: the plots draw in on their slow turn alone, quick at first and settling gently.
+	const drawEase = cubicBezier(0.25, 0, 0.1, 1);
+	const draw = $derived(drawEase(intro.progress));
 
 	// The opening, after the Anthropic system-card page (traced frame by frame), one step about every third
 	// of a second: the plots draw on their own first; then the title rises into place; then the lines around
@@ -56,10 +58,10 @@
 	// drawing ends, the top bar drops in, the navigator rises, and the buttons fade up together
 	// (CSS, on data-intro / data-entering). Each eases to a soft stop. Timed on the drawing's own clock, so
 	// the text keeps pace with the plots, and every step is finished by the time the drawing is.
-	const DRAW_MS = 2200; // IntroController's default draw time
-	const TITLE_AT = 1350;
-	const TITLE_MS = 650;
-	const DETAILS_AT = TITLE_AT + 330;
+	const DRAW_MS = 1600; // IntroController's default draw time
+	const TITLE_AT = 900;
+	const TITLE_MS = 470;
+	const DETAILS_AT = TITLE_AT + 240;
 	const DETAILS_MS = DRAW_MS - DETAILS_AT;
 	function rise(at: number, ms: number, dist: string): string | undefined {
 		if (!started || done) return undefined;
@@ -149,6 +151,13 @@
 	// Play on every arrival (load, reload, coming from another route). Hero is remounted per arrival,
 	// so the controller is fresh; in-page hash navigation leaves it alone.
 	let arrived = false;
+	function introSeen(): boolean {
+		try {
+			return sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
+		} catch {
+			return false;
+		}
+	}
 	afterNavigate(({ type, from, to }) => {
 		if (arrived) return;
 		arrived = true;
@@ -157,7 +166,8 @@
 			fromPath: from ? from.url.pathname : null,
 			toPath: to ? to.url.pathname : location.pathname,
 			hash: location.hash,
-			reduced: prefersReducedMotion()
+			reduced: prefersReducedMotion(),
+			seen: introSeen()
 		});
 		// A reload that lands partway down the page (SvelteKit restores the reader's place before this runs)
 		// skips the intro and shows the page at once, with no fade, as most sites do: playing it would hold
@@ -165,6 +175,9 @@
 		const midPage = window.scrollY > 0;
 		if (play && !midPage) {
 			started = true;
+			try {
+				sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+			} catch {}
 			intro.start();
 		} else {
 			// Usually already marked by app.html; the layout clears it once the page has settled.

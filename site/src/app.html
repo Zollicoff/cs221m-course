@@ -38,7 +38,12 @@
 					landed = landedY > 0;
 				} catch (e) {}
 				if (landed) document.documentElement.dataset.landed = '';
-				var still = !location.hash && !landed && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+				// Once a visit: after the first time in a session the homepage shows drawn, with no intro.
+				var seen = false;
+				try {
+					seen = sessionStorage.getItem('cs221m-intro-seen') === '1';
+				} catch (e) {}
+				var still = !location.hash && !landed && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 				if (here === home && still) {
 					document.documentElement.dataset.intro = 'playing';
 					setTimeout(function () {
