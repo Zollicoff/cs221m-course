@@ -89,7 +89,7 @@
 					{#if lec.notebooks.length || lec.slides || lec.readings.length}
 						<span class="mats">
 							{#if lec.notebooks.length > 1}
-								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`, 'nb long')}
+								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`, 'nb')}
 							{:else if lec.notebooks.length}
 								{@render doc('Notebook', href(`/notebooks/${notebookSlug(lec.notebooks[0].file)}`), `Notebook for ${lec.title}`, false, 'nb')}
 							{/if}
@@ -111,9 +111,7 @@
 {/snippet}
 
 <div class="schedule">
-	<ol class="weeks" class:dated={shown.showDates} use:proximity={'.weeks > li:not(.head)'}>
-		<!-- Names the columns, as the old site's table did, quietly: the titles, and the materials together. -->
-		<li class="head" aria-hidden="true"><span class="h-name">Lesson</span><span class="h-mats">Materials</span></li>
+	<ol class="weeks" class:dated={shown.showDates} use:proximity={'.weeks > li'}>
 		{#each weeks as week (week.n)}
 			<li>{@render linkedWeek(`Week ${week.n}`, href(`/week/${week.n}`), week.lectures, true)}</li>
 		{/each}
@@ -165,14 +163,14 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns:
-			[week] 7.5rem [num] max-content [name] minmax(0, max-content) [nb] max-content [sl] max-content [rd]
+			[week] 6.5rem [num] max-content [name] minmax(0, max-content) [nb] max-content [sl] max-content [rd]
 			max-content [arrow] minmax(1.5rem, 1fr) [end];
 		/* One gap between every two columns: label, title and each material are the same distance apart. */
 		column-gap: 2rem;
 	}
 	.weeks.dated {
 		grid-template-columns:
-			[week] 7.5rem [date] max-content [num] max-content [name] minmax(0, max-content) [nb] max-content [sl]
+			[week] 6.5rem [date] max-content [num] max-content [name] minmax(0, max-content) [nb] max-content [sl]
 			max-content [rd] max-content [arrow] minmax(1.5rem, 1fr) [end];
 	}
 
@@ -186,25 +184,6 @@
 	.weeks > li,
 	.row {
 		grid-column: 1 / -1;
-	}
-
-	/* The columns' names, in the materials' type, a step quieter: over the titles, and over the three
-	   materials together. The divider under it is the one between weeks (below). */
-	.head {
-		padding-bottom: 0.875rem;
-		font-family: var(--font-label);
-		font-size: 0.75rem;
-		font-weight: var(--label-regular);
-		text-transform: uppercase;
-		letter-spacing: var(--label-tracking);
-		line-height: 1;
-		color: var(--rest);
-	}
-	.h-name {
-		grid-column: name;
-	}
-	.h-mats {
-		grid-column: nb / arrow;
 	}
 
 	/* Dividers only between weeks, none above the first or below the last (the site's rule: no line at
@@ -361,12 +340,7 @@
 		grid-column: rd;
 	}
 
-	/* A longer word never widens its own column (which would open a wider gap on every other line):
-	   "Notebooks" runs a little into the gap after the notebook column, a guest week's project description
-	   across all three. */
-	.mat.nb.long {
-		grid-column: nb;
-	}
+	/* A guest week's project description, across all three. */
 	.mat.doc {
 		grid-column: nb / arrow;
 	}
@@ -381,9 +355,9 @@
 		z-index: 1;
 	}
 	/* These and a guest lecture's Slides (its outbound icon makes it longer than every other Slides) are
-	   left out of their columns' widths, so every column is as wide as its one word and the gaps between
-	   them are equal. */
-	.mat.nb.long,
+	   left out of their columns' widths: they show only in the archive, where the materials sit under the
+	   titles, and every column is as wide as its longest word ("Notebooks" and its chevron included), so
+	   the gap after each is the same. */
 	.mat.doc,
 	.mat.guest {
 		contain: inline-size;
@@ -517,12 +491,12 @@
 	   the schedule's own width, so it holds at any window or text size. */
 	@container schedule (max-width: 59.5rem) {
 		.weeks {
-			grid-template-columns: [week] 7.5rem [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+			grid-template-columns: [week] 6.5rem [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
 			column-gap: 2rem;
 		}
 		.weeks.dated {
 			grid-template-columns:
-				[week] 7.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+				[week] 6.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
 		}
 		.name,
 		.list {
@@ -540,7 +514,6 @@
 		.mat.nb,
 		.mat.sl,
 		.mat.rd,
-		.mat.nb.long,
 		.mat.doc {
 			grid-column: auto;
 			grid-row: auto;
@@ -549,8 +522,7 @@
 		}
 		.list {
 			grid-column: name;
-		}		.head,
-		.none {
+		}		.none {
 			display: none;
 		}
 	}
@@ -560,7 +532,7 @@
 	@container schedule (max-width: 66rem) {
 		.weeks.dated {
 			grid-template-columns:
-				[week] 7.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+				[week] 6.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
 			column-gap: 2rem;
 		}
 		.weeks.dated :is(.name, .list) {
@@ -583,7 +555,7 @@
 		}
 		.weeks.dated .list {
 			grid-column: name;
-		}		.weeks.dated :is(.head, .none) {
+		}		.weeks.dated .none {
 			display: none;
 		}
 	}
