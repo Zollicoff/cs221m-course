@@ -18,6 +18,11 @@
 
 	let active: string | null = $state(null);
 	const uid = $props.id();
+	/* How far the rail has been carried up by the end of the notebook: it stays put while you read, and once
+	   the notebook's last block rises past it, it leaves with the text, ahead of the buttons and the footer
+	   (as Thinking Machines' contents do). */
+	let lift = $state(0);
+	let rail: HTMLElement | undefined = $state();
 
 	onMount(() => {
 		let frame = 0;
@@ -35,6 +40,8 @@
 					if (top !== undefined && (top <= line || (atEnd && top < innerHeight))) found = s.id;
 				}
 				active = found;
+				const end = document.querySelector('[data-toc-end]')?.getBoundingClientRect().bottom;
+				if (rail && end !== undefined) lift = Math.max(0, innerHeight / 2 + rail.offsetHeight / 2 - end);
 			});
 		};
 		spy();
@@ -49,7 +56,7 @@
 </script>
 
 {#if sections.length > 1}
-	<nav class="toc" aria-label="Sections">
+	<nav class="toc" aria-label="Sections" bind:this={rail} style:--lift={`${lift}px`}>
 		<ol>
 			{#each sections as s, i (s.id)}
 				{@const g = GLYPHS[i % GLYPHS.length]}
@@ -87,7 +94,7 @@
 			position: fixed;
 			left: 0;
 			top: 50%;
-			transform: translateY(-50%);
+			transform: translateY(calc(-50% - var(--lift, 0px)));
 			z-index: 15;
 		}
 	}
@@ -119,7 +126,7 @@
 
 	.arrow path {
 		fill: none;
-		stroke: rgba(26, 26, 26, 0.5);
+		stroke: var(--rest);
 		stroke-width: 1.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -143,21 +150,21 @@
 	}
 
 
-	/* The section's name, only for the arrow you point at: a small white pill in the navigator's outline and
-	   shadow, fading in beside it (Anthropic's is dark; this site's chrome is white). */
+	/* The section's name, only for the arrow you point at: a small white pill in the navigator's type,
+	   outline and shadow, fading in beside it (Anthropic's is dark; this site's chrome is white). */
 	.name {
 		position: absolute;
 		left: 100%;
 		top: 50%;
 		margin-left: 0.5rem;
 		transform: translate(-0.25rem, -50%);
-		padding: 0.2rem 0.75rem;
+		padding: 0.25rem 0.85rem;
 		border-radius: 999px;
 		background: var(--bg);
 		box-shadow: var(--chrome-shadow);
 		color: var(--ink);
 		font-family: var(--font-body);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		font-weight: var(--ui-weight);
 		line-height: 1.25rem;
 		white-space: nowrap;

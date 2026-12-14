@@ -135,12 +135,12 @@
 	.crumbs [aria-current='page'] {
 		color: var(--ink);
 	}
-	/* One size everywhere and always (Rhea: the smaller one): the logo at three quarters, centered in the
-	   bar. Scaled, not resized, so the drawing is not redrawn; the margin gives back the quarter it
+	/* One size everywhere and always (Rhea: the smaller one): the logo at seven eighths (3.5rem), centered
+	   in the bar. Scaled, not resized, so the drawing is not redrawn; the margin gives back the eighth it
 	   no longer fills. Once the page has moved, the bar is a plain white band, so text passes under it. */
 	.topbar :global(.logo) {
-		scale: 0.75;
-		margin: -0.5rem;
+		scale: 0.875;
+		margin: -0.25rem;
 	}
 	.topbar.pinned {
 		background: var(--bg);

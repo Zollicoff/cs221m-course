@@ -46,7 +46,7 @@
 
 	<!-- One grid with three widths on a shared center line: the reading column, a step out, and the schedule's
 	     width. Text cells and code cells are rows of it (subgrid), so each thing in them takes its own width. -->
-	<div class="nb">
+	<div class="nb" data-toc-end>
 		{#each nb.blocks as block, i (i)}
 			{#if block.t === 'md'}
 				<div class="md">{@html block.html}</div>
