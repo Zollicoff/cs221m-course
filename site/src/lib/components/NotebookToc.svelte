@@ -63,8 +63,8 @@
 									<stop offset="1" stop-color="#c4652d" />
 								</linearGradient>
 							</defs>
-							<path class="body" d={g.body} fill="none" stroke="rgba(26,26,26,0.5)" stroke-width="1.6" stroke-linecap="round" style:--hot={`url(#t-${uid}-${i})`} />
-							<path class="head" d={g.head} fill="none" stroke="rgba(26,26,26,0.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+							<path class="body" d={g.body} style:--hot={`url(#t-${uid}-${i})`} />
+							<path class="head" d={g.head} />
 						</svg>
 						<span class="name" aria-hidden="true">{s.label}</span>
 					</a>

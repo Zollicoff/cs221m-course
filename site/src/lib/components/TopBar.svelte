@@ -93,8 +93,8 @@
 		align-items: center;
 		justify-content: flex-start;
 		gap: 0.9rem;
-		/* Notion's bar: 4rem (64px), the logo centered in it. */
-		height: 4rem;
+		/* Anthropic's bar: 5.25rem (84px) on every screen, the logo centered in it. */
+		height: 5.25rem;
 		padding: 0 var(--gutter);
 	}
 
