@@ -203,10 +203,8 @@
 	.h-name {
 		grid-column: name;
 	}
-	/* Centered over the three materials, as each is centered in its column. */
 	.h-mats {
 		grid-column: nb / arrow;
-		text-align: center;
 	}
 
 	/* Dividers only between weeks, none above the first or below the last (the site's rule: no line at
@@ -364,23 +362,22 @@
 	}
 
 	/* A longer word never widens its own column (which would open a wider gap on every other line):
-	   "Notebooks" runs a little into the gaps either side of the notebook column, a guest week's project
-	   description across all three. */
+	   "Notebooks" runs a little into the gap after the notebook column, a guest week's project description
+	   across all three. */
 	.mat.nb.long {
 		grid-column: nb;
 	}
 	.mat.doc {
 		grid-column: nb / arrow;
 	}
-	/* Each centered in its column: the columns are short words of different lengths, and centered they
-	   read as columns (and a dash sits in the middle of an empty one). Week, label and title, the text one
-	   reads down, keep their left edges. */
+	/* Each on its column's left edge, as everything else in the schedule; only the dash of an empty one is
+	   centered in it (above). */
 	.mat.nb,
 	.mat.sl,
 	.mat.rd,
 	.mat.doc {
 		grid-row: 1;
-		justify-self: center;
+		justify-self: start;
 		z-index: 1;
 	}
 	/* These and a guest lecture's Slides (its outbound icon makes it longer than every other Slides) are
@@ -390,10 +387,9 @@
 	.mat.doc,
 	.mat.guest {
 		contain: inline-size;
-		/* Its box is its column, as its own width no longer counts; its word centered on it, running over
-		   both sides into the gaps. */
+		/* Its box is its column, as its own width no longer counts; its word starts on the column's edge and
+		   runs on into the gap after it. */
 		justify-self: stretch;
-		justify-content: center;
 	}
 
 	.mat {

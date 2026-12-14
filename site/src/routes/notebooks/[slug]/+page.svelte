@@ -31,7 +31,7 @@
 		<h1>{nb.title ?? page.title}</h1>
 		<p class="place"><span class="num">{lectureLabel(page.lecture)}</span> Notebook{page.label.match(/ \d+$/)?.[0] ?? ''}</p>
 		<!-- What this page is, before its ways out: quiet, as a note. -->
-		<p class="note">This is an embedded read-only copy with saved outputs.</p>
+		<p class="note">This is an embedded, read-only copy with saved outputs.</p>
 		<div class="buttons">
 			<a class="btn-quiet" href={colabUrl(page.file)} target="_blank" rel="noopener">
 				<span class="label">Open in Colab</span>
