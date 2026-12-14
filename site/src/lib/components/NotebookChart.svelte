@@ -16,6 +16,8 @@
 	/** The size the notebook drew the chart at, when it set one; the chart is drawn at that size and scaled. */
 	let native = $state<{ w: number; h: number } | null>(null);
 	let room = $state(0);
+	/** A chart with a fixed shape (equal axes: a heatmap's square cells), drawn at its own proportions. */
+	let fit = $state<number | null>(null);
 	const scale = $derived(native ? Math.min(1, room / native.w) : 1);
 
 	$effect(() => {
@@ -61,7 +63,16 @@
 								? Math.round((room * height) / width)
 								: (own.height ?? 450)
 					);
-					await Plotly.newPlot(box, fig.data, { ...own, ...style, width: undefined, autosize: true, height: h }, { displayModeBar: false, responsive: true, scrollZoom: false, staticPlot: !fine });
+					// Equal axes keep the plot square however wide the chart is drawn, so stretched to the column it
+					// sits mid-plot with its color scale pushed out to the far edge, the whole off center. Those keep
+					// the notebook's proportions at that height, centered.
+					const fixed = Object.keys(own).some((k) => /^[xy]axis\d*$/.test(k) && own[k]?.scaleanchor);
+					if (fixed && own.width && own.height) {
+						fit = Math.min(room, Math.round((h * own.width) / own.height));
+						await Plotly.newPlot(box, fig.data, { ...own, ...style, autosize: false, width: fit, height: h }, { displayModeBar: false, scrollZoom: false, staticPlot: !fine });
+					} else {
+						await Plotly.newPlot(box, fig.data, { ...own, ...style, width: undefined, autosize: true, height: h }, { displayModeBar: false, responsive: true, scrollZoom: false, staticPlot: !fine });
+					}
 				}
 				live = true;
 			},
@@ -83,7 +94,7 @@
 	<div
 		class="frame"
 		bind:this={frame}
-		style:width={native ? `${native.w * scale}px` : undefined}
+		style:width={native ? `${native.w * scale}px` : fit ? `${fit}px` : undefined}
 		style:height={native ? `${native.h * scale}px` : undefined}
 	>
 		<div class="plot" bind:this={box} style:transform={native && scale < 1 ? `scale(${scale})` : undefined}></div>
