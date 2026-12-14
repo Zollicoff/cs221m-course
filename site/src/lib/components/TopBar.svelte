@@ -93,8 +93,9 @@
 		align-items: center;
 		justify-content: flex-start;
 		gap: 0.9rem;
-		/* Anthropic's bar: 5.25rem (84px) on every screen, the logo centered in it. */
-		height: 5.25rem;
+		/* A little shorter than Anthropic's 5.25rem (Rhea): the 3.5rem logo centered with 0.625rem above and
+		   below, on every screen. */
+		height: 4.75rem;
 		padding: 0 var(--gutter);
 	}
 
