@@ -1,6 +1,9 @@
 <script lang="ts">
 	import TrajectoryLogo from './TrajectoryLogo.svelte';
 	import { logo } from '../logo.svelte';
+	import { page } from '$app/state';
+	import { crumbsFor } from '../breadcrumbs';
+	import { href, sitePath } from '../paths';
 
 	let { storyId }: { storyId: string } = $props();
 
@@ -8,10 +11,22 @@
 	$effect.pre(() => {
 		logo.storyId = storyId;
 	});
+
+	// The way back up, beside the logo (home): Week 2 / Lecture 4 / Notebook.
+	const crumbs = $derived(crumbsFor(sitePath(page.url.pathname)));
 </script>
 
 <nav class="topbar" aria-label="Site">
 	<TrajectoryLogo {storyId} />
+	{#if crumbs.length}
+		<ol class="crumbs">
+			{#each crumbs as c (c.label)}
+				<li>
+					{#if c.href}<a href={href(c.href)}>{c.label}</a>{:else}<span aria-current="page">{c.label}</span>{/if}
+				</li>
+			{/each}
+		</ol>
+	{/if}
 </nav>
 
 <style>
@@ -38,8 +53,45 @@
 		z-index: 5;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-start;
+		gap: 0.9rem;
 		padding: 1.25rem var(--gutter);
+	}
+
+	/* In the navigator's interface type: the steps above in soft ink, the page you are on in ink, slashes
+	   between them. */
+	.crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		font-weight: var(--ui-weight);
+		line-height: 1.25rem;
+	}
+
+	.crumbs li + li::before {
+		content: '/';
+		margin: 0 0.5em;
+		color: rgba(26, 26, 26, 0.35);
+	}
+
+	.crumbs a {
+		color: var(--ink-soft);
+		text-decoration: none;
+		transition: color var(--link-ease);
+	}
+
+	.crumbs a:hover {
+		color: var(--cardinal);
+	}
+
+	.crumbs [aria-current='page'] {
+		color: var(--ink);
 	}
 	/* Phones: less above the logo (the status bar already sits above them). */
 	@media (max-width: 640px) {

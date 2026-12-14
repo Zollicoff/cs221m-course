@@ -4,6 +4,7 @@
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import NextStep from '#lib/components/NextStep.svelte';
 	import NotebookChart from '#lib/components/NotebookChart.svelte';
+	import NotebookToc from '#lib/components/NotebookToc.svelte';
 	import { colabUrl, courseStoryId, lectureLabel, slidesUrl, weeks } from '../../../lib/course';
 	import { notebookPage } from '../../../lib/notebooks';
 	import { href } from '../../../lib/paths';
@@ -22,10 +23,11 @@
 </svelte:head>
 
 <TopBar {storyId} />
+<NotebookToc sections={nb.sections} />
 
 <main>
 	<!-- As a week's lead-in: the name, then the line that places it ("Lecture 3 Title" there, "Lecture 4
-	     Notebook" here), then its two ways out, stacked as Begin and Details are. -->
+	     Notebook" here), then its two ways out, stacked as the end of page buttons are. -->
 	<header>
 		<h1>{nb.title ?? page.title}</h1>
 		<p class="place"><span class="num">{lectureLabel(page.lecture)}</span> Notebook{page.label.match(/ \d+$/)?.[0] ?? ''}</p>
@@ -125,7 +127,7 @@
 		color: var(--cardinal);
 	}
 
-	/* One column as wide as the wider pill, as Begin and Details stack. */
+	/* One column as wide as the wider pill, as the end of page buttons stack. */
 	.buttons {
 		display: grid;
 		grid-template-columns: max-content;
@@ -136,8 +138,8 @@
 
 	/* Three widths on one center line, as Anthropic's, Notion's and Thinking Machines' articles step a few
 	   things out of the text: the reading column (700px) for text and code; a step out (840px) for tables,
-	   wide printouts and mid-sized figures; the schedule's width (960px) for big figures and the section
-	   rules. All fixed: on a narrow window each is the window less its gutters, never respaced by width. */
+	   wide printouts and mid-sized figures; the schedule's width (960px) for big figures. Only figures and
+	   tables step out; text and code keep the reading column's edges. All fixed: on a narrow window each is the window less its gutters, never respaced by width. */
 	/* The header stands apart from the notebook, as a week's lead-in stands above its first lecture. */
 	.nb {
 		margin-top: 4.5rem;
@@ -174,7 +176,6 @@
 	}
 
 	.md > :global(.content),
-	.md > :global(hr.section),
 	.cell > .content {
 		grid-column: content;
 	}
@@ -204,21 +205,13 @@
 		font-weight: 500;
 	}
 
-	/* Each section opens on a hairline across the schedule's width. */
-	.md :global(hr.section) {
-		margin: 3rem 0 2.25rem;
-		border: 0;
-		border-top: 1px solid rgba(26, 26, 26, 0.12);
-	}
-
-	.md :global(hr:not(.section)) {
-		margin: 1.5rem 0 2.5rem;
-		border: 0;
-		border-top: 1px solid rgba(26, 26, 26, 0.12);
+	/* The notebooks' own rules between parts are left out: space and the headings divide the page. */
+	.md :global(hr) {
+		display: none;
 	}
 
 	.md :global(h2) {
-		margin: 0 0 1.1rem;
+		margin: 4rem 0 1.1rem;
 		font-size: 2rem;
 		line-height: 1.15;
 		scroll-margin-top: 2rem;
@@ -279,7 +272,7 @@
 
 	/* A code block in the text: the same panel as a code cell. */
 	.md :global(pre) {
-		margin: 0 -1.15rem 1.2rem;
+		margin: 0 0 1.2rem;
 		padding: 1rem 1.15rem;
 		overflow-x: auto;
 		background: rgba(26, 26, 26, 0.035);
@@ -376,10 +369,9 @@
 		tab-size: 4;
 	}
 
-	/* A faint panel in the pills' hairline, hung so the code lines up with the text and the panel's tint
-	   steps out past it on both sides. */
+	/* A faint panel in the pills' hairline, on the text's edges. */
 	.code {
-		margin: 0 -1.15rem;
+		margin: 0;
 		padding: 1rem 1.15rem;
 		background: rgba(26, 26, 26, 0.035);
 		border: 1px solid rgba(26, 26, 26, 0.1);
@@ -394,12 +386,10 @@
 		margin-top: 0.75rem;
 	}
 
-	/* What the cell printed: hung like the panel, its thin ink rule under the panel's edge, so printout,
-	   code and text share one left edge, however wide (a wide one scrolls in its own box). Figures stand on
-	   their own, centered. */
+	/* What the cell printed: its thin ink rule on the panel's edge, so printout and code start on one line,
+	   however wide (a wide one scrolls in its own box). Figures stand on their own, centered. */
 	.out.print {
-		margin-left: -1.15rem;
-		padding-left: calc(1.15rem - 1px);
+		padding-left: 1.15rem;
 		border-left: 1px solid rgba(26, 26, 26, 0.18);
 	}
 
@@ -428,11 +418,6 @@
 
 	.html {
 		font-size: 0.875rem;
-	}
-
-	/* Example boxes the notebook's helpers draw hang like the code panel, their border under its edge. */
-	.out.text > .html:not(:has(table)) {
-		margin-inline: -1.15rem;
 	}
 
 	/* A table keeps its shape on every screen: cells stay on one line and a narrow screen scrolls the box. */

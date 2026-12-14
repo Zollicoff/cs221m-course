@@ -4,7 +4,7 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 
 	/**
-	 * The site's one call-to-action button (Chris's pills): Begin and Details in the hero, and the button at
+	 * The site's one call-to-action button (Chris's pills): Begin in the hero, and the button at
 	 * the end of every page. Primary is the main way on; secondary, an alternative. The label is followed by
 	 * an arrow sized to the text (1em less a little), so every button reads the same.
 	 */

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import PillLink from './PillLink.svelte';
 	import { href } from '../paths';
 	import Trajectory from '../trajectory/Trajectory.svelte';
@@ -533,10 +532,9 @@
 	</div>
 
 	<div class="foot">
-		<!-- Always laid out so the plots do not shift when the cues appear after the intro. A pair (Chris's
-		     primary and secondary buttons), stacked: Begin starts the course, Details scrolls down this page. -->
-		<PillLink class={cueClass} href={href('/week/1')} tabindex={started && !done ? -1 : 0}>Begin</PillLink>
-		<PillLink variant="secondary" icon={ArrowDown} bind:el={cueEl} class={cueClass} href="#about" tabindex={started && !done ? -1 : 0}>Details</PillLink>
+		<!-- Always laid out so the plots do not shift when the cue appears after the intro. One button, Begin,
+		     which starts the course (Rhea: a Details button to scroll down was one too many). -->
+		<PillLink bind:el={cueEl} class={cueClass} href={href('/week/1')} tabindex={started && !done ? -1 : 0}>Begin</PillLink>
 	</div>
 </section>
 
@@ -703,7 +701,6 @@
 		flex: 0 0 auto;
 		/* The page's first section starts one section gap below the buttons. */
 		padding-bottom: var(--section-gap);
-		/* Begin on top of Details, one column as wide as the wider pill, both stretched to it. */
 		display: grid;
 		grid-template-columns: max-content;
 		justify-content: center;

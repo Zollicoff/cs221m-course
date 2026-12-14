@@ -182,7 +182,7 @@
 			transform 700ms ease;
 	}
 
-	/* The hero already ends one gap below its "Details" cue; the first section starts right there. */
+	/* The hero already ends one gap below its Begin button; the first section starts right there. */
 	#about {
 		padding-top: 0;
 		scroll-margin-top: 1rem;

@@ -213,9 +213,7 @@ function renderMarkdown(src: string, ctx: Ctx): string {
 		while (ctx.ids.has(id)) id += '-';
 		ctx.ids.add(id);
 		if (lvl === 2) ctx.sections.push({ id, label: plain });
-		// Each section opens on a hairline across the schedule's width (Notion's section rules, in the site's line).
-		const rule = lvl === 2 ? '<hr class="section">' : '';
-		return `${rule}<h${Math.min(lvl, 4)} id="${id}">${label}</h${Math.min(lvl, 4)}>`;
+		return `<h${Math.min(lvl, 4)} id="${id}">${label}</h${Math.min(lvl, 4)}>`;
 	});
 	html = figures(html, ctx);
 	// Tables scroll inside their own box; one whose content needs more than the text's width steps out a little.
