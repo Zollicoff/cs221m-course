@@ -4,6 +4,8 @@
 	import { page } from '$app/state';
 	import { crumbsFor } from '../breadcrumbs';
 	import { href, sitePath } from '../paths';
+	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 
 	let { storyId }: { storyId: string } = $props();
 
@@ -14,9 +16,45 @@
 
 	// The way back up, beside the logo (home): Week 2 / Lecture 4 / Notebook.
 	const crumbs = $derived(crumbsFor(sitePath(page.url.pathname)));
+
+	/* As on Anthropic's and Thinking Machines' pages: the bar stays at the top of the screen, steps away
+	   while the reader scrolls down, and comes back as soon as they scroll up. A jump within the page (the
+	   contents, the section rail) leaves it away, so it never covers the heading the jump landed on. */
+	let away = $state(false);
+	let pinned = $state(false);
+	let armed = $state(false);
+	let bar: HTMLElement | undefined = $state();
+	onMount(() => {
+		let last = scrollY;
+		let quietUntil = 0;
+		const onScroll = () => {
+			const y = Math.max(0, scrollY);
+			const dy = y - last;
+			last = y;
+			armed = true;
+			pinned = y > 0;
+			if (y <= (bar?.offsetHeight ?? 0)) away = false;
+			else if (dy > 2) away = true;
+			else if (dy < -2 && performance.now() > quietUntil) away = false;
+		};
+		const onClick = (e: MouseEvent) => {
+			const a = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+			if (a && a.pathname === location.pathname) {
+				quietUntil = performance.now() + 1000;
+				away = true;
+			}
+		};
+		addEventListener('scroll', onScroll, { passive: true });
+		addEventListener('click', onClick, true);
+		return () => {
+			removeEventListener('scroll', onScroll);
+			removeEventListener('click', onClick, true);
+		};
+	});
+	afterNavigate(() => (away = false));
 </script>
 
-<nav class="topbar" aria-label="Site">
+<nav class="topbar" class:away class:pinned class:armed aria-label="Site" bind:this={bar}>
 	<TrajectoryLogo {storyId} />
 	{#if crumbs.length}
 		<ol class="crumbs">
@@ -46,20 +84,20 @@
 		transition:
 			opacity 350ms ease-out,
 			transform 350ms cubic-bezier(0.33, 1, 0.68, 1);
-		position: absolute;
+		position: fixed;
 		top: 0;
 		left: 0;
 		right: 0;
-		z-index: 5;
+		z-index: 18;
 		display: flex;
 		align-items: center;
 		justify-content: flex-start;
 		gap: 0.9rem;
-		padding: 1.25rem var(--gutter);
+		padding: 0.5rem var(--gutter);
 	}
 
-	/* In the navigator's interface type: the steps above in soft ink, the page you are on in ink, slashes
-	   between them. */
+	/* In the label type of the buttons and "CS 221M": the steps above in soft ink, the page you are on in
+	   ink, slashes between them. */
 	.crumbs {
 		display: flex;
 		flex-wrap: wrap;
@@ -68,9 +106,11 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-family: var(--font-body);
-		font-size: 0.875rem;
-		font-weight: var(--ui-weight);
+		font-family: var(--font-label);
+		font-size: 0.75rem;
+		font-weight: var(--label-regular);
+		text-transform: uppercase;
+		letter-spacing: var(--label-tracking);
 		line-height: 1.25rem;
 	}
 
@@ -93,10 +133,27 @@
 	.crumbs [aria-current='page'] {
 		color: var(--ink);
 	}
-	/* Phones: less above the logo (the status bar already sits above them). */
-	@media (max-width: 640px) {
-		.topbar {
-			padding-top: 0.75rem;
+	/* One size everywhere and always (Rhea: the smaller one): the logo at three quarters, half a rem above
+	   and below it. Scaled, not resized, so the drawing is not redrawn; the margin gives back the quarter it
+	   no longer fills. Once the page has moved, the bar is a plain white band, so text passes under it. */
+	.topbar :global(.logo) {
+		scale: 0.75;
+		margin: -0.5rem;
+	}
+	.topbar.pinned {
+		background: var(--bg);
+	}
+	.topbar.away {
+		translate: 0 -100%;
+	}
+	:global(html) .topbar.armed {
+		transition:
+			translate 250ms cubic-bezier(0.33, 1, 0.68, 1),
+			background-color 150ms ease;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) .topbar.armed {
+			transition: none;
 		}
 	}
 </style>

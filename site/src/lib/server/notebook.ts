@@ -46,6 +46,8 @@ export type Block = { t: 'md'; html: string } | { t: 'code'; html: string; more?
 export interface Section {
 	id: string;
 	label: string;
+	/** 2 for a section, 3 for a part of one. */
+	level: 2 | 3;
 }
 
 export interface RenderedNotebook {
@@ -212,7 +214,7 @@ function renderMarkdown(src: string, ctx: Ctx): string {
 		let id = slugify(plain) || 'section';
 		while (ctx.ids.has(id)) id += '-';
 		ctx.ids.add(id);
-		if (lvl === 2) ctx.sections.push({ id, label: plain });
+		if (lvl === 2 || lvl === 3) ctx.sections.push({ id, label: plain, level: lvl });
 		return `<h${Math.min(lvl, 4)} id="${id}">${label}</h${Math.min(lvl, 4)}>`;
 	});
 	html = figures(html, ctx);
