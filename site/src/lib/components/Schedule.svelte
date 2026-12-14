@@ -31,15 +31,15 @@
 
 <!-- A link that opens a document in a new tab (slides, a notebook): its word, then the site's outbound
      icon (app.css), as on every link that opens a new tab. -->
-{#snippet doc(label: string, to: string, aria?: string, newTab = true)}
-	<a class="mat" href={to} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined} aria-label={aria}><span class="word">{label}</span></a>
+{#snippet doc(label: string, to: string, aria?: string, newTab = true, slot = '')}
+	<a class="mat {slot}" href={to} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined} aria-label={aria}><span class="word">{label}</span></a>
 {/snippet}
 
 <!-- A list that opens in place (readings, several notebooks): its word and a chevron that turns over. -->
-{#snippet disclosure(key: string, label: string, aria: string)}
+{#snippet disclosure(key: string, label: string, aria: string, slot = '')}
 	<button
 		type="button"
-		class="mat"
+		class="mat {slot}"
 		aria-expanded={open[key] ?? false}
 		aria-label={aria}
 		onclick={() => toggle(key)}
@@ -69,9 +69,11 @@
 {/snippet}
 
 <!-- A week of the course (or Extras): the row links to its first page (the link covers the row, ::after).
-     Under each lecture's title, on its left edge, its materials, always visible (Michael: materials in
-     zero clicks): Slides and a single Notebook open their documents; Readings and Notebooks open a list in
-     place. They sit above the row's link. -->
+     Each lecture's materials in columns of their own to the right of the titles, always visible (Michael:
+     materials in zero clicks, and the titles easier to read down when the materials are apart): Notebook,
+     Slides, Readings, each kind in its own column, a gap where a lecture has none. Slides and a single
+     Notebook open their documents; Readings and Notebooks open a list in place. They sit above the row's
+     link. -->
 {#snippet linkedWeek(name: string, to: string, lectures: Lecture[], dated: boolean)}
 	<div class="row linked">
 		<a class="week row-link" data-tap href={to}>{name}</a>
@@ -87,12 +89,12 @@
 					{#if lec.notebooks.length || lec.slides || lec.readings.length}
 						<span class="mats">
 							{#if lec.notebooks.length > 1}
-								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`)}
+								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`, lec.slides ? 'nb' : 'nb long')}
 							{:else if lec.notebooks.length}
-								{@render doc('Notebook', href(`/notebooks/${notebookSlug(lec.notebooks[0].file)}`), `Notebook for ${lec.title}`, false)}
+								{@render doc('Notebook', href(`/notebooks/${notebookSlug(lec.notebooks[0].file)}`), `Notebook for ${lec.title}`, false, 'nb')}
 							{/if}
-							{#if lec.slides}{@render doc('Slides', href(slidesUrl(lec.num)), `Slides for ${lec.title}`)}{/if}
-							{#if lec.readings.length}{@render disclosure(r, 'Readings', `Readings for ${lec.title}`)}{/if}
+							{#if lec.slides}{@render doc('Slides', href(slidesUrl(lec.num)), `Slides for ${lec.title}`, true, 'sl')}{/if}
+							{#if lec.readings.length}{@render disclosure(r, 'Readings', `Readings for ${lec.title}`, 'rd')}{/if}
 						</span>
 					{/if}
 					{@render notebooksList(n, lec.notebooks)}
@@ -125,8 +127,8 @@
 								<span class="name">{parts.name}</span>
 								{#if row.link || row.readings}
 									<span class="mats">
-										{#if row.link}{@render doc(row.link.label, linkHref(row.link.url))}{/if}
-										{#if row.readings}{@render disclosure(r, 'Readings', `Readings for ${parts.name}`)}{/if}
+										{#if row.link}{@render doc(row.link.label, linkHref(row.link.url), undefined, true, row.link.label === 'Slides' ? 'sl guest' : 'doc')}{/if}
+										{#if row.readings}{@render disclosure(r, 'Readings', `Readings for ${parts.name}`, 'rd')}{/if}
 									</span>
 								{/if}
 								{#if row.readings}{@render readingsList(r, row.readings)}{/if}
@@ -143,21 +145,29 @@
 </div>
 
 <style>
-	/* One grid for the whole schedule, shared by every week through subgrid, so the date, label and title
-	   columns line up down the page and sit one equal gap apart: week | date (archive) | label | title |
-	   arrow. The date and label columns are as wide as their longest entry. */
+	/* One grid for the whole schedule, shared by every week through subgrid, so every column lines up down
+	   the page: week | date (archive) | label | title | notebook | slides | readings | arrow. Each column but
+	   the week's and the title's is as wide as its longest entry; the title takes the rest. */
+	.schedule {
+		container: schedule / inline-size;
+	}
+
 	.weeks {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: 9.75rem max-content 1fr 1.5rem;
+		grid-template-columns:
+			[week] 9.75rem [num] max-content [name] minmax(0, 1fr) [nb] max-content [sl] max-content [rd] max-content
+			[arrow] 1.5rem [end];
 		/* The least space between any two columns, the same everywhere (the week column has more, its own
-		   width); each column is as wide as its longest entry. */
-		column-gap: 2rem;
+		   width). The materials sit this far apart; the title has 2rem on each side (its padding below). */
+		column-gap: 1.25rem;
 	}
 	.weeks.dated {
-		grid-template-columns: 9.75rem max-content max-content 1fr 1.5rem;
+		grid-template-columns:
+			[week] 9.75rem [date] max-content [num] max-content [name] minmax(0, 1fr) [nb] max-content [sl]
+			max-content [rd] max-content [arrow] 1.5rem [end];
 	}
 
 	.weeks > li,
@@ -273,7 +283,7 @@
 
 	/* Heavier than the titles beside them (Chris: the lectures read too light). */
 	.num {
-		grid-column: -3;
+		grid-column: num;
 		grid-row: 1;
 		font-weight: 500;
 		font-family: var(--font-body);
@@ -282,26 +292,57 @@
 		white-space: nowrap;
 	}
 
-	.name,
-	.mats,
-	.list {
-		grid-column: -2;
-	}
+	/* The title, 2rem from the label and from the first material (0.75rem more than the grid's gap). */
 	.name {
+		grid-column: name;
 		grid-row: 1;
+		padding-inline: 0.75rem;
+	}
+	/* An open list runs under the title and the materials, on the title's left edge. */
+	.list {
+		grid-column: name / arrow;
 	}
 
-	/* A lecture's materials, on the title's left edge: quiet words in the label font, grey ink, each with
-	   one mark saying what it does (the outbound icon opens a new tab, a chevron opens a list). Red only on
-	   hover, like every link. */
+	/* A lecture's materials, each in its kind's column on the title's line: quiet words in the label font,
+	   grey ink, a chevron on those that open a list. Red only on hover, like every link. */
 	.mats {
-		display: flex;
-		flex-wrap: wrap;
-		column-gap: 1.25rem;
-		row-gap: 0.5rem;
-		margin-top: 0.375rem;
-		position: relative;
+		display: contents;
+	}
+	.mat.nb {
+		grid-column: nb;
+	}
+	.mat.sl {
+		grid-column: sl;
+	}
+	.mat.rd {
+		grid-column: rd;
+	}
+	/* A longer word reaches into the columns this lecture leaves empty, so it never widens its own column
+	   (which would open a wider gap on every other line): "Notebooks" into the slides column, a guest week's
+	   project description across all three. */
+	.mat.nb.long {
+		grid-column: nb / rd;
+	}
+	.mat.doc {
+		grid-column: nb / arrow;
+	}
+	.mat.nb,
+	.mat.sl,
+	.mat.rd,
+	.mat.doc {
+		grid-row: 1;
+		justify-self: start;
 		z-index: 1;
+	}
+	/* These and a guest lecture's Slides (its outbound icon makes it longer than every other Slides) are
+	   left out of their columns' widths, and run on into the empty columns beside them, so every column is
+	   as wide as its one word and the gaps between them are equal. */
+	.mat.nb.long,
+	.mat.doc,
+	.mat.guest {
+		contain: inline-size;
+		/* Its box is its columns, as its own width no longer counts. */
+		justify-self: stretch;
 	}
 
 	.mat {
@@ -362,15 +403,16 @@
 		}
 	}
 
-	/* An open list, under the materials, in the title's column: body type a step under the titles (0.875rem),
-		so it never competes with them. Readings and notebooks alike. */
+	/* An open list, under its lecture, on the title's edge: the titles' size, in the body's lighter weight,
+		so the schedule's text is one size and the titles stand out by weight. Readings and notebooks alike. */
 	.list {
 		list-style: none;
 		margin: 0.5rem 0 0;
-		padding: 0;
+		/* On the title's left edge (the title's own padding). */
+		padding: 0 0 0 0.75rem;
 		font-family: var(--font-body);
 		font-weight: var(--body-weight);
-		font-size: 0.875rem;
+		font-size: 1rem;
 		line-height: 1.45;
 		position: relative;
 		z-index: 1;
@@ -424,9 +466,81 @@
 		transform: translateX(3px);
 	}
 
-	/* Phones: the week's name above its lectures, and each lecture stacked on one left edge: a kicker (the
-	   date in the archive, then the label), the title, then its materials. */
-	@media (max-width: 640px) {
+	/* Too narrow for the materials' own columns (a tablet, a narrow window: the title would have under about
+	   18rem): the materials go under each title, on its left edge, as one row. Measured on the schedule's
+	   own width, so it holds at any window or text size. */
+	@container schedule (max-width: 56rem) {
+		.weeks {
+			grid-template-columns: [week] 9.75rem [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+			column-gap: 2rem;
+		}
+		.weeks.dated {
+			grid-template-columns:
+				[week] 9.75rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+		}
+		.name,
+		.list {
+			padding-inline: 0;
+		}
+		.mats {
+			grid-column: name;
+			grid-row: 2;
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: 1.25rem;
+			row-gap: 0.5rem;
+			margin-top: 0.375rem;
+		}
+		.mat.nb,
+		.mat.sl,
+		.mat.rd,
+		.mat.nb.long,
+		.mat.doc {
+			grid-column: auto;
+			grid-row: auto;
+			contain: none;
+			justify-self: auto;
+		}
+		.list {
+			grid-column: name;
+		}
+	}
+
+	/* With dates (the archive) a fourth column leaves the title too little room beside the materials (it
+	   wraps): materials under each title, as above, until the schedule is wider than any screen gives it. */
+	@container schedule (max-width: 66rem) {
+		.weeks.dated {
+			grid-template-columns:
+				[week] 9.75rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+			column-gap: 2rem;
+		}
+		.weeks.dated :is(.name, .list) {
+			padding-inline: 0;
+		}
+		.weeks.dated .mats {
+			grid-column: name;
+			grid-row: 2;
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: 1.25rem;
+			row-gap: 0.5rem;
+			margin-top: 0.375rem;
+		}
+		.weeks.dated .mat {
+			grid-column: auto;
+			grid-row: auto;
+			contain: none;
+			justify-self: auto;
+		}
+		.weeks.dated .list {
+			grid-column: name;
+		}
+	}
+
+	/* Phones and narrow windows: the week's name above its lectures, and each lecture stacked on one left
+	   edge: a kicker (the date in the archive, then the label), the title, then its materials. On the
+	   schedule's own width, below the room for week, label and a title of about 20rem side by side. */
+	@container schedule (max-width: 44rem) {
 		.weeks,
 		.weeks.dated {
 			grid-template-columns: 1fr 1.25rem;
@@ -458,9 +572,20 @@
 		}
 		.name {
 			margin-top: 0.15rem;
+			padding-inline: 0;
 		}
+		.list {
+			padding-left: 0;
+		}
+		/* Under the title, in a row, as before: no room for columns. */
 		.mats {
+			display: flex;
+			flex-wrap: wrap;
+			column-gap: 1.25rem;
+			row-gap: 0.5rem;
 			margin-top: 0.375rem;
+			position: relative;
+			z-index: 1;
 		}
 		/* On the week's name, its first line. */
 		.arrow {
