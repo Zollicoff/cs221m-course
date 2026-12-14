@@ -291,6 +291,13 @@
 		<nav class="visually-hidden" aria-label="Weeks">
 			{#each weekStops.filter((st) => st.to) as st (st.week)}<a href={href(st.to)}>{st.week === 0 ? 'Home' : st.label}</a>{/each}
 		</nav>
+		<!-- What the plot shows (Michael: without it the plots read as decoration), in small quiet text under it,
+		     arriving with the essay. -->
+		<p class="caption" class:shown={done} class:instant>
+			Each dot is a sentence from a story, colored by the emotion it was rated as expressing most (from Goodfire’s
+			<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">work on story trajectories</a>). In this visual, we use one story’s path as a map of the course,
+			{#if currentWeek > weeks.length}and you’ve made it to the end!{:else}and you can hover on a week to light up the sentences near its section of the path.{/if}
+		</p>
 	</div>
 
 	<div class="essay" class:shown={done} class:instant>
@@ -364,6 +371,31 @@
 		background: var(--bg);
 		border-radius: 999px;
 		box-shadow: var(--chrome-shadow);
+	}
+
+	/* Set as the footer's text (0.8rem), in the quieter ink, centered under the plot at most a reading
+	   column wide; its link in the caption's ink until hovered. */
+	.caption {
+		width: min(var(--measure), 100%);
+		margin: 1rem auto 0;
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--ink-soft);
+		text-align: center;
+		text-wrap: balance;
+		opacity: 0;
+		transition: opacity 800ms ease;
+	}
+	.caption a:not(:hover, :focus-visible) {
+		color: inherit;
+	}
+	.caption.shown,
+	:global(html[data-landed]) .caption {
+		opacity: 1;
+	}
+	.caption.instant,
+	:global(html[data-landed]) .caption {
+		transition: none;
 	}
 
 	.essay {
