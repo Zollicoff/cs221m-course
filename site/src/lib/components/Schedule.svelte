@@ -89,7 +89,7 @@
 					{#if lec.notebooks.length || lec.slides || lec.readings.length}
 						<span class="mats">
 							{#if lec.notebooks.length > 1}
-								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`, lec.slides ? 'nb' : 'nb long')}
+								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`, 'nb long')}
 							{:else if lec.notebooks.length}
 								{@render doc('Notebook', href(`/notebooks/${notebookSlug(lec.notebooks[0].file)}`), `Notebook for ${lec.title}`, false, 'nb')}
 							{/if}
@@ -97,7 +97,7 @@
 							{#if lec.readings.length}{@render disclosure(r, 'Readings', `Readings for ${lec.title}`, 'rd')}{/if}
 							<!-- A short dash in each column this lecture has nothing for, so the column reads "none". -->
 							{#if !lec.notebooks.length}<span class="none nb" aria-hidden="true"></span>{/if}
-							{#if !lec.slides && lec.notebooks.length < 2}<span class="none sl" aria-hidden="true"></span>{/if}
+							{#if !lec.slides}<span class="none sl" aria-hidden="true"></span>{/if}
 							{#if !lec.readings.length}<span class="none rd" aria-hidden="true"></span>{/if}
 						</span>
 					{/if}
@@ -113,7 +113,7 @@
 <div class="schedule">
 	<ol class="weeks" class:dated={shown.showDates} use:proximity={'.weeks > li:not(.head)'}>
 		<!-- Names the columns, as the old site's table did, quietly: the titles, and the materials together. -->
-		<li class="head" aria-hidden="true"><span class="h-name">Topic</span><span class="h-mats">Materials</span></li>
+		<li class="head" aria-hidden="true"><span class="h-name">Lesson</span><span class="h-mats">Materials</span></li>
 		{#each weeks as week (week.n)}
 			<li>{@render linkedWeek(`Week ${week.n}`, href(`/week/${week.n}`), week.lectures, true)}</li>
 		{/each}
@@ -203,8 +203,10 @@
 	.h-name {
 		grid-column: name;
 	}
+	/* Centered over the three materials, as each is centered in its column. */
 	.h-mats {
 		grid-column: nb / arrow;
+		text-align: center;
 	}
 
 	/* Dividers only between weeks, none above the first or below the last (the site's rule: no line at
@@ -342,11 +344,11 @@
 	.mat.rd {
 		grid-column: rd;
 	}
-	/* Nothing in this column for this lecture: a short dash in the rules' grey, on the materials' middle. */
+	/* Nothing in this column for this lecture: a short dash in the rules' grey, at the column's center. */
 	.none {
 		grid-row: 1;
 		align-self: center;
-		justify-self: start;
+		justify-self: center;
 		width: 0.75rem;
 		height: 1px;
 		background: var(--outline);
@@ -361,32 +363,37 @@
 		grid-column: rd;
 	}
 
-	/* A longer word reaches into the columns this lecture leaves empty, so it never widens its own column
-	   (which would open a wider gap on every other line): "Notebooks" into the slides column, a guest week's
-	   project description across all three. */
+	/* A longer word never widens its own column (which would open a wider gap on every other line):
+	   "Notebooks" runs a little into the gaps either side of the notebook column, a guest week's project
+	   description across all three. */
 	.mat.nb.long {
-		grid-column: nb / rd;
+		grid-column: nb;
 	}
 	.mat.doc {
 		grid-column: nb / arrow;
 	}
+	/* Each centered in its column: the columns are short words of different lengths, and centered they
+	   read as columns (and a dash sits in the middle of an empty one). Week, label and title, the text one
+	   reads down, keep their left edges. */
 	.mat.nb,
 	.mat.sl,
 	.mat.rd,
 	.mat.doc {
 		grid-row: 1;
-		justify-self: start;
+		justify-self: center;
 		z-index: 1;
 	}
 	/* These and a guest lecture's Slides (its outbound icon makes it longer than every other Slides) are
-	   left out of their columns' widths, and run on into the empty columns beside them, so every column is
-	   as wide as its one word and the gaps between them are equal. */
+	   left out of their columns' widths, so every column is as wide as its one word and the gaps between
+	   them are equal. */
 	.mat.nb.long,
 	.mat.doc,
 	.mat.guest {
 		contain: inline-size;
-		/* Its box is its columns, as its own width no longer counts. */
+		/* Its box is its column, as its own width no longer counts; its word centered on it, running over
+		   both sides into the gaps. */
 		justify-self: stretch;
+		justify-content: center;
 	}
 
 	.mat {

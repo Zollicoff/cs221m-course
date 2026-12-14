@@ -30,6 +30,8 @@
 	<header>
 		<h1>{nb.title ?? page.title}</h1>
 		<p class="place"><span class="num">{lectureLabel(page.lecture)}</span> Notebook{page.label.match(/ \d+$/)?.[0] ?? ''}</p>
+		<!-- What this page is, before its ways out: quiet, as a note. -->
+		<p class="note">This is an embedded read-only copy with saved outputs.</p>
 		<div class="buttons">
 			<a class="btn-quiet" href={colabUrl(page.file)} target="_blank" rel="noopener">
 				<span class="label">Open in Colab</span>
@@ -41,8 +43,6 @@
 				</a>
 			{/if}
 		</div>
-		<!-- What this page is, before the notebook starts: quiet, as a note. -->
-		<p class="note">This is an embedded read-only copy with saved outputs.</p>
 	</header>
 
 	<!-- One grid with three widths on a shared center line: the reading column, a step out, and the schedule's
@@ -141,9 +141,10 @@
 		margin-top: 1.75rem;
 	}
 
-	/* A note on the page itself, under its ways out: the body's light weight, italic, in the quieter ink. */
+	/* A note on the page itself, between the line that places it and its ways out: the body's light weight,
+	   italic, in the quieter ink. */
 	.note {
-		margin: 1rem auto 0;
+		margin: 0.75rem auto 0;
 		max-width: var(--measure);
 		font-size: 1rem;
 		font-style: italic;
@@ -227,10 +228,10 @@
 		display: none;
 	}
 
-	/* Sections and subsections in the one serif at two sizes, as Anthropic's articles (the designers: in the
-	   body's sans a subsection read as a bold sentence). Size and space tell them apart, with no rules; each
-	   has more room above than below, so it belongs to the text under it. The h4, rare, a run-in label in
-	   the body's sans. */
+	/* The serif is for the sections alone (the names in the rail). A subsection is the body's sans, a clear
+	   step bigger and heavier than the text so it never reads as a bold sentence; an h4, rare, the text's
+	   size. Size and space tell them apart, with no rules; each has more room above than below, so it
+	   belongs to the text under it. */
 	.md :global(h2) {
 		margin: 4rem 0 1rem;
 		font-size: 2rem;
@@ -240,10 +241,11 @@
 
 	.md :global(h3) {
 		margin: 2.5rem 0 0.5rem;
-		/* Forum has one weight, light at small sizes: 1.5rem holds its own beside the body, clearly under the
-		   sections' 2rem. */
-		font-size: 1.5rem;
-		line-height: 1.25;
+		font-family: var(--font-body);
+		font-size: 1.25rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		line-height: 1.3;
 		scroll-margin-top: 2rem;
 	}
 
@@ -263,7 +265,7 @@
 		}
 		.md :global(h3) {
 			margin-top: 1.875rem;
-			font-size: 1.3125rem;
+			font-size: 1.1875rem;
 		}
 		.md :global(h4) {
 			margin-top: 1.3rem;

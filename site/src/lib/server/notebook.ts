@@ -31,22 +31,21 @@ export function tierFor(w: number | undefined): Tier {
 }
 
 /**
- * A figure's size on the page (the designers' rule, after Thinking Machines and Anthropic): two widths, so a
- * notebook's figures read as a set and not as the four or five sizes their notebooks happened to give
- * them. `w` is the width the notebook asks for; `real` the image's own pixels.
+ * A figure's size on the page: as wide as the page lets it be, 960px (the schedule's width), so a notebook's
+ * figures are one size and not the four or five their notebooks happened to give them. `w` is the width the
+ * notebook asks for; `real` the image's own pixels.
  * - Under 480px: a small illustration, kept at its size (enlarged it only adds weight).
- * - Up to 760px: the reading column, 700px, edge to edge with the code.
- * - Wider: one step out, 840px, the most any figure takes.
- * Never more than 1.25 of the image's own pixels per pixel (it stays sharp), nor taller than 36rem (a
- * screen's worth). SVG and charts have no pixels to run out of.
+ * - Otherwise 960px, but never more than 1.25 of the image's own pixels per pixel (it stays sharp), nor
+ *   taller than 36rem (a screen's worth). SVG and charts have no pixels to run out of.
  */
 export function figureSize(w: number, real?: { width: number; height: number }): { width: number; height?: number; tier: Tier } {
-	let width = w < 480 ? w : w <= 760 ? 700 : 840;
+	let width = w < 480 ? w : 960;
+	let height: number | undefined;
 	if (real) {
 		width = Math.min(width, Math.round(real.width * 1.25), Math.round((576 * real.width) / real.height));
-		return { width, height: Math.round((width * real.height) / real.width), tier: width > 700 ? 'wide' : 'text' };
+		height = Math.round((width * real.height) / real.width);
 	}
-	return { width, tier: width > 700 ? 'wide' : 'text' };
+	return { width, height, tier: width > 840 ? 'content' : width > 700 ? 'wide' : 'text' };
 }
 
 export type Output =
@@ -447,8 +446,8 @@ function build(file: string): { nb: RenderedNotebook; assets: Map<string, Asset>
 				hasCharts = true;
 				assets.set(`${name}.json`, { type: 'application/json', body: JSON.stringify(plotly) });
 				const lw = (plotly as { layout?: { width?: number } }).layout?.width;
-				// A chart has no pixels to run out of: the column, or one step out when it is drawn wide or unsized.
-				outputs.push({ t: 'chart', data: `${name}.json`, ...pngFile, tier: lw ? figureSize(lw).tier : 'wide' });
+				// A chart has no pixels to run out of: as wide as any figure (figureSize), unless drawn small.
+				outputs.push({ t: 'chart', data: `${name}.json`, ...pngFile, tier: figureSize(lw ?? 960).tier });
 			} else if (pngFile) {
 				const fit = figureSize(pngFile.width, pngFile);
 				outputs.push({ t: 'img', src: pngFile.src, width: fit.width, height: fit.height!, tier: fit.tier });

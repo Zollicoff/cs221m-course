@@ -43,14 +43,24 @@
 					plot_bgcolor: own.plot_bgcolor ?? 'rgba(0,0,0,0)'
 				};
 				room = frame.parentElement!.clientWidth;
-				if (own.width && own.height) {
-					// As Colab draws it, at the notebook's size; where the column is narrower the whole chart,
-					// type included, is scaled down together (as its saved image is), so the plot is never crushed.
+				if (own.width && own.height && own.width > room) {
+					// Wider than its column: drawn at the notebook's size and the whole chart, type included,
+					// scaled down together (as its saved image is), so the plot is never crushed.
 					native = { w: own.width, h: own.height };
 					await Plotly.newPlot(box, fig.data, { ...own, ...style, autosize: false }, { displayModeBar: false, scrollZoom: false, staticPlot: !fine });
 				} else {
-					// No size set: the column's width, at the saved image's proportions.
-					const h = width && height ? Math.round((room * height) / width) : (own.height ?? 450);
+					// The column's full width, at the notebook's proportions (or its saved image's), the type at
+					// its own size: a chart has no pixels to run out of.
+					// No taller than a screen's worth (36rem), as the figures: the plot is redrawn to fit, not squeezed.
+					const most = 36 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+					const h = Math.min(
+						most,
+						own.width && own.height
+							? Math.round((room * own.height) / own.width)
+							: width && height
+								? Math.round((room * height) / width)
+								: (own.height ?? 450)
+					);
 					await Plotly.newPlot(box, fig.data, { ...own, ...style, width: undefined, autosize: true, height: h }, { displayModeBar: false, responsive: true, scrollZoom: false, staticPlot: !fine });
 				}
 				live = true;
