@@ -444,6 +444,11 @@
 	.out.figure {
 		text-align: center;
 	}
+	/* A picture stands apart from its code: a saved plot's content can run right to its top edge (a
+	   chart keeps its own margin), so it gets the space between paragraphs and blocks, not the printout's. */
+	.out.figure:has(> img) {
+		margin-top: 2rem;
+	}
 
 	/* At the size the figures' rule gives it (notebook.ts: figureSize), narrower on a narrow screen. */
 	.out > img {
