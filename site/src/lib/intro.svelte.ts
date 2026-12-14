@@ -2,9 +2,6 @@ import { animate } from './trajectory/animate';
 
 export type IntroPhase = 'drawing' | 'done';
 
-/** Session key set once the homepage intro has played: later arrivals in the visit show it drawn. */
-export const INTRO_SEEN_KEY = 'cs221m-intro-seen';
-
 interface ArrivalInfo {
 	/** SvelteKit navigation type: 'enter' on load, 'link', 'goto', 'popstate', ... */
 	type: string;
@@ -13,17 +10,15 @@ interface ArrivalInfo {
 	toPath: string;
 	hash: string;
 	reduced: boolean;
-	/** The intro already played this session. */
-	seen?: boolean;
 }
 
 /**
- * Whether the homepage intro should play for this arrival: once a visit, on load or when coming from
- * another route. Never for reduced motion, a hash target, Back/Forward, in-page navigation while already
- * on the page, or once it has played this session.
+ * Whether the homepage intro should play for this arrival: on load, or when coming from another route, as
+ * the week pages draw in. Never for reduced motion, a hash target, Back/Forward, or in-page navigation
+ * while already on the page.
  */
-export function shouldPlayIntro({ type, fromPath, toPath, hash, reduced, seen = false }: ArrivalInfo): boolean {
-	if (seen || reduced || hash !== '' || type === 'popstate') return false;
+export function shouldPlayIntro({ type, fromPath, toPath, hash, reduced }: ArrivalInfo): boolean {
+	if (reduced || hash !== '' || type === 'popstate') return false;
 	return fromPath === null || fromPath !== toPath;
 }
 
@@ -48,7 +43,7 @@ export class IntroController {
 	#onDone?: () => void;
 	#onComplete?: () => void;
 
-	constructor({ drawMs = 1600, onDone, onComplete }: IntroOptions = {}) {
+	constructor({ drawMs = 2000, onDone, onComplete }: IntroOptions = {}) {
 		this.#onComplete = onComplete;
 		this.#drawMs = drawMs;
 		this.#onDone = onDone;

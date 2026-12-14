@@ -3,7 +3,6 @@
 	import { goto } from '$app/navigation';
 	import Trajectory from '../trajectory/Trajectory.svelte';
 	import { animate } from '../trajectory/animate';
-	import { INTRO_SEEN_KEY } from '../intro.svelte.ts';
 	import { pathGradients } from '../trajectory/palette';
 	import { href, sitePath } from '../paths';
 
@@ -26,9 +25,6 @@
 	/** Go home at once; on the homepage itself, reload it so the intro plays again. */
 	function home() {
 		if (sitePath(location.pathname) === '/') {
-			try {
-				sessionStorage.removeItem(INTRO_SEEN_KEY);
-			} catch {}
 			// Drop any #section so the reload starts at the top with the intro.
 			if (location.hash) history.replaceState(history.state, '', href('/'));
 			location.reload();

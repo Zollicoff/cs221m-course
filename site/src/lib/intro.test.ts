@@ -87,9 +87,3 @@ describe('shouldPlayIntro', () => {
 		expect(shouldPlayIntro({ ...base, reduced: true })).toBe(false);
 	});
 });
-
-describe('once a visit', () => {
-	it('does not play again once seen this session', () => {
-		expect(shouldPlayIntro({ type: 'enter', fromPath: null, toPath: '/', hash: '', reduced: false, seen: true })).toBe(false);
-	});
-});
