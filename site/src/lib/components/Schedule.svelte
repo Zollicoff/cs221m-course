@@ -35,8 +35,10 @@
 	<a class="mat {slot}" href={to} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined} aria-label={aria}><span class="word">{label}</span></a>
 {/snippet}
 
-<!-- A list that opens in place (readings, several notebooks): its word and a chevron that turns over. -->
-{#snippet disclosure(key: string, label: string, aria: string, slot = '')}
+<!-- A list that opens in place (readings, several notebooks): its word, then a tail (the chevron that turns
+     over, after a plural's "s") that hangs in the gap after the word, so the column is as wide as the word
+     alone (the designers: the eye measures the rhythm between the words, which repeat on every line). -->
+{#snippet disclosure(key: string, word: string, aria: string, slot = '', plural = '')}
 	<button
 		type="button"
 		class="mat {slot}"
@@ -44,7 +46,9 @@
 		aria-label={aria}
 		onclick={() => toggle(key)}
 		onkeydown={(e) => closeOnEscape(e, key)}
-		><span class="word">{label}</span><ChevronDown class="glyph chev" size="0.75em" strokeWidth={2.25} aria-hidden="true" /></button
+		><span class="word">{word}</span><span class="tail"
+			>{#if plural}<span class="word">{plural}</span>{/if}<ChevronDown class="glyph chev" size="0.75em" strokeWidth={2.25} aria-hidden="true" /></span
+		></button
 	>
 {/snippet}
 
@@ -89,7 +93,7 @@
 					{#if lec.notebooks.length || lec.slides || lec.readings.length}
 						<span class="mats">
 							{#if lec.notebooks.length > 1}
-								{@render disclosure(n, 'Notebooks', `Notebooks for ${lec.title}`, 'nb')}
+								{@render disclosure(n, 'Notebook', `Notebooks for ${lec.title}`, 'nb', 's')}
 							{:else if lec.notebooks.length}
 								{@render doc('Notebook', href(`/notebooks/${notebookSlug(lec.notebooks[0].file)}`), `Notebook for ${lec.title}`, false, 'nb')}
 							{/if}
@@ -163,14 +167,14 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns:
-			[week] 6.5rem [num] max-content [name] minmax(0, max-content) [nb] max-content [sl] max-content [rd]
+			[week] 7.5rem [num] max-content [name] minmax(0, max-content) [nb] max-content [sl] max-content [rd]
 			max-content [arrow] minmax(1.5rem, 1fr) [end];
 		/* One gap between every two columns: label, title and each material are the same distance apart. */
 		column-gap: 2rem;
 	}
 	.weeks.dated {
 		grid-template-columns:
-			[week] 6.5rem [date] max-content [num] max-content [name] minmax(0, max-content) [nb] max-content [sl]
+			[week] 7.5rem [date] max-content [num] max-content [name] minmax(0, max-content) [nb] max-content [sl]
 			max-content [rd] max-content [arrow] minmax(1.5rem, 1fr) [end];
 	}
 
@@ -394,6 +398,22 @@
 	.mat :global(.glyph) {
 		flex: none;
 	}
+	/* The tail, out of the word's width: in the gap after it (2rem, the tail about 1.3rem), still part of
+	   the button, so a tap or click on it opens the list. */
+	.tail {
+		position: absolute;
+		left: 100%;
+		top: 0;
+		bottom: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		/* The chevron the word's gap away; a plural's "s" right against the word. */
+		padding-left: 0.2rem;
+	}
+	.tail:has(.word) {
+		padding-left: 0;
+	}
 	.mat :global(.chev) {
 		transition: transform 150ms ease;
 	}
@@ -491,12 +511,12 @@
 	   the schedule's own width, so it holds at any window or text size. */
 	@container schedule (max-width: 59.5rem) {
 		.weeks {
-			grid-template-columns: [week] 6.5rem [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+			grid-template-columns: [week] 7.5rem [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
 			column-gap: 2rem;
 		}
 		.weeks.dated {
 			grid-template-columns:
-				[week] 6.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+				[week] 7.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
 		}
 		.name,
 		.list {
@@ -510,6 +530,12 @@
 			column-gap: 1.25rem;
 			row-gap: 0.5rem;
 			margin-top: 0.375rem;
+		}
+		/* In a row under the title the gaps are smaller: the tail back in the word's width (taking back the
+		   button's own gap, so a plural's "s" stays against its word). */
+		.tail {
+			position: static;
+			margin-left: -0.2rem;
 		}
 		.mat.nb,
 		.mat.sl,
@@ -532,7 +558,7 @@
 	@container schedule (max-width: 66rem) {
 		.weeks.dated {
 			grid-template-columns:
-				[week] 6.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
+				[week] 7.5rem [date] max-content [num] max-content [name] minmax(0, 1fr) [arrow] 1.5rem [end];
 			column-gap: 2rem;
 		}
 		.weeks.dated :is(.name, .list) {
@@ -546,6 +572,10 @@
 			column-gap: 1.25rem;
 			row-gap: 0.5rem;
 			margin-top: 0.375rem;
+		}
+		.weeks.dated .tail {
+			position: static;
+			margin-left: -0.2rem;
 		}
 		.weeks.dated .mat {
 			grid-column: auto;
