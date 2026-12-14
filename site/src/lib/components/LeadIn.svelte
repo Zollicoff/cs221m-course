@@ -295,8 +295,8 @@
 		     arriving with the essay. -->
 		<p class="caption" class:shown={done} class:instant>
 			Each dot is a sentence from a story, colored by the emotion it was rated as expressing most (from Goodfire’s
-			<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">work on story trajectories</a>). In this visual, we use one story’s path as a map of the course,
-			{#if currentWeek > weeks.length}and you’ve made it to the end!{:else}and you can hover on a week to light up the sentences near its section of the path.{/if}
+			<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">work on story trajectories</a>). In this visual, we use one story’s path as the map of the course.
+			{#if currentWeek > weeks.length}You’ve made it to the end!{:else}You can hover on a week to light up the sentences near its section of the path.{/if}
 		</p>
 	</div>
 
@@ -331,8 +331,9 @@
 		--stage-w: min(var(--content), 100cqw - 2 * var(--gutter));
 		position: relative;
 		width: var(--stage-w);
-		/* The same spacing as around the homepage plots (--space-plot, app.css). */
-		margin: var(--space-plot) auto;
+		/* Above: the same spacing as around the homepage plots (--space-plot, app.css). Below, after the
+		   caption: the room a notebook page leaves before the notebook (4.5rem), so the essay starts fresh. */
+		margin: var(--space-plot) auto 4.5rem;
 	}
 
 	.stage {
@@ -418,9 +419,11 @@
 		transition: none;
 	}
 
+	/* A beat after the caption, so the caption reads first. */
 	.essay.shown {
 		opacity: 1;
 		transform: none;
+		transition-delay: 450ms;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
