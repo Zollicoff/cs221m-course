@@ -232,7 +232,9 @@ textarea {
 	display: inline;
 	padding-left: 0.72em;
 	margin-left: 0.22em;
-	background: currentColor;
+	/* Painted only in the icon's own square: Safari masks an inline box only within its mask image, so a
+	   fill across the whole box shows as black bars above and below the icon. */
+	background: linear-gradient(currentColor, currentColor) center / 0.72em 0.72em no-repeat;
 	-webkit-mask: var(--outbound-icon) center / contain no-repeat;
 	mask: var(--outbound-icon) center / contain no-repeat;
 }
