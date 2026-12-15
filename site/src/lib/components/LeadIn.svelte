@@ -290,12 +290,11 @@
 		<nav class="visually-hidden" aria-label="Weeks">
 			{#each weekStops.filter((st) => st.to) as st (st.week)}<a href={href(st.to)}>{st.week === 0 ? 'Home' : st.label}</a>{/each}
 		</nav>
-		<!-- What the plot shows (Michael: without it the plots read as decoration), in small quiet text under it,
+		<!-- What the plot shows (Michael's and Amir's notes; Amir's wording), in small quiet text under it,
 		     arriving with the essay. -->
 		<p class="caption" class:shown={done} class:instant>
-			Each dot is a sentence from a story, colored by the emotion it was rated as expressing most (from Goodfire’s
-			<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">work on story trajectories</a>). In this visual, we use one story’s path as the map of the course.
-			{#if currentWeek > weeks.length}You’ve made it to the end!{:else}You can hover on a week to light up the sentences near its section of the path.{/if}
+			Adapted from Goodfire’s “<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">Meandering on Manifolds</a>,” this plot shows the activations of a language model as it reads a short story.
+			{#if currentWeek > weeks.length}You’ve made it to the end!{:else}You can click through the path to navigate to different weeks in the course.{/if}
 		</p>
 	</div>
 

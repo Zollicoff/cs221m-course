@@ -534,7 +534,7 @@
 		class:single={count === 1}
 		class:double={count === 2}
 		class:dragging
-		aria-hidden="true"
+		role="presentation"
 		onpointerdown={onDragDown}
 		onpointermove={onDragMove}
 		onpointerup={onDragEnd}
@@ -542,11 +542,18 @@
 		onlostpointercapture={onDragEnd}
 	>
 		{#each homeStoryIds.slice(0, count) as id, i (id)}
-			<div class="cell" style:flex={colW ? 'none' : undefined} style:width={colW ? `${colW}px` : undefined} style:margin-left={i && colW ? `${plotStep}px` : undefined}>
+			<div class="cell" aria-hidden="true" style:flex={colW ? 'none' : undefined} style:width={colW ? `${colW}px` : undefined} style:margin-left={i && colW ? `${plotStep}px` : undefined}>
 				<Trajectory storyIds={[id]} {draw} {yaw} {pitch} gradients={[gradients[i]]} idle={!dragging}
 				zoom={plotZoom} shiftY={plotShift} width={colW || undefined} height={plotH || undefined} />
 			</div>
 		{/each}
+		<!-- What the plots show (Amir's wording), just under them while the pointer is over them. -->
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+		<p class="caption" onpointerdown={(e) => e.stopPropagation()}>
+			Adapted from Goodfire’s “<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener"
+				>Meandering on Manifolds</a
+			>,” {count === 1 ? 'this plot shows' : 'each plot shows'} the activations of a language model as it reads a short story.
+		</p>
 	</div>
 
 	<div class="foot">
@@ -697,6 +704,49 @@
 
 	.plots.dragging {
 		cursor: grabbing;
+	}
+
+	/* As the week pages' caption (the footer's 0.8rem, the quieter ink), along the plots' foot (only their
+	   floor's faint grid is there, and Begin sits close below), so nothing moves when it shows; on a halo
+	   of the page's white, to read over the grid; shown while the pointer is over the plots, or its link has focus. Phones, which
+	   cannot point, have the footer's credit. */
+	.plots {
+		position: relative;
+	}
+	.caption {
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		translate: -50% 0;
+		width: min(var(--measure), 100%);
+		margin: 0;
+		text-shadow:
+			0 0 0.5em #fff,
+			0 0 0.25em #fff;
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--ink-soft);
+		text-align: center;
+		text-wrap: balance;
+		cursor: auto;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 300ms ease;
+	}
+	.caption a:not(:hover, :focus-visible) {
+		color: inherit;
+	}
+	@media (hover: hover) {
+		.plots:not(.dragging):hover .caption,
+		.caption:focus-within {
+			opacity: 1;
+			pointer-events: auto;
+		}
+	}
+	@media (hover: none) {
+		.caption {
+			display: none;
+		}
 	}
 
 	/* Two plots: two of the three columns' width (2/3 of 84rem). */

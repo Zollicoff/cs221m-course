@@ -14,20 +14,14 @@
 	/* A notebook's sections as a quiet rail on the window's left edge, as on Anthropic's articles: a small
 	   trajectory arrow for each, the one you are in longer and in the logo's colors. Pointing at an arrow names its section in
 	   a small white pill beside it. Desktop only: phones keep the navigator's sheet. */
-	/* intro: whether the page's opening is an arrow of its own (notebooks); the week pages' rail is only
-	   their bridging text's sections (Rhea), the first lit until the second is reached. */
-	let { sections, intro = true }: { sections: { id: string; label: string }[]; intro?: boolean } = $props();
+	let { sections }: { sections: { id: string; label: string }[] } = $props();
 
 	/* The page's opening (title and the text before the first section) is the rail's first arrow, named
 	   Introduction though no heading says so (as on Anthropic's articles), so one arrow is always the one
 	   you are on, from the moment you arrive. */
 	const INTRO = '';
-	const entries = $derived(intro ? [{ id: INTRO, label: 'Introduction' }, ...sections] : sections);
-	const first = $derived(intro ? INTRO : (sections[0]?.id ?? INTRO));
+	const entries = $derived([{ id: INTRO, label: 'Introduction' }, ...sections]);
 	let active: string = $state(INTRO);
-	$effect.pre(() => {
-		if (!active) active = first;
-	});
 	const uid = $props.id();
 
 	onMount(() => {
@@ -40,7 +34,7 @@
 				// navigator marks sections); at the very end, the last one on screen.
 				const line = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
 				const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-				let found = first;
+				let found = INTRO;
 				for (const s of sections) {
 					const top = document.getElementById(s.id)?.getBoundingClientRect().top;
 					if (top !== undefined && (top <= line || (atEnd && top < innerHeight))) found = s.id;

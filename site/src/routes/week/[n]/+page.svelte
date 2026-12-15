@@ -15,7 +15,7 @@
 </svelte:head>
 
 <!-- The bridging text's headings as the notebooks' rail (Rhea: short, but the same way to move). -->
-<NotebookToc sections={data.sections} intro={false} />
+<NotebookToc sections={data.sections} />
 
 <LeadIn
 	storyId={week.storyId}
