@@ -16,7 +16,11 @@
 	   a small white pill beside it. Desktop only: phones keep the navigator's sheet. */
 	let { sections }: { sections: { id: string; label: string }[] } = $props();
 
-	let active: string | null = $state(null);
+	/* The page's opening (title and the text before the first section) is the rail's first arrow, unnamed,
+	   as on Anthropic's articles, so one arrow is always the one you are on, from the moment you arrive. */
+	const INTRO = '';
+	const entries = $derived([{ id: INTRO, label: '' }, ...sections]);
+	let active: string = $state(INTRO);
 	const uid = $props.id();
 
 	onMount(() => {
@@ -29,7 +33,7 @@
 				// navigator marks sections); at the very end, the last one on screen.
 				const line = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
 				const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-				let found: string | null = null;
+				let found = INTRO;
 				for (const s of sections) {
 					const top = document.getElementById(s.id)?.getBoundingClientRect().top;
 					if (top !== undefined && (top <= line || (atEnd && top < innerHeight))) found = s.id;
@@ -51,10 +55,20 @@
 {#if sections.length > 1}
 	<nav class="toc" aria-label="Sections">
 		<ol>
-			{#each sections as s, i (s.id)}
+			{#each entries as s, i (s.id)}
 				{@const g = GLYPHS[i % GLYPHS.length]}
 				<li>
-					<a href={`#${s.id}`} aria-current={active === s.id ? 'location' : undefined} aria-label={s.label}>
+					<a
+						href={s.id ? `#${s.id}` : '#'}
+						aria-current={active === s.id ? 'location' : undefined}
+						aria-label={s.label || 'Introduction'}
+						onclick={s.id
+							? undefined
+							: (e) => {
+									e.preventDefault();
+									scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+								}}
+					>
 						<svg class="arrow" viewBox={`0 0 ${g.width} ${g.height}`} aria-hidden="true" focusable="false">
 							<defs>
 								<linearGradient id={`t-${uid}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={g.width} y2="0">
@@ -66,7 +80,7 @@
 							<path class="body" d={g.body} style:--hot={`url(#t-${uid}-${i})`} />
 							<path class="head" d={g.head} />
 						</svg>
-						<span class="name" aria-hidden="true">{s.label}</span>
+						{#if s.label}<span class="name" aria-hidden="true">{s.label}</span>{/if}
 					</a>
 				</li>
 			{/each}
