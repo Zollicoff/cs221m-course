@@ -21,16 +21,7 @@ export function bridgingHtml(filename: string, base = ''): string {
 	return renderBridging(src, base);
 }
 
-/** A bridging text's headings ("What we did last week"), each with the id its heading is given, for the
- *  rail beside the week page. */
-export function bridgingSections(filename: string): { id: string; label: string }[] {
-	return [...bridgingHtml(filename).matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, inner]) => ({
-		id,
-		label: inner.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trim()
-	}));
-}
-
-/** The rendering itself, for any bridging Markdown. Each heading gets an id from its words, for the rail. */
+/** The rendering itself, for any bridging Markdown. Each heading gets an id from its words, to link to. */
 export function renderBridging(src: string, base = ''): string {
 	const html = marked
 		.parse(src, { async: false })

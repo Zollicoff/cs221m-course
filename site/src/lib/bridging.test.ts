@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { bridgingHtml, bridgingSections, renderBridging } from './bridging';
+import { bridgingHtml, renderBridging } from './bridging';
 
 describe('bridgingHtml', () => {
 	it('renders headings and lecture subheadings', () => {
@@ -23,12 +23,6 @@ describe('bridgingHtml', () => {
 		);
 		expect(html).toContain('href="/cs221m-course/materials/final-project.pdf" target="_blank"');
 		expect(html).not.toContain('github.com/rkapur102/cs221m-course/blob');
-	});
-	it('lists the headings for the rail', () => {
-		expect(bridgingSections('02_week_2_to_week_3.md')).toEqual([
-			{ id: 'what-we-did-last-week', label: 'What we did last week' },
-			{ id: 'what-well-cover-this-week', label: "What we'll cover this week" }
-		]);
 	});
 	it('throws on an unknown file', () => {
 		expect(() => bridgingHtml('nope.md')).toThrow();
