@@ -9,7 +9,7 @@
 	{#each lectures as lec (lec.title)}
 		<li>
 			<!-- No space inside the label (its margins set the gaps); one space before the title, where it can wrap. -->
-			<span class="meta">{#if viewState.current === 'enrolled' && lec.num > 0}<span class="date">{lec.date}</span>{/if}<span class="num">{lectureLabel(lec)}</span></span> <span class="title">{lec.title}</span>
+			<span class="meta">{#if viewState.current === 'enrolled' && lec.num > 0}<span class="date">{lec.date}</span>{' '}{/if}<span class="num">{lectureLabel(lec)}</span></span> <span class="title">{lec.title}</span>
 		</li>
 	{/each}
 </ul>
@@ -64,7 +64,8 @@
 
 	/* Before the label, as on the schedule, which reads like a calendar (Rhea). */
 	.date {
-		margin-right: 0.5em;
+		/* With the space after it (there so the date and number read apart, aloud and when copied), 0.5em. */
+		margin-right: calc(0.5em - 0.25em);
 		font-style: italic;
 		/* The slant axis itself, for WebKit, which leaves italic upright (app.css). */
 		font-variation-settings: 'slnt' -12;

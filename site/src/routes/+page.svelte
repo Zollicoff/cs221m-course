@@ -255,9 +255,11 @@
 		margin-right: auto;
 	}
 
+	/* The text size of the description, Logistics and the FAQ around it. */
 	.contact {
 		margin-top: 0;
 		margin-bottom: 1.5rem;
+		font-size: var(--prose-size);
 	}
 
 	/* The site's link style (app.css); long addresses may break. */
