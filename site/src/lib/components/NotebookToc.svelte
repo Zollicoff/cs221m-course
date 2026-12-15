@@ -16,10 +16,11 @@
 	   a small white pill beside it. Desktop only: phones keep the navigator's sheet. */
 	let { sections }: { sections: { id: string; label: string }[] } = $props();
 
-	/* The page's opening (title and the text before the first section) is the rail's first arrow, unnamed,
-	   as on Anthropic's articles, so one arrow is always the one you are on, from the moment you arrive. */
+	/* The page's opening (title and the text before the first section) is the rail's first arrow, named
+	   Introduction though no heading says so (as on Anthropic's articles), so one arrow is always the one
+	   you are on, from the moment you arrive. */
 	const INTRO = '';
-	const entries = $derived([{ id: INTRO, label: '' }, ...sections]);
+	const entries = $derived([{ id: INTRO, label: 'Introduction' }, ...sections]);
 	let active: string = $state(INTRO);
 	const uid = $props.id();
 
@@ -61,7 +62,7 @@
 					<a
 						href={s.id ? `#${s.id}` : '#'}
 						aria-current={active === s.id ? 'location' : undefined}
-						aria-label={s.label || 'Introduction'}
+						aria-label={s.label}
 						onclick={s.id
 							? undefined
 							: (e) => {
@@ -80,7 +81,7 @@
 							<path class="body" d={g.body} style:--hot={`url(#t-${uid}-${i})`} />
 							<path class="head" d={g.head} />
 						</svg>
-						{#if s.label}<span class="name" aria-hidden="true">{s.label}</span>{/if}
+						<span class="name" aria-hidden="true">{s.label}</span>
 					</a>
 				</li>
 			{/each}
