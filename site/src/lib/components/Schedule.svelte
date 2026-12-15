@@ -276,9 +276,9 @@
 	.items > li {
 		grid-column: 1 / -1;
 		align-items: baseline;
-		/* Lecture titles at 400, a step heavier than the interface text (Chris: "the lectures are a little
-		   light"; both reviews: 370 read light beside the 500 label). */
-		font-weight: 400;
+		/* Lecture titles lead their group (type review, 12/15): the bold weight, above the readings that
+		   open under them (15px); on phones a step larger too (below). */
+		font-weight: 500;
 	}
 
 	/* Dates in italic, as on the week pages, at the label's size, in the quieter ink. */
@@ -458,18 +458,22 @@
 		padding: 0;
 		font-family: var(--font-body);
 		font-weight: var(--body-weight);
-		font-size: 1rem;
+		/* A step under the lecture titles (15px to their 17px), so a list of wrapped readings never reads as
+		   more type than the title it opens from. */
+		font-size: 0.9375rem;
 		line-height: 1.45;
 		position: relative;
 		z-index: 1;
 	}
-	/* Spacing grows level by level, letter to letter (a designer's review, after Butterick, Refactoring UI
-	   and Every Layout): 7px between the lines of one reading, one step (0.75rem) between a lecture's own
-	   parts (label, title, materials, and each reading), 1.25rem to the next lecture, more again between
-	   weeks. Each reading is trimmed to its first line's capitals and its last line's baseline, so the step
-	   is the margin itself and the list's end adds nothing to the gap before the next lecture. */
+	/* Spacing grows level by level, letter to letter (designers' reviews, after Butterick, Refactoring UI
+	   and Every Layout): about 7px between the lines of one reading, 1rem between readings (about twice
+	   that, so each reading stands apart), 1.25rem to the next lecture. Each reading is trimmed to its first
+	   line's capitals and its last line's baseline, so the margin is the gap itself. A wrapped reading's
+	   later lines hang 1em in, under its author, so each entry's start is plain. */
 	.list li {
-		margin: 0 0 var(--step);
+		margin: 0 0 1rem;
+		padding-left: 1em;
+		text-indent: -1em;
 		text-box: trim-both cap alphabetic;
 	}
 	.list li:last-child {
@@ -649,6 +653,8 @@
 		.name {
 			margin-top: var(--step);
 			padding-inline: 0;
+			/* Stacked, the title leads its lecture a step larger (17px), over 15px readings. */
+			font-size: 1.0625rem;
 		}
 		.list {
 			padding-left: 0;
