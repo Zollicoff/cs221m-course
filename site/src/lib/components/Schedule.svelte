@@ -253,6 +253,8 @@
 		grid-column: 1;
 		grid-row: 1;
 		font-family: var(--font-title);
+		font-weight: var(--title-weight);
+		font-variant-numeric: lining-nums;
 		letter-spacing: -0.01em;
 		/* One size on every screen: the lecture titles beside it do not shrink, so it never drops below them. */
 		font-size: 1.35rem;
@@ -461,8 +463,14 @@
 		position: relative;
 		z-index: 1;
 	}
+	/* Spacing grows level by level, letter to letter (a designer's review, after Butterick, Refactoring UI
+	   and Every Layout): 7px between the lines of one reading, one step (0.75rem) between a lecture's own
+	   parts (label, title, materials, and each reading), 1.25rem to the next lecture, more again between
+	   weeks. Each reading is trimmed to its first line's capitals and its last line's baseline, so the step
+	   is the margin itself and the list's end adds nothing to the gap before the next lecture. */
 	.list li {
 		margin: 0 0 var(--step);
+		text-box: trim-both cap alphabetic;
 	}
 	.list li:last-child {
 		margin-bottom: 0;
