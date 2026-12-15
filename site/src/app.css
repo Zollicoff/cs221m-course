@@ -114,12 +114,12 @@
 	   times its wide-screen size / 3.9rem. */
 	--heading-curve: min(max(4.6vw, 2.2rem + 1.5vw), 3.9rem);
 	--font-body: 'Geologica', system-ui, sans-serif;
-	/* Geologica is variable, so each role takes the weight that reads right (stroke measured against the
-	   site's earlier font, Prompt): running text 280, a touch under light; interface text (toggle,
-	   navigator and contents, schedule and week lecture titles, staff names, the subtitle, plot labels)
-	   370, the same stroke as Prompt's regular (measured); bold 500, the same as Prompt's medium. */
-	--body-weight: 280;
-	--ui-weight: 370;
+	/* Geologica in three weights (type review, 12/15: steps closer than about 100 are not seen, so they
+	   only add noise): 300 for reading (running text, readings, footer), 400 for the interface (navigator
+	   and contents, the subtitle, staff names, plot labels), 500 for emphasis (bold, labels, schedule
+	   lecture titles). */
+	--body-weight: 300;
+	--ui-weight: 400;
 	/* Third font, for small capitals only (.caps). */
 	--font-label: 'Geist Mono', ui-monospace, monospace;
 	/* Its weights, matched by stroke thickness to Geologica's (stem / cap height, measured): 640 has
