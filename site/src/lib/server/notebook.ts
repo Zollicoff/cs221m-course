@@ -140,6 +140,9 @@ interface Ctx {
 	shift: number;
 	/** Just made a Takeaways a section: what the notebook goes on to under the same section starts a new one. */
 	afterTakeaways?: boolean;
+	/** How many Takeaways headings the notebook has, and how many have been passed: only the last is a section. */
+	takeaways: number;
+	takeawaysSeen: number;
 	file: string;
 	assets: Map<string, Asset>;
 }
@@ -233,11 +236,15 @@ function renderMarkdown(src: string, ctx: Ctx): string {
 			.replace(/<[^>]+>/g, '')
 			.replace(/\s+/g, ' ')
 			.trim();
-		// Takeaways and Readings are always sections of their own, in the rail and the navigator, in every
-		// notebook (Rhea), whatever level the notebook set them at.
+		// Readings is always a section of its own, in the rail and the navigator, in every notebook (Rhea),
+		// whatever level the notebook set it at; so is the notebook's last Takeaways, the one that closes the
+		// whole notebook. The Takeaways that close each part stay under their parts.
 		// A Takeaways set mid-section (more parts follow before the next section) would otherwise gather those
 		// parts under it, so the first heading after it opens a section of its own.
-		const promoted = /^(\d+\.\s*)?(key\s+)?(takeaways|readings)$/i.test(plain);
+		const isTakeaways = /^(\d+\.\s*)?(key\s+)?takeaways$/i.test(plain);
+		if (isTakeaways) ctx.takeawaysSeen++;
+		const promoted =
+			/^(\d+\.\s*)?readings$/i.test(plain) || (isTakeaways && ctx.takeawaysSeen === ctx.takeaways);
 		if (promoted) lvl = 2;
 		else if (ctx.afterTakeaways && lvl === 3) lvl = 2;
 		ctx.afterTakeaways = promoted && /takeaways/i.test(plain);
@@ -413,7 +420,8 @@ function build(file: string): { nb: RenderedNotebook; assets: Map<string, Asset>
 	const h2 = (md.match(/^## /gm) ?? []).length;
 	const h3 = (md.match(/^### /gm) ?? []).length;
 	const shift = !/^# /m.test(md) && h2 <= 2 && h3 >= 2 ? 1 : 0;
-	const ctx: Ctx = { sections: [], ids: new Set<string>(), first: true, shift, file, assets };
+	const takeaways = (md.match(/^#{1,6} [^\n]*\btakeaways[ \t]*$/gim) ?? []).length;
+	const ctx: Ctx = { sections: [], ids: new Set<string>(), first: true, shift, file, assets, takeaways, takeawaysSeen: 0 };
 	let hasCharts = false;
 
 	cells.forEach((cell, ci) => {

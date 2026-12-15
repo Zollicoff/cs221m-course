@@ -113,9 +113,12 @@
 		text-align: center;
 	}
 
+	/* No wider than the text column (as Thinking Machines' titles; Rhea, 12/15: the same size, a narrower
+	   box), so a long title wraps into two balanced lines over the text instead of overhanging it. */
 	h1 {
 		font-size: clamp(2.6rem, 7vw, 4rem);
-		margin: 0;
+		max-width: var(--measure);
+		margin: 0 auto;
 		text-wrap: balance;
 	}
 
@@ -207,8 +210,9 @@
 		margin-top: 0;
 	}
 
-	/* Inline math too wide for a phone's line scrolls in its own line, as display math does. */
-	.md :global(:is(p, li):has(> mjx-container:not([display]))) {
+	/* Inline math too wide for a phone's line scrolls in its own line, as display math does. Paragraphs
+	   only: a list item that scrolls clips its own bullet, which sits outside its box. */
+	.md :global(p:has(> mjx-container:not([display]))) {
 		overflow-x: auto;
 		overflow-y: hidden;
 	}
