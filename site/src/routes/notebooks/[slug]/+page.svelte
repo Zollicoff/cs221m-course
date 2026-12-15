@@ -19,7 +19,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.title} | CS 221M</title>
+	<title>{nb.title ?? page.title} | CS 221M</title>
 </svelte:head>
 
 <TopBar {storyId} />
@@ -28,7 +28,7 @@
 	<!-- As a week's lead-in: the name, then the line that places it ("Lecture 3 Title" there, "Lecture 4
 	     Notebook" here), then its two ways out, stacked as the end of page buttons are. -->
 	<header>
-		<h1>{page.title}</h1>
+		<h1>{nb.title ?? page.title}</h1>
 		<p class="place"><span class="num">{lectureLabel(page.lecture)}</span> Notebook{page.label.match(/ \d+$/)?.[0] ?? ''}</p>
 		<!-- What this page is, before its ways out: quiet, as a note. -->
 		<p class="note">This is an embedded, read-only copy with saved outputs.</p>
