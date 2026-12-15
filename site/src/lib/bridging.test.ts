@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { bridgingHtml, bridgingSections, renderBridging } from './bridging';
 
 describe('bridgingHtml', () => {
-	it('renders headings and bold lecture names', () => {
+	it('renders headings and lecture subheadings', () => {
 		const html = bridgingHtml('01_week_1_to_week_2.md');
 		expect(html).toContain('<h2 id="what-we-did-last-week">What we did last week</h2>');
-		expect(html).toMatch(/<strong>Lecture 3:[^<]*<\/strong>/);
+		expect(html).toMatch(/<h3>Lecture 3:[^<]*<\/h3>/);
 	});
 	it('renders every bridging text', () => {
 		for (const f of ['00_into_week_1.md', '02_week_2_to_week_3.md', '05_out_of_week_5.md'])

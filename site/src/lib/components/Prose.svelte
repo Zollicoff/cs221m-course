@@ -24,6 +24,15 @@
 		font-size: 2rem;
 		line-height: 1.15;
 	}
+	/* A lecture within a bridging text: a small sans subheading, as the notebooks' subsections. */
+	.prose :global(h3) {
+		margin: 2.5rem 0 0.5rem;
+		font-family: var(--font-body);
+		font-size: 1.25rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		line-height: 1.3;
+	}
 	.prose > :global(:first-child) {
 		margin-top: 0;
 	}
@@ -32,6 +41,10 @@
 		.prose :global(h2) {
 			margin-top: 3rem;
 			font-size: 1.75rem;
+		}
+		.prose :global(h3) {
+			margin-top: 1.875rem;
+			font-size: 1.1875rem;
 		}
 	}
 
