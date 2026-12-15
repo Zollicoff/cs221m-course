@@ -394,7 +394,7 @@
 	.dock.held {
 		opacity: 0;
 		visibility: hidden;
-		transform: translateY(calc(100% + 1.25rem));
+		transform: translateY(calc(100% + 1.5rem));
 	}
 	.dock {
 		/* Quick, as the reference's header (about a third of a second, most of it at the start). */
@@ -411,8 +411,9 @@
 		position: fixed;
 		left: 0;
 		right: 0;
-		/* 1.25rem from the bottom, mirroring the top bar's 1.25rem from the top (TopBar padding). */
-		bottom: max(1.25rem, env(safe-area-inset-bottom));
+		/* 1.5rem from the bottom, as Notion's bar sits (24px): closer to the edge, iOS Safari 26 reads the bar
+		   as docked there and fills its toolbar with the bar's white, cutting the shadow off below it. */
+		bottom: max(1.5rem, env(safe-area-inset-bottom));
 		margin-inline: auto;
 		z-index: 20;
 		width: var(--nav-w);
