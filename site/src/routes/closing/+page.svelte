@@ -11,8 +11,8 @@
 	const g = arrowGlyph('1469084', { tame: 0, span: bestSpan('1469084') });
 	const arrow = `<svg class="signoff-arrow" viewBox="0 0 ${g.width} ${g.height}" aria-hidden="true" focusable="false"><defs><linearGradient id="signoff-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${g.width}" y2="0"><stop offset="0" stop-color="#1a1a1a"/><stop offset="0.55" stop-color="#8c1515"/><stop offset="1" stop-color="#c4652d"/></linearGradient></defs><path d="${g.body}" stroke="url(#signoff-g)"/><path d="${g.head}" stroke="#c4652d"/></svg>`;
 	const html = bridgingHtml(closing.bridging, base).replace(
-		'<p>The CS 221M Staff</p>',
-		`<p class="signoff">${arrow}The CS 221M Staff</p>`
+		'<p>CS 221M Staff</p>',
+		`<p class="signoff">${arrow}CS 221M Staff</p>`
 	);
 </script>
 

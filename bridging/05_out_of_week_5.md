@@ -6,4 +6,4 @@ In the Spring 2026 offering of the course, we continued with guest lectures. In 
 
 Thank you for going through the course materials, and good luck with your future educational ventures!
 
-The CS 221M Staff
+CS 221M Staff
