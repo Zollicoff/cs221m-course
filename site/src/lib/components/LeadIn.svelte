@@ -293,7 +293,7 @@
 		<!-- What the plot shows (Michael's and Amir's notes; Amir's wording), in small quiet text under it,
 		     arriving with the essay. -->
 		<p class="caption" class:shown={done} class:instant>
-			Adapted from Goodfire’s “<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">Meandering on Manifolds</a>,” this plot shows the activations of a language model as it reads a short story.
+			Adapted from Goodfire’s <a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">work on story trajectories</a>, this plot shows the activations of a language model as it reads a short story.
 			{#if currentWeek > weeks.length}You’ve made it to the end!{:else}You can click through the path to navigate to different weeks in the course.{/if}
 		</p>
 	</div>

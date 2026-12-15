@@ -550,9 +550,9 @@
 		<!-- What the plots show (Amir's wording), just under them while the pointer is over them. -->
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<p class="caption" onpointerdown={(e) => e.stopPropagation()}>
-			Adapted from Goodfire’s “<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener"
-				>Meandering on Manifolds</a
-			>,” {count === 1 ? 'this plot shows' : 'each plot shows'} the activations of a language model as it reads a short story.
+			Adapted from Goodfire’s <a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener"
+				>work on story trajectories</a
+			>, {count === 1 ? 'this plot shows' : 'each plot shows'} the activations of a language model as it reads a short story.
 		</p>
 	</div>
 
