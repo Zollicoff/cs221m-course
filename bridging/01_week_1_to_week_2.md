@@ -4,7 +4,7 @@ We've spent this last week dissecting a simple language model. Given tokens prod
 
 ## What we'll cover this week
 
-This week, we'll start from the outside and work our way inwards. The first lecture will give an overview of *behavioral analysis*: what we can (and can't) learn from a language models just by prompting it. The foundations of behavioral analysis (especially constructing and interpreting minimal pairs) will carry over as we start "opening the black box." In our second lecture of this week, we'll start doing exactly that, and start asking ourselves what we can (and can't) learn purely from measuring the internal activations of language models as they process different inputs.
+This week, we'll start from the outside and work our way inwards. The first lecture will give an overview of *behavioral analysis*: what we can (and can't) learn from a language model just by prompting it. The foundations of behavioral analysis (especially constructing and interpreting minimal pairs) will carry over as we start "opening the black box." In our second lecture of this week, we'll start doing exactly that, and start asking ourselves what we can (and can't) learn purely from measuring the internal activations of language models as they process different inputs.
 
 ### Lecture 3: Behavioral analysis and input attribution
 

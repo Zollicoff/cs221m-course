@@ -4,7 +4,7 @@ Last week, we systematically explored interchange interventions. *Causal mediati
 
 ## What we'll cover this week
 
-To close our the course, we'll go a little deeper into causal abstraction, and give examples of using this framework in practice. Lecture 9 on **counterfactual design** provides guidance on how to choose pairs that most effectively test a variable; we want to find pairs that change both the variable we care about as well as the counterfactual output of the model, and which cannot be explained equally well by a competing variable. In Lecture 10, we'll see how we can drop the assumption that neurons perfectly implement variables. Neurons in language models are often **polysemantic** (referrring to several unrelated concepts), so **distributed alignment search (DAS)** looks for variables along learned directions in activation space, and we will use it to test whether an intervention can change one attribute of an entity, like the country of Paris, while leaving the others intact.
+To close out the course, we'll go a little deeper into causal abstraction, and give examples of using this framework in practice. Lecture 9 on **counterfactual design** provides guidance on how to choose pairs that most effectively test a variable; we want to find pairs that change both the variable we care about as well as the counterfactual output of the model, and which cannot be explained equally well by a competing variable. In Lecture 10, we'll see how we can drop the assumption that neurons perfectly implement variables. Neurons in language models are often **polysemantic** (referring to several unrelated concepts), so **distributed alignment search (DAS)** looks for variables along learned directions in activation space, and we will use it to test whether an intervention can change one attribute of an entity, like the country of Paris, while leaving the others intact.
 
 ### Lecture 9: Designing counterfactuals
 
@@ -14,7 +14,7 @@ A big part of interpretability (as well as any science) is scientific interpreta
 
 * Describe a task in terms of **causal variables** and **structural relationships**
 * Explain the role of a **counterfactual dataset** in an interchange-intervention experiment
-* Distinguish between the three dataset roles (<V>_targeted, <V>_isolated, and random) and know what each is evidence for
+* Distinguish between the three dataset roles (`<V>_targeted`, `<V>_isolated`, and `random`) and know what each is evidence for
 * Check a dataset at the **causal-model level** before running neural interventions
 * Interpret an **IIA heatmap** as evidence about where a variable may be represented in the network
 

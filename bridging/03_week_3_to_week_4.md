@@ -1,6 +1,6 @@
 ## What we did last week
 
-Last week's overview laid out the concepts we'll be focusing on for the rest of the course: how *causal methods* help us answer questions about *why* a language model did the thing it did, by helping us simulate *counterfactual* scenarios (how a model *would've* acted had things gone a little different). They key piece to any causal analysis is an *intervention*: a way to systematically manipulate something about a language model, to understand the effect it has on its computation. As we saw, there are infinitely many interventions we can perform on a neural network, so how do we know what works, and how to understand them? This week, we'll see how interventions play a role in two causal frameworks: *causal mediation* and *causal abstraction*.
+Last week's overview laid out the concepts we'll be focusing on for the rest of the course: how *causal methods* help us answer questions about *why* a language model did the thing it did, by helping us simulate *counterfactual* scenarios (how a model *would've* acted had things gone a little differently). The key piece to any causal analysis is an *intervention*: a way to systematically manipulate something about a language model, to understand the effect it has on its computation. As we saw, there are infinitely many interventions we can perform on a neural network, so how do we know what works, and how to understand them? This week, we'll see how interventions play a role in two causal frameworks: *causal mediation* and *causal abstraction*.
 
 ## What we'll cover this week
 
