@@ -212,6 +212,17 @@ function figures(html: string, ctx: Ctx): string {
 		.replace(/(^|\n|<\/(?:p|div|ul|ol|blockquote)>)[ \t]*(<img data-tier="(\w+)"[^>]*>)[ \t]*(?=\n|$|<(?:p|div|h\d|ul|ol)\b)/g, '$1<div class="fig $3">$2</div>');
 }
 
+/** Plain text from rendered heading HTML: marked escapes ' as &#39; and so on, which the rail and the
+ *  page title show as text, so they are turned back into characters. */
+function decodeEntities(text: string): string {
+	const named: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+	return text.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e: string) =>
+		e[0] === '#'
+			? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1)))
+			: (named[e.toLowerCase()] ?? m)
+	);
+}
+
 function renderMarkdown(src: string, ctx: Ctx): string {
 	const { text, math } = protectMath(src);
 	let html = marked.parse(text, { async: false });
@@ -219,8 +230,7 @@ function renderMarkdown(src: string, ctx: Ctx): string {
 	if (ctx.first) {
 		ctx.first = false;
 		html = html.replace(/^\s*<h[1-6]>([\s\S]*?)<\/h[1-6]>\n?/, (_, inner: string) => {
-			ctx.title = inner
-				.replace(/<[^>]+>/g, '')
+			ctx.title = decodeEntities(inner.replace(/<[^>]+>/g, ''))
 				.replace(LEAD_EMOJI, '')
 				.replace(/^Lecture \d+:\s*/, '')
 				.trim();
@@ -231,9 +241,11 @@ function renderMarkdown(src: string, ctx: Ctx): string {
 		const label = inner.replace(LEAD_EMOJI, '');
 		// Notebook H1s after the title and H2s are the page's sections; H3 and below sit under them.
 		let lvl = Math.max(2, Number(level) - ctx.shift);
-		const plain = label
-			.replace(/MATHPH(\d+)X/g, (_m, i) => texText(math[Number(i)].tex))
-			.replace(/<[^>]+>/g, '')
+		const plain = decodeEntities(
+			label
+				.replace(/MATHPH(\d+)X/g, (_m, i) => texText(math[Number(i)].tex))
+				.replace(/<[^>]+>/g, '')
+		)
 			.replace(/\s+/g, ' ')
 			.trim();
 		// Readings is always a section of its own, in the rail and the navigator, in every notebook (Rhea),

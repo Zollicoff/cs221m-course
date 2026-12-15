@@ -234,7 +234,7 @@ export const weeks: Week[] = [
 			date: 'Wed. April 29',
 			// Each notebook under its own title, as its title heading has it (the schedule's Notebooks list
 			// and its page name it the same way).
-			notebooks: [{ label: 'i', title: 'Abstraction Under Translation', file: '10_causal_abstraction_ii.ipynb' },{ label: 'ii', title: 'Localizing and Disentangling High-level Concepts', file: '10_automated_causal_interpretability.ipynb' }],
+			notebooks: [{ label: 'i', title: 'Abstraction Under Translation', file: '10_causal_abstraction_ii.ipynb' },{ label: 'ii', title: 'Localizing and Disentangling High-Level Concepts', file: '10_automated_causal_interpretability.ipynb' }],
 			slides: false,
 			readings: [
 				{ authors: 'Davies et al.', year: '2023', title: 'Discovering Variable Binding Circuitry with Desiderata', url: '/materials/papers/davies2023-variable-binding.pdf' },
