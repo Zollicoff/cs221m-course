@@ -66,6 +66,8 @@
 	.date {
 		margin-right: 0.5em;
 		font-style: italic;
+		/* The slant axis itself, for WebKit, which leaves italic upright (app.css). */
+		font-variation-settings: 'slnt' -12;
 		/* The quieter ink, as the schedule's dates. */
 		color: var(--ink-soft);
 	}

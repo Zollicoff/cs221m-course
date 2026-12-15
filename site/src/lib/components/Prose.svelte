@@ -54,6 +54,8 @@
 
 	.prose :global(em) {
 		font-style: italic;
+		/* The slant axis itself, for WebKit, which leaves italic upright (app.css). */
+		font-variation-settings: 'slnt' -12;
 	}
 
 	.prose :global(ul) {

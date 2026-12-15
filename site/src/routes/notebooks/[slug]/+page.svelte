@@ -151,6 +151,8 @@
 		max-width: var(--measure);
 		font-size: 1rem;
 		font-style: italic;
+		/* The slant axis itself, for WebKit, which leaves italic upright (app.css). */
+		font-variation-settings: 'slnt' -12;
 		font-weight: var(--body-weight);
 		line-height: 1.5;
 		color: var(--ink-soft);

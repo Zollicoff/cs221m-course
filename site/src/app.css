@@ -152,6 +152,13 @@ html {
 	-webkit-tap-highlight-color: transparent;
 }
 
+/* WebKit (Safari) does not turn font-style: italic into the slant axis the @font-face maps it to, and
+   leaves italics upright; it does honor the axis set directly. So every italic sets it too (the rules
+   with font-style: italic do the same). */
+:where(em, i, cite, dfn, var) {
+	font-variation-settings: 'slnt' -12;
+}
+
 body {
 	margin: 0;
 	background: var(--bg);
