@@ -63,6 +63,17 @@
 		flex-wrap: wrap;
 		gap: 0.7rem;
 	}
+	/* A long notebook name wraps inside its pill where the column is narrower than it (phones), so the
+	   page never scrolls sideways; its lines balanced and as far apart as the label's own size allows. */
+	.buttons .btn-quiet {
+		max-width: 100%;
+		white-space: normal;
+	}
+	.buttons .label {
+		line-height: 1.5;
+		text-align: center;
+		text-wrap: balance;
+	}
 
 	/* The red label above the title, as "Lecture 7" sits beside its title on the schedule. */
 	.kicker {

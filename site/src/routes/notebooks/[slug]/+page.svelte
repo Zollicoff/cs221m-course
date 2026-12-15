@@ -313,6 +313,8 @@
 	.md :global(code) {
 		font-family: var(--font-label);
 		font-size: 0.85em;
+		/* A long name (get_mlp_neuron_activations(...)) breaks where it must on a narrow phone. */
+		overflow-wrap: anywhere;
 	}
 
 	/* A code block in the text: the same panel as a code cell. */
