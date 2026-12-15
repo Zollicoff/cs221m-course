@@ -52,12 +52,46 @@
 		};
 	});
 	afterNavigate(() => (away = false));
+
+	/* "Materials from Spring 2026" at the bar's right end (Michael and Amir: so no one takes it for a course
+	   running now, or one covering later work). Where the crumbs leave too little room it shortens to
+	   "Spring 2026", then steps away (the footer says it too), so the crumbs never wrap for it. It keeps at
+	   least 2rem from the crumbs: over twice the bar's widest space within a group (0.9rem, logo to crumbs),
+	   so it reads as apart from them. Measured against the crumbs' own width, which differs page to page. */
+	let fit: 'full' | 'short' | 'none' = $state('none');
+	let crumbsEl: HTMLElement | undefined = $state();
+	let fullEl: HTMLElement | undefined = $state();
+	let shortEl: HTMLElement | undefined = $state();
+	function place() {
+		if (!bar || !fullEl || !shortEl) return;
+		const cs = getComputedStyle(bar);
+		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		const gap = parseFloat(cs.columnGap) || 0;
+		let used = (bar.firstElementChild as HTMLElement).getBoundingClientRect().width;
+		if (crumbsEl) {
+			const items = [...crumbsEl.children];
+			used += gap + items.reduce((w, li) => w + li.getBoundingClientRect().width, 0);
+		}
+		const free = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - used - 2 * rem;
+		fit = free >= fullEl.offsetWidth ? 'full' : free >= shortEl.offsetWidth ? 'short' : 'none';
+	}
+	onMount(() => {
+		const ro = new ResizeObserver(place);
+		if (bar) ro.observe(bar);
+		document.fonts?.ready.then(place);
+		return () => ro.disconnect();
+	});
+	$effect(() => {
+		void crumbs;
+		void crumbsEl;
+		place();
+	});
 </script>
 
 <nav class="topbar" class:away class:pinned class:armed aria-label="Site" bind:this={bar}>
 	<TrajectoryLogo {storyId} />
 	{#if crumbs.length}
-		<ol class="crumbs">
+		<ol class="crumbs" bind:this={crumbsEl}>
 			{#each crumbs as c (c.label)}
 				<li>
 					{#if c.href}<a href={href(c.href)}>{c.label}</a>{:else}<span aria-current="page">{c.label}</span>{/if}
@@ -65,8 +99,9 @@
 			{/each}
 		</ol>
 	{/if}
-	<!-- Michael and Amir: so no one takes it for a course running now, or one that covers later work. -->
-	<span class="term">Spring 2026</span>
+	{#if fit !== 'none'}<span class="term">{fit === 'full' ? 'Materials from Spring 2026' : 'Spring 2026'}</span>{/if}
+	<span class="term measure" aria-hidden="true" bind:this={fullEl}>Materials from Spring 2026</span>
+	<span class="term measure" aria-hidden="true" bind:this={shortEl}>Spring 2026</span>
 </nav>
 
 <style>
@@ -130,6 +165,17 @@
 		letter-spacing: var(--label-tracking);
 		line-height: 1.25rem;
 		color: var(--ink-soft);
+		white-space: nowrap;
+	}
+
+	.term.measure {
+		position: absolute;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	/* A crumb never breaks inside itself, so its width is its own (and the label's room is measured right). */
+	.crumbs li {
+		white-space: nowrap;
 	}
 
 	.crumbs li + li::before {
