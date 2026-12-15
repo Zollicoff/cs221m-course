@@ -65,6 +65,8 @@
 			{/each}
 		</ol>
 	{/if}
+	<!-- Michael and Amir: so no one takes it for a course running now, or one that covers later work. -->
+	<span class="term">Spring 2026</span>
 </nav>
 
 <style>
@@ -115,6 +117,19 @@
 		text-transform: uppercase;
 		letter-spacing: var(--label-tracking);
 		line-height: 1.25rem;
+	}
+
+	/* At the bar's right end, in the crumbs' label type, quiet. */
+	.term {
+		margin-left: auto;
+		flex: none;
+		font-family: var(--font-label);
+		font-size: 0.75rem;
+		font-weight: var(--label-regular);
+		text-transform: uppercase;
+		letter-spacing: var(--label-tracking);
+		line-height: 1.25rem;
+		color: var(--ink-soft);
 	}
 
 	.crumbs li + li::before {
