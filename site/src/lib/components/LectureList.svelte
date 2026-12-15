@@ -9,7 +9,7 @@
 	{#each lectures as lec (lec.title)}
 		<li>
 			<!-- No space inside the label (its margins set the gaps); one space before the title, where it can wrap. -->
-			<span class="meta"><span class="num">{lectureLabel(lec)}</span>{#if viewState.current === 'enrolled' && lec.num > 0}<span class="date">{lec.date}</span>{/if}</span> <span class="title">{lec.title}</span>
+			<span class="meta">{#if viewState.current === 'enrolled' && lec.num > 0}<span class="date">{lec.date}</span>{/if}<span class="num">{lectureLabel(lec)}</span></span> <span class="title">{lec.title}</span>
 		</li>
 	{/each}
 </ul>
@@ -62,8 +62,9 @@
 		font-weight: 500;
 	}
 
+	/* Before the label, as on the schedule, which reads like a calendar (Rhea). */
 	.date {
-		margin-left: 0.5em;
+		margin-right: 0.5em;
 		font-style: italic;
 		/* The quieter ink, as the schedule's dates. */
 		color: var(--ink-soft);
