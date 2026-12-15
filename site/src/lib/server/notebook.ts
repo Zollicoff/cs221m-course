@@ -387,6 +387,7 @@ function cleanHtml(html: string): string {
 interface Cell {
 	cell_type: 'markdown' | 'code' | 'raw';
 	source: string | string[];
+	metadata?: { tags?: string[] };
 	outputs?: {
 		output_type: string;
 		name?: string;
@@ -416,6 +417,9 @@ function build(file: string): { nb: RenderedNotebook; assets: Map<string, Asset>
 	let hasCharts = false;
 
 	cells.forEach((cell, ci) => {
+		// A cell tagged colab-only (a note that only matters where the code runs, such as "this notebook is
+		// read-only") is left out of the site's copy, which says it is read-only under its title.
+		if (cell.metadata?.tags?.includes('colab-only')) return;
 		const src = join(cell.source);
 		if (cell.cell_type === 'markdown') {
 			if (src.trim()) blocks.push({ t: 'md', html: renderMarkdown(src, ctx) });
