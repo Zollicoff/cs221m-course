@@ -6,15 +6,15 @@ In this course, we will provide a broad and deep introduction to interpretabilit
 
 We'll open the first week of the course with an overview of the questions that drive mechanistic interpretability, and a discussion on how different questions address different levels of explanations. Then, we'll start with the first notebook of the course, which will provide a technical review of language models, to establish the background we'll need to introduce the methods in this course.
 
-**Lecture 1: Introduction**
+### Lecture 1: Introduction
 
 We'll open the course on a broad picture of mechanistic interpretability, bridging between questions in the cognitive sciences to questions about AI systems. This lecture will give an overview of recent research in the field, and exciting questions to ask!
 
-**Lecture 2: Review of language models**
+### Lecture 2: Review of language models
 
 The second half of this first week will provide an interactive review of language models. By visualizing the individual components that make up a transformer, we'll set ourselves up for the questions we'll pursue in this course, such as how these components contribute to the internal processes of language models.
 
-Learning Goals
+**Learning goals**
 
 * **Autoregressive nature of LMs**: language models predict tokens one at a time.
 * **The transformer architecture**: the basics of the current popular architecture for language models, including MLP and attention.
