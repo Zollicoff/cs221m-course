@@ -58,6 +58,12 @@
 		font-variation-settings: 'slnt' -12;
 	}
 
+	/* Code names in the text, as in the notebooks' text. */
+	.prose :global(code) {
+		font-family: var(--font-label);
+		font-size: 0.85em;
+	}
+
 	.prose :global(ul) {
 		margin: 0 0 1.4rem;
 		padding-left: 1.4rem;

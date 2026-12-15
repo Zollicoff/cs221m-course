@@ -413,6 +413,12 @@
 		overflow-x: auto;
 		tab-size: 4;
 	}
+	/* The code inside takes the panel's font, not the browser's own monospace for code (which also
+	   shrinks it). */
+	pre code {
+		font-family: inherit;
+		font-size: inherit;
+	}
 
 	/* A faint panel in the pills' hairline, on the text's edges. */
 	.code {
@@ -423,8 +429,9 @@
 		border-radius: 0.5rem;
 	}
 
+	/* Comments in the one quiet ink (a lighter grey fell short of readable contrast on the panel). */
 	.code :global(.c) {
-		color: rgba(26, 26, 26, 0.55);
+		color: var(--ink-soft);
 	}
 
 	.out {
