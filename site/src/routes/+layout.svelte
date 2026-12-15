@@ -40,14 +40,14 @@
 		<!-- Temporary preview: keep search engines out. -->
 		<meta name="robots" content="noindex, nofollow" />
 	{/if}
-	<!-- What a shared link shows (without these, apps picked the first staff photo): the homepage's two
-	     story plots, at the live site's address (crawlers need a full URL). -->
+	<!-- What a shared link shows (without these, apps picked the first staff photo): the homepage's first
+	     story plot alone (apps that crop to a square keep it whole), at the live site's address (crawlers need a full URL). -->
 	<meta property="og:site_name" content="CS 221M: Mechanistic Interpretability" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content="https://cs221m.github.io/og.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Two story trajectories through a language model's activations, drawn over clouds of colored points" />
+	<meta property="og:image:alt" content="A story's trajectory through a language model's activations, drawn over a cloud of colored points" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<!-- Every font the site uses, early: they block until loaded (app.css), and preloading them all
 	     means none arrives after its text is on screen (no late pop-in). About 90KB in total. -->
