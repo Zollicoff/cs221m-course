@@ -122,7 +122,7 @@
 					>{:else}{m.name}{/if}</span
 			>
 			<span class="role">
-				<span class="line first"><img class="badge" src={badges[m.org]} alt={m.org} width="14" height="14" />{first}</span>{#each more as line}<span class="line">{line}</span>{/each}
+				<span class="line first"><span class="lead"><img class="badge" src={badges[m.org]} alt={m.org} width="14" height="14" />{first}</span></span>{#each more as line}<span class="line">{line}</span>{/each}
 			</span>
 		</li>
 	{/each}
@@ -341,15 +341,17 @@
 		display: block;
 	}
 
-	/* The badge and the role's first line centered together as one line under the photo (Rhea). */
-	.first {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.3rem;
+	/* The role's words centered on their own, so both its lines share one center, with the badge hung just
+	   to the left of the first, outside the centering (Rhea). */
+	.lead {
+		position: relative;
 	}
 	.badge {
-		flex: none;
+		position: absolute;
+		right: 100%;
+		top: 50%;
+		translate: 0 -50%;
+		margin-right: 0.3rem;
 		width: auto;
 		height: 1em;
 		object-fit: contain;
