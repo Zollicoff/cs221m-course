@@ -60,6 +60,10 @@
 		width: 4rem;
 		height: 4rem;
 		flex: none;
+		/* The drawing fits a circle 72% of the box (fitCircle 0.36), inside the hover disc; out by the 14% of
+		   the box around that circle, so the drawing, not its box, starts at the page's margin, as the top
+		   bar's label on the right ends at it (Rhea). */
+		margin-left: calc(-0.14 * 4rem);
 	}
 
 	/* The same soft highlight the Back and Next arrows get on hover (app.css --soft-fill), so it reads as
