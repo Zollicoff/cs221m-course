@@ -73,7 +73,9 @@
 			used += gap + items.reduce((w, li) => w + li.getBoundingClientRect().width, 0);
 		}
 		const free = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - used - 2 * rem;
-		fit = free >= fullEl.offsetWidth ? 'full' : free >= shortEl.offsetWidth ? 'short' : 'none';
+		// Where the crumbs already say "Materials", only "Spring 2026", so the word is not said twice (Rhea).
+		const saysMaterials = crumbs.some((c) => /materials/i.test(c.label));
+		fit = !saysMaterials && free >= fullEl.offsetWidth ? 'full' : free >= shortEl.offsetWidth ? 'short' : 'none';
 	}
 	onMount(() => {
 		const ro = new ResizeObserver(place);
