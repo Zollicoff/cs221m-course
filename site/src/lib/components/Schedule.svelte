@@ -448,9 +448,11 @@
 
 	/* An open list, under its lecture, on the title's edge: the titles' size, in the body's lighter weight,
 		so the schedule's text is one size and the titles stand out by weight. Readings and notebooks alike. */
+	/* Spaced on the schedule's one step (--step, 0.75rem: the room between a title and its materials): below
+	   the materials and between readings, so a reading that wraps over lines stays clear of the next. */
 	.list {
 		list-style: none;
-		margin: 0.5rem 0 0;
+		margin: var(--step) 0 0;
 		padding: 0;
 		font-family: var(--font-body);
 		font-weight: var(--body-weight);
@@ -460,7 +462,7 @@
 		z-index: 1;
 	}
 	.list li {
-		margin: 0 0 0.375rem;
+		margin: 0 0 var(--step);
 	}
 	.list li:last-child {
 		margin-bottom: 0;
