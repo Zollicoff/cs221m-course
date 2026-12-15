@@ -4,7 +4,7 @@ import { crumbsFor } from './breadcrumbs';
 describe('crumbsFor', () => {
 	it('leads back up from each kind of page', () => {
 		expect(crumbsFor('/')).toEqual([]);
-		expect(crumbsFor('/week/2')).toEqual([{ label: 'Week 2' }]);
+		expect(crumbsFor('/week/2')).toEqual([]);
 		expect(crumbsFor('/week/2/materials/')).toEqual([{ label: 'Week 2', href: '/week/2' }, { label: 'Materials' }]);
 		expect(crumbsFor('/notebooks/probes')).toEqual([
 			{ label: 'Week 2', href: '/week/2' },
@@ -17,6 +17,7 @@ describe('crumbsFor', () => {
 			{ label: 'Topic 2', href: '/extras#topic-2' },
 			{ label: 'Notebook' }
 		]);
-		expect(crumbsFor('/closing')).toEqual([{ label: 'Closing' }]);
+		expect(crumbsFor('/closing')).toEqual([]);
+		expect(crumbsFor('/extras')).toEqual([]);
 	});
 });
