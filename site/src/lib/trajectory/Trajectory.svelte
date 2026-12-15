@@ -39,8 +39,6 @@
 		ghost?: boolean;
 		/** Marks the tip of the drawn path with a halo dot and a label, instead of the End marker. */
 		marker?: { label: string; color?: string; ring?: string };
-		/** Whether the marker shows yet: held back until the path has drawn, as the homepage's End is. */
-		markerShown?: boolean;
 		/**
 		 * Stops along the first path (fractions of its length), drawn as small dots in the frame itself so
 		 * they move exactly with the path: drawn ones in the path's color, ones still ahead as faint rings on
@@ -97,7 +95,6 @@
 		pitch = 0,
 		ghost = false,
 		marker,
-		markerShown = true,
 		stops,
 		hoverStop = -1,
 		onstops,
@@ -500,16 +497,17 @@
 			if (q.length === 0) return;
 			if (s === 0 && startHovered) mark(q[0], '#8c1515', 'Start', '#1a1a1a');
 			else mark(q[0], '#1a1a1a', 'Start');
-			if (marker) {
-				if (markerShown) tip(q[q.length - 1], marker);
-			}
-			else if (ts[s] >= 1) mark(q[q.length - 1], '#8c1515', 'End');
+			// The end marker (End, or a week page's progress marker) rides the tip as the path draws, from
+			// its first step (on the bare Start point it would cover Start's own label).
+			if (q.length < 2 && ts[s] < 1) return;
+			if (marker) tip(q[q.length - 1], marker);
+			else mark(q[q.length - 1], '#8c1515', 'End');
 		});
 	}
 
 	// Redraw whenever an input changes.
 	$effect(() => {
-		void [draw, draws, lineScale, yaw, pitch, idleYaw, showCloud, showLabels, ghost, marker, markerShown, stops, hoverStop, pulseAt, litSet, cloudColors, colors, frame, size.w, size.h, zoom, shiftY, centerDrawn, fitCircle];
+		void [draw, draws, lineScale, yaw, pitch, idleYaw, showCloud, showLabels, ghost, marker, stops, hoverStop, pulseAt, litSet, cloudColors, colors, frame, size.w, size.h, zoom, shiftY, centerDrawn, fitCircle];
 		render();
 	});
 

@@ -277,7 +277,6 @@
 				idle={!dragging}
 				ghost
 				marker={{ label: markerLabel, color: markerColor, ring: markerRing }}
-				markerShown={done}
 				stops={weekStops}
 				{hoverStop}
 				{pulseAt}
