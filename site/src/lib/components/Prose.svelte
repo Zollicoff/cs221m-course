@@ -18,6 +18,23 @@
 		margin: 0 0 1.4rem;
 	}
 
+	/* The bridging texts' headings ("What we did last week"), as the notebooks' section headings. */
+	.prose :global(h2) {
+		margin: 4rem 0 1rem;
+		font-size: 2rem;
+		line-height: 1.15;
+	}
+	.prose > :global(:first-child) {
+		margin-top: 0;
+	}
+	/* The notebooks' phone step. */
+	@media (max-width: 640px) {
+		.prose :global(h2) {
+			margin-top: 3rem;
+			font-size: 1.75rem;
+		}
+	}
+
 	.prose :global(strong) {
 		font-weight: 500;
 	}

@@ -18,6 +18,11 @@ const MATERIALS_ON_GITHUB = 'https://github.com/rkapur102/cs221m-course/blob/mai
 export function bridgingHtml(filename: string, base = ''): string {
 	const src = byName.get(filename);
 	if (src === undefined) throw new Error(`Unknown bridging text: ${filename}`);
+	return renderBridging(src, base);
+}
+
+/** The rendering itself, for any bridging Markdown. */
+export function renderBridging(src: string, base = ''): string {
 	const html = marked.parse(src, { async: false });
 	return html
 		.replaceAll(`href="${MATERIALS_ON_GITHUB}`, `href="${base}/materials/`)
