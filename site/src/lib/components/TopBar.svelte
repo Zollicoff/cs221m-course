@@ -93,7 +93,7 @@
 		align-items: center;
 		justify-content: flex-start;
 		gap: 0.9rem;
-		/* A little shorter than Anthropic's 5.25rem (Rhea): the 3.5rem logo centered with 0.625rem above and
+		/* A little shorter than Anthropic's 5.25rem (Rhea): the 4rem logo centered with 0.375rem above and
 		   below, on every screen. */
 		height: 4.75rem;
 		padding: 0 var(--gutter);
@@ -136,13 +136,8 @@
 	.crumbs [aria-current='page'] {
 		color: var(--ink);
 	}
-	/* One size everywhere and always (Rhea: the smaller one): the logo at seven eighths (3.5rem), centered
-	   in the bar. Scaled, not resized, so the drawing is not redrawn; the margin gives back the eighth it
-	   no longer fills. Once the page has moved, the bar is a plain white band, so text passes under it. */
-	.topbar :global(.logo) {
-		scale: 0.875;
-		margin: -0.25rem;
-	}
+	/* The logo at its full 4rem, one size everywhere and always (Rhea, 12/15: the bar has room for it).
+	   Once the page has moved, the bar is a plain white band, so text passes under it. */
 	.topbar.pinned {
 		background: var(--bg);
 	}
