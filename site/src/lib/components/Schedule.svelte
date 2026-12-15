@@ -171,8 +171,15 @@
 			max-content [arrow] minmax(1.5rem, 1fr) [end];
 		/* One gap between every two columns: label, title and each material are the same distance apart. */
 		column-gap: 2rem;
-		/* Where the materials go under the title: label, title and materials this far apart, letter to letter. */
-		--step: 0.75rem;
+		/* One spacing scale, letter to letter, the same at every width and in both views (Mouthwash review,
+		   12/15): each step clearly larger than the last, so each level groups. Every line is trimmed to its
+		   capitals and baseline (text-box, below), so a margin is the gap you see and no layout gets extra air
+		   from its line boxes. */
+		--step: 0.75rem; /* inside a lecture's head: label, title, materials */
+		--s-item: 1rem; /* between readings */
+		--s-block: 1.5rem; /* head to an open list, and one open list to the next */
+		--s-lecture: 2rem; /* lecture to lecture */
+		--s-week: 2rem; /* each side of the rule between weeks */
 	}
 	.weeks.dated {
 		grid-template-columns:
@@ -208,7 +215,7 @@
 		   its side padding, so its text lines up with the heading and the footer and only the tint spills into
 		   the margin. */
 		--row-pad: 0.75rem;
-		padding: 1rem var(--row-pad);
+		padding: var(--s-week) var(--row-pad);
 		margin-inline: calc(-1 * var(--row-pad));
 		color: inherit;
 		text-decoration: none;
@@ -256,9 +263,10 @@
 		font-weight: var(--title-weight);
 		font-variant-numeric: lining-nums;
 		letter-spacing: -0.01em;
-		/* One size on every screen: the lecture titles beside it do not shrink, so it never drops below them. */
-		font-size: 1.35rem;
-		line-height: 1.3;
+		/* One size on every screen, a step over the lecture titles (Rhea: a little bigger). */
+		font-size: 1.5rem;
+		line-height: 1.2;
+		text-box: trim-both cap alphabetic;
 	}
 
 	.items {
@@ -267,9 +275,7 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		/* Lectures 1.25rem apart, with or without materials; a title and its materials much closer (0.375rem),
-		   so each lecture reads as one group. Fixed, at every width and height. */
-		row-gap: 1.25rem;
+		row-gap: var(--s-lecture);
 	}
 
 	/* A lecture: label and title on its first line, then its materials and any open list under the title. */
@@ -277,7 +283,7 @@
 		grid-column: 1 / -1;
 		align-items: baseline;
 		/* Lecture titles lead their group (type review, 12/15): the bold weight, above the readings that
-		   open under them (15px); on phones a step larger too (below). */
+		   open under them (15px). */
 		font-weight: 500;
 	}
 
@@ -304,9 +310,18 @@
 		white-space: nowrap;
 	}
 
+	/* 17px at every width (Rhea: one size); a long one wraps, its materials on its first line. */
 	.name {
 		grid-column: name;
 		grid-row: 1;
+		font-size: 1.0625rem;
+		line-height: 1.25;
+	}
+	/* Every line of a lecture's head trimmed to its capitals and baseline, at every width (above). */
+	.date,
+	.num,
+	.name {
+		text-box: trim-both cap alphabetic;
 	}
 	/* An open list runs under the title and the materials, on the title's left edge, and takes the width
 	   they give it: its long lines never widen their columns. */
@@ -450,11 +465,11 @@
 
 	/* An open list, under its lecture, on the title's edge: the titles' size, in the body's lighter weight,
 		so the schedule's text is one size and the titles stand out by weight. Readings and notebooks alike. */
-	/* Spaced on the schedule's one step (--step, 0.75rem: the room between a title and its materials): below
-	   the materials and between readings, so a reading that wraps over lines stays clear of the next. */
+	/* A block's space under the lecture's head, and the same between two open lists (notebooks, then
+	   readings), so each reads as its own. */
 	.list {
 		list-style: none;
-		margin: var(--step) 0 0;
+		margin: var(--s-block) 0 0;
 		padding: 0;
 		font-family: var(--font-body);
 		font-weight: var(--body-weight);
@@ -465,13 +480,11 @@
 		position: relative;
 		z-index: 1;
 	}
-	/* Spacing grows level by level, letter to letter (designers' reviews, after Butterick, Refactoring UI
-	   and Every Layout): about 7px between the lines of one reading, 1rem between readings (about twice
-	   that, so each reading stands apart), 1.25rem to the next lecture. Each reading is trimmed to its first
+	/* About 7px between the lines of one reading, 1rem between readings. Each reading is trimmed to its first
 	   line's capitals and its last line's baseline, so the margin is the gap itself. A wrapped reading's
 	   later lines hang 1em in, under its author, so each entry's start is plain. */
 	.list li {
-		margin: 0 0 1rem;
+		margin: 0 0 var(--s-item);
 		padding-left: 1em;
 		text-indent: -1em;
 		text-box: trim-both cap alphabetic;
@@ -493,7 +506,9 @@
 		display: inline-flex;
 		align-items: center;
 		align-self: start;
-		height: 1lh;
+		/* As tall as the title's capitals (the head is trimmed to them), the arrow centered on them. */
+		font-size: 1.0625rem;
+		height: 1cap;
 		justify-self: end;
 		/* The quieter ink at rest, as every small icon; red on hover, as the materials. */
 		color: var(--ink-soft);
@@ -535,18 +550,13 @@
 		.list {
 			padding-inline: 0;
 		}
-		/* Title and materials one even step apart, baseline to capitals: the title trimmed at its baseline
-		   (text-box; its top untrimmed, so it still lines up with the week and the label). */
-		.name {
-			text-box: trim-end alphabetic;
-		}
 		.mats {
 			grid-column: name;
 			grid-row: 2;
 			display: flex;
 			flex-wrap: wrap;
 			column-gap: 1.25rem;
-			row-gap: 0.5rem;
+			row-gap: var(--step);
 			margin-top: var(--step);
 		}
 		/* In a row under the title the gaps are smaller: the tail back in the word's width (taking back the
@@ -582,16 +592,13 @@
 		.weeks.dated :is(.name, .list) {
 			padding-inline: 0;
 		}
-		:where(.weeks.dated) .name {
-			text-box: trim-end alphabetic;
-		}
 		.weeks.dated .mats {
 			grid-column: name;
 			grid-row: 2;
 			display: flex;
 			flex-wrap: wrap;
 			column-gap: 1.25rem;
-			row-gap: 0.5rem;
+			row-gap: var(--step);
 			margin-top: var(--step);
 		}
 		.weeks.dated .tail {
@@ -621,7 +628,7 @@
 		}
 		.row {
 			--row-pad: 0.5rem;
-			row-gap: 0.75rem;
+			row-gap: var(--s-block);
 		}
 		.week {
 			grid-column: 1;
@@ -631,7 +638,7 @@
 			grid-row: 2;
 			display: flex;
 			flex-direction: column;
-			gap: 1.25rem;
+			gap: var(--s-lecture);
 		}
 		.items > li {
 			display: flex;
@@ -644,17 +651,10 @@
 		.list {
 			flex-basis: 100%;
 		}
-		/* Label, title and materials one even step apart, letter to letter: each line trimmed to its capitals
-		   and baseline (text-box), so the step is the margin itself. */
-		.num,
-		.name {
-			text-box: trim-both cap alphabetic;
-		}
+		/* Date and label on one line, then the title and materials, one step apart, letter to letter. */
 		.name {
 			margin-top: var(--step);
 			padding-inline: 0;
-			/* Stacked, the title leads its lecture a step larger (17px), over 15px readings. */
-			font-size: 1.0625rem;
 		}
 		.list {
 			padding-left: 0;
@@ -664,7 +664,7 @@
 			display: flex;
 			flex-wrap: wrap;
 			column-gap: 1.25rem;
-			row-gap: 0.5rem;
+			row-gap: var(--step);
 			margin-top: var(--step);
 			position: relative;
 			z-index: 1;
