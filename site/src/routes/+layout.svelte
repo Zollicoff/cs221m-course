@@ -42,7 +42,7 @@
 	{/if}
 	<!-- Every font the site uses, early: they block until loaded (app.css), and preloading them all
 	     means none arrives after its text is on screen (no late pop-in). About 90KB in total. -->
-	{#each ['Forum-Regular', 'Geologica-Variable', 'GeistMono-Variable'] as font (font)}
+	{#each ['Playfair-Variable', 'Geologica-Variable', 'GeistMono-Variable'] as font (font)}
 		<link rel="preload" href={href(`/fonts/${font}.woff2`)} as="font" type="font/woff2" crossorigin="anonymous" />
 	{/each}
 </svelte:head>

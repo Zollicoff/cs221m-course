@@ -7,7 +7,7 @@
 	import { href } from '../lib/paths';
 
 	// Every error the site can show (a page that does not exist, or one that failed to load), set like the
-	// site's other pages: the top bar, a small capitals label, a Forum title, a line of body text, and one
+	// site's other pages: the top bar, a small capitals label, a title in the title font, a line of body text, and one
 	// pill back to the homepage, where the course starts.
 	const missing = $derived(page.status === 404);
 	const title = $derived(missing ? 'Page not found' : 'Something went wrong');

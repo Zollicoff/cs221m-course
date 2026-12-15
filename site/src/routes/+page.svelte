@@ -173,10 +173,10 @@
 		margin: 0 auto;
 		padding-top: var(--section-gap);
 		/* A jump lands every heading's capitals 1rem from the top, as on Course description (whose heading is
-		   trimmed to its capitals): cancel the gap above the heading and the room Forum keeps above its capitals
-		   (0.18 of the heading's size). */
+		   trimmed to its capitals): cancel the gap above the heading and the room the title font keeps above
+		   its capitals (--title-cap-room of the heading's size, app.css). */
 		--h2-size: max(calc(2.4 * 0.75rem), calc(var(--heading-curve) * 2.4 / 3.9));
-		scroll-margin-top: calc(1rem - var(--section-gap) - 0.18 * var(--h2-size));
+		scroll-margin-top: calc(1rem - var(--section-gap) - var(--title-cap-room) * var(--h2-size));
 		transition:
 			opacity 700ms ease,
 			transform 700ms ease;

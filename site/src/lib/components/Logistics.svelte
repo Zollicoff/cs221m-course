@@ -51,9 +51,9 @@
 		scroll-margin-top: calc(1rem - (var(--prose-leading) - 0.69) * 0.5em);
 	}
 
-	/* Headings are in Forum, which keeps less room above its capitals (0.18 of its size, as for the section headings). */
+	/* Headings are in the title font, which keeps some room above its capitals (--title-cap-room, app.css). */
 	h3[id] {
-		scroll-margin-top: calc(1rem - 0.18em);
+		scroll-margin-top: calc(1rem - var(--title-cap-room) * 1em);
 	}
 
 	.facts {

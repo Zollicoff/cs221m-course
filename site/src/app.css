@@ -1,9 +1,11 @@
 /* Every font is preloaded (see +layout.svelte) and blocks until it arrives, so text never shows in a
    stand-in font first and then swaps (no flicker in style or size). They are small and self-hosted. */
+/* The title font (12/15, in place of Forum): Playfair 2, variable in weight and optical size (its letters
+   adjust to the size they are set at), OFL. */
 @font-face {
-	font-family: 'Forum';
-	src: url('/fonts/Forum-Regular.woff2') format('woff2');
-	font-weight: 400;
+	font-family: 'Playfair';
+	src: url('/fonts/Playfair-Variable.woff2') format('woff2');
+	font-weight: 300 900;
 	font-style: normal;
 	font-display: block;
 }
@@ -99,7 +101,14 @@
 	--link-offset: 0.18em;
 	--link-ease: 150ms ease;
 
-	--font-title: 'Forum', Georgia, serif;
+	/* The title font, at one weight everywhere it appears (page and section titles, the homepage title,
+	   the schedule's week names): size alone sets the hierarchy, as with Forum before it. Per font: the
+	   homepage title's length in ems on one line (Hero), and the room the font keeps above its capitals at
+	   the headings' 1.15 line height, in ems (jump landings). */
+	--font-title: 'Playfair', Georgia, serif;
+	--title-weight: 600;
+	--title-ems: 11.27;
+	--title-cap-room: 0.238;
 	/* One size curve for every heading, so they all scale at the same pace: 4.6% of the width on wide
 	   screens (3.9rem at most), easing to 2.2rem + 1.5vw as it narrows. A heading's size is this curve
 	   times its wide-screen size / 3.9rem. */
@@ -161,7 +170,10 @@ h1,
 h2,
 h3 {
 	font-family: var(--font-title);
-	font-weight: 400;
+	font-weight: var(--title-weight);
+	/* Playfair's numbers are old-style by default (the 3 in "Week 3" drops below the line); titles use its
+	   lining figures, which sit on the line at capital height. */
+	font-variant-numeric: lining-nums;
 	line-height: 1.15;
 	/* Display type sits a little tighter (Chris: "display types tend to be closer"). */
 	letter-spacing: -0.01em;

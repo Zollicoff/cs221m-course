@@ -381,20 +381,28 @@
 	const WRAP_AHEAD = 140;
 	let titleModel: { ems: number[]; wraps: number[] } | null = null;
 	// The title on one line spans at most the reading column (--measure, 43.75rem = 700px): its size stops
-	// where that line would reach 700px (it is 10.80em long in Forum at its tracking; 10.83 leaves a hair of
-	// room). At the 3.9rem ceiling it is about 674px.
+	// where that line would reach 700px (--title-ems, app.css: its length in ems in the title font, with a
+	// hair of room).
 	const TITLE_LINE = 'Mechanistic Interpretability';
 	const MEASURE = 43.75;
-	const TITLE_EMS = 10.83;
+	function titleEms() {
+		return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--title-ems')) || 13;
+	}
 	function titleSize(w: number, rem: number) {
-		return Math.min(Math.max(0.046 * w, 2.2 * rem + 0.015 * w), 3.9 * rem, (MEASURE / TITLE_EMS) * rem);
+		return Math.min(Math.max(0.046 * w, 2.2 * rem + 0.015 * w), 3.9 * rem, (MEASURE / titleEms()) * rem);
 	}
 	function titleStages(rem: number): { ems: number[]; wraps: number[] } {
 		if (titleModel) return titleModel;
-		const ctx = document.createElement('canvas').getContext('2d')!;
-		ctx.font = '400 100px Forum';
-		ctx.letterSpacing = '-1px'; // the title's -0.01em, at 100px
-		const em = (t: string) => ctx.measureText(t).width / 100;
+		// Measured in the page itself, in the title's own font, weight and tracking (its optical size follows
+		// the size, so at a typical title size, 60px).
+		const probe = document.createElement('span');
+		probe.style.cssText =
+			'position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--font-title);font-weight:var(--title-weight);font-size:60px;letter-spacing:-0.01em';
+		document.body.append(probe);
+		const em = (t: string) => {
+			probe.textContent = t;
+			return probe.getBoundingClientRect().width / 60;
+		};
 		const ems = [em(TITLE_LINE), em('Interpretability')];
 		// The width at which each stage's longest line stops fitting (found by halving).
 		const wraps = ems.slice(0, -1).map((e) => {
@@ -407,8 +415,10 @@
 			}
 			return hi;
 		});
+		probe.remove();
 		const model = { ems, wraps };
-		if (document.fonts.check('400 1em Forum')) titleModel = model;
+		const family = getComputedStyle(document.documentElement).getPropertyValue('--font-title');
+		if (document.fonts.check(`600 1em ${family}`)) titleModel = model;
 		return model;
 	}
 	/** The title's height at width w, rising smoothly to the next line's over the stretch before a wrap. */
@@ -621,13 +631,13 @@
 
 	/* The title has one continuous size, so it never jumps in size; as the screen narrows its words move
 	   to the next line instead (breaks only between its words):
-	   - wide screens: 4.6% of the width up to 3.9rem, one line (10.80em, about 674px at most), never wider
+	   - wide screens: 4.6% of the width up to 3.9rem, one line (--title-ems long, at most 700px), never wider
 	     than the 700px reading column;
 	   - it never gets smaller than 2.2rem + 1.5vw (41px on a phone) and never spans more than 71% of the
-	     width, so instead of shrinking further it wraps: "Mechanistic" / "Interpretability" (5.81em),
+	     width, so instead of shrinking further it wraps: "Mechanistic" / "Interpretability",
 	     below about 695px. */
 	h1 {
-		font-size: min(var(--heading-curve), calc(var(--measure) / 10.83));
+		font-size: min(var(--heading-curve), calc(var(--measure) / var(--title-ems)));
 		letter-spacing: -0.01em;
 		max-width: min(71vw, var(--measure));
 		margin-inline: auto;
