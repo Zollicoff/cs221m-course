@@ -6,11 +6,11 @@ Last week, we systematically explored interchange interventions. *Causal mediati
 
 To close our the course, we'll go a little deeper into causal abstraction, and give examples of using this framework in practice. Lecture 9 on **counterfactual design** provides guidance on how to choose pairs that most effectively test a variable; we want to find pairs that change both the variable we care about as well as the counterfactual output of the model, and which cannot be explained equally well by a competing variable. In Lecture 10, we'll see how we can drop the assumption that neurons perfectly implement variables. Neurons in language models are often **polysemantic** (referrring to several unrelated concepts), so **distributed alignment search (DAS)** looks for variables along learned directions in activation space, and we will use it to test whether an intervention can change one attribute of an entity, like the country of Paris, while leaving the others intact.
 
-**Lecture 9: Counterfactual Design for Interchange Interventions**
+### Lecture 9: Designing counterfactuals
 
 A big part of interpretability (as well as any science) is scientific interpretation! In this lecture, we'll go into how to design an interchange-intervention experiment, and set ourselves up to interpret the results before we launch anything. Since causal abstraction enables us to encode our hypotheses as causal graphs that make explicit *counterfactual* predictions about the output of a model after an intervention, we can carefully construct a *counterfactual dataset* that includes the exact predictions we make for different variables in the algorithm. In this lecture, we'll go through several examples of setting up causal abstraction experiments that avoid confounds (or "interpretability illusions") from the get-go.
 
-Learning Goals
+**Learning goals**
 
 * Describe a task in terms of **causal variables** and **structural relationships**
 * Explain the role of a **counterfactual dataset** in an interchange-intervention experiment
@@ -18,11 +18,11 @@ Learning Goals
 * Check a dataset at the **causal-model level** before running neural interventions
 * Interpret an **IIA heatmap** as evidence about where a variable may be represented in the network
 
-**Lecture 10: Abstraction Under Translation**
+### Lecture 10: Automated causal interpretability
 
-Our last lecture in this release is on *abstraction under translation*. This lecture will revisit the theoretical foundations of causal abstraction, and introduce *Distributed Alignment Search (DAS)*, an effective supervised search for implementations of algorithms in a neural network. We'll have two notebooks for this last lecture: one that lays out the theory on a worked-out toy example, and a second one that will show us how DAS can help disentangle concepts stored in the residual stream of a model (e.g., disentangling the fact that Paris is in France from the fact that people there speak French). DAS is a useful and nuanced tool -- we hope that the lectures hitherto helped build up towards a deeper understanding of this supervised interpretability method!
+Our last lecture in this release is on *abstraction under translation*. This lecture will revisit the theoretical foundations of causal abstraction, and introduce *Distributed Alignment Search (DAS)*, an effective supervised search for implementations of algorithms in a neural network. We'll have two notebooks for this last lecture: one that lays out the theory on a worked-out toy example, and a second one that will show us how DAS can help disentangle concepts stored in the residual stream of a model (e.g., disentangling the fact that Paris is in France from the fact that people there speak French). DAS is a useful and nuanced tool, and we hope that the lectures hitherto helped build up towards a deeper understanding of this supervised interpretability method!
 
-Learning Goals
+**Learning goals**
 
 * Understand **translations between causal models** at a theoretical level
 * Connect translations to the overarching theory of causal abstraction

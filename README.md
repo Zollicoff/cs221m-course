@@ -4,6 +4,16 @@ Stanford University, Spring 2026
 
 Course website: [https://cs221m.stanford.edu/](https://cs221m.stanford.edu/)
 
+## Website
+
+The course website is a SvelteKit site in `site/`. To run it locally:
+
+```
+cd site && npm install && npm run dev
+```
+
+Then open http://localhost:5173. Build the static site with `npm run build`.
+
 ## Syllabus
 
 **Weeks 1-5**: core materials.
@@ -38,6 +48,7 @@ Course website: [https://cs221m.stanford.edu/](https://cs221m.stanford.edu/)
 | | Topic | Notebook |
 | --- | --- | --- |
 | **Extra** | Pragmatic inference and Rational Speech Acts | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/extra_rsa_pragmatics.ipynb) |
+| **Extra** | Sparse autoencoders | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/extra_sparse_autoencoders.ipynb) |
 
 ## Learning goals
 

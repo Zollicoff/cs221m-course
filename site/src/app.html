@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<link rel="icon" type="image/png" sizes="32x32" href="%sveltekit.assets%/favicon-32.png" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<script>
+			// Prerendered HTML is the self-paced view. An enrolled view chosen earlier in this tab keeps the page
+			// hidden until the app has switched views, so the wrong content never paints. Off on the dev server
+			// (hooks.server.ts), whose first compile of a page outlasts the wait and leaves it blank.
+			var hideUntilReady = true;
+			try {
+				if (hideUntilReady && sessionStorage.getItem('cs221m-view') === 'enrolled') {
+					document.documentElement.dataset.view = 'enrolled';
+					setTimeout(function () {
+						document.documentElement.dataset.ready = '';
+					}, 3000);
+				}
+			} catch (e) {}
+		</script>
+		<script>
+			// A fresh load of the homepage plays its intro: keep the page below the hero hidden until it
+			// ends (the hero clears this; a timer does too, in case the app never starts). Not when
+			// arriving at a section (#...) or with reduced motion, where there is no intro.
+			try {
+				var home = new URL('%sveltekit.assets%/', location.href).pathname.replace(/\/$/, '');
+				var here = location.pathname.replace(/\/$/, '');
+				// A reload (or a return in a new tab) that SvelteKit will put back partway down the page: no
+				// intro and no fades, so the page shows in place at once instead of waiting on the app's
+				// scripts (seconds on a phone). SvelteKit keeps each history entry's scroll in sessionStorage.
+				var landed = false;
+				try {
+					var meta = history.state && history.state['sveltekit:metadata'];
+					var info = meta && JSON.parse(sessionStorage.getItem('sveltekit:history-info') || '{}')[meta.historyIndex];
+					var landedY = info && info.scroll ? info.scroll.y : 0;
+					landed = landedY > 0;
+				} catch (e) {}
+				if (landed) document.documentElement.dataset.landed = '';
+				var still = !location.hash && !landed && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (here === home && still) {
+					document.documentElement.dataset.intro = 'playing';
+					setTimeout(function () {
+						delete document.documentElement.dataset.intro;
+					}, 6000);
+				}
+				// Arriving on the site at the homepage: the top bar and the navigator wait for the intro to
+				// finish (cleared by the hero; the timer, in case the app never starts). Not later, within the
+				// site, so navigation never vanishes under the reader. Week pages keep both bars from the start.
+				if (still && here === home) {
+					document.documentElement.dataset.entering = '';
+					setTimeout(function () {
+						delete document.documentElement.dataset.entering;
+					}, 6000);
+				}
+			} catch (e) {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+		<script>
+			// Back to the reader's place as soon as the page exists, before the app's scripts arrive (SvelteKit
+			// restores it again when it starts).
+			try {
+				if (window.landedY > 0) {
+					history.scrollRestoration = 'manual';
+					scrollTo(0, window.landedY);
+				}
+			} catch (e) {}
+		</script>
+	</body>
+</html>
