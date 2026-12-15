@@ -138,6 +138,8 @@ interface Ctx {
 	title?: string;
 	/** Levels to lift every heading by, where the notebook set its sections one level down (### under a ## title). */
 	shift: number;
+	/** Just made a Takeaways a section: what the notebook goes on to under the same section starts a new one. */
+	afterTakeaways?: boolean;
 	file: string;
 	assets: Map<string, Asset>;
 }
@@ -225,12 +227,20 @@ function renderMarkdown(src: string, ctx: Ctx): string {
 	html = html.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_, level: string, inner: string) => {
 		const label = inner.replace(LEAD_EMOJI, '');
 		// Notebook H1s after the title and H2s are the page's sections; H3 and below sit under them.
-		const lvl = Math.max(2, Number(level) - ctx.shift);
+		let lvl = Math.max(2, Number(level) - ctx.shift);
 		const plain = label
 			.replace(/MATHPH(\d+)X/g, (_m, i) => texText(math[Number(i)].tex))
 			.replace(/<[^>]+>/g, '')
 			.replace(/\s+/g, ' ')
 			.trim();
+		// Takeaways and Readings are always sections of their own, in the rail and the navigator, in every
+		// notebook (Rhea), whatever level the notebook set them at.
+		// A Takeaways set mid-section (more parts follow before the next section) would otherwise gather those
+		// parts under it, so the first heading after it opens a section of its own.
+		const promoted = /^(\d+\.\s*)?(key\s+)?(takeaways|readings)$/i.test(plain);
+		if (promoted) lvl = 2;
+		else if (ctx.afterTakeaways && lvl === 3) lvl = 2;
+		ctx.afterTakeaways = promoted && /takeaways/i.test(plain);
 		let id = slugify(plain) || 'section';
 		while (ctx.ids.has(id)) id += '-';
 		ctx.ids.add(id);
