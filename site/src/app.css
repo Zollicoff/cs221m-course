@@ -159,6 +159,13 @@ html {
 	font-variation-settings: 'slnt' -12;
 }
 
+/* One focus ring everywhere: the cardinal outline the buttons and pills use, for text links, crumbs and
+   the rail too (they had the browser's blue). Zero specificity, so a component's own ring still wins. */
+:where(a, button, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--cardinal);
+	outline-offset: 2px;
+}
+
 body {
 	margin: 0;
 	background: var(--bg);

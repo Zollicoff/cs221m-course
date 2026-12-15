@@ -287,7 +287,7 @@
 			/>
 		</div>
 		<!-- The week markers as links for keyboards and screen readers (the plot draws them for the eye). -->
-		<nav class="visually-hidden" aria-label="Weeks">
+		<nav class="week-links" aria-label="Weeks">
 			{#each weekStops.filter((st) => st.to) as st (st.week)}<a href={href(st.to)}>{st.week === 0 ? 'Home' : st.label}</a>{/each}
 		</nav>
 		<!-- What the plot shows (Michael's and Amir's notes; Amir's wording), in small quiet text under it,
@@ -347,7 +347,12 @@
 		cursor: grabbing;
 	}
 
-	.visually-hidden {
+	/* Each link hidden until it has focus (not the list: a hidden list would clip the focused one too, so
+	   tabbing landed on links no one could see). */
+	.week-links {
+		position: absolute;
+	}
+	.week-links a:not(:focus) {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -357,9 +362,10 @@
 		white-space: nowrap;
 	}
 
-	.visually-hidden a:focus {
+	.week-links a:focus {
 		/* Seen while tabbing through them. */
 		position: fixed;
+		z-index: 30;
 		top: 1rem;
 		left: 50%;
 		transform: translateX(-50%);

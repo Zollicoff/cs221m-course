@@ -159,7 +159,11 @@
 		if (open) {
 			dragY = 0;
 			await tick();
-			(card?.querySelector<HTMLElement>('[aria-current="location"]') ?? card?.querySelector<HTMLElement>('[aria-current="page"]'))?.scrollIntoView({ block: 'center' });
+			const here = card?.querySelector<HTMLElement>('[aria-current="location"]') ?? card?.querySelector<HTMLElement>('[aria-current="page"]');
+			here?.scrollIntoView({ block: 'center' });
+			// Into the contents, at the page you are on, so a keyboard carries on from there (the bar
+			// behind it is inert while it is open, so focus would otherwise fall to the page).
+			(here ?? card?.querySelector<HTMLElement>('a'))?.focus({ preventScroll: true });
 		}
 	}
 
@@ -219,7 +223,8 @@
 	function onkeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape' && open) {
 			open = false;
-			dock?.querySelector<HTMLElement>('.current')?.focus();
+			// Back to the button that opened it, once the bar is no longer inert.
+			tick().then(() => dock?.querySelector<HTMLElement>('.current')?.focus());
 			return;
 		}
 		if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
