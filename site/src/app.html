@@ -12,6 +12,12 @@
 			// (hooks.server.ts), whose first compile of a page outlasts the wait and leaves it blank.
 			var hideUntilReady = true;
 			try {
+				// A link to a part only the archive has (/#faq, /#logistics-syllabus) opens the archive view,
+				// which the self-paced homepage would otherwise leave the link with nothing to land on.
+				var homePath = new URL('%sveltekit.assets%/', location.href).pathname.replace(/\/$/, '');
+				if (location.pathname.replace(/\/$/, '') === homePath && /^#(logistics|faq)(-|$)/.test(location.hash)) {
+					sessionStorage.setItem('cs221m-view', 'enrolled');
+				}
 				if (hideUntilReady && sessionStorage.getItem('cs221m-view') === 'enrolled') {
 					document.documentElement.dataset.view = 'enrolled';
 					setTimeout(function () {
