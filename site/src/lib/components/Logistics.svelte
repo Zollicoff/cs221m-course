@@ -34,10 +34,7 @@
 	h3 {
 		margin: var(--section-gap) 0 1.25rem;
 		/* Same size as the section heading ("Logistics") above it. */
-		/* Section header: 2.4rem on wide screens, along the shared heading curve (app.css). */
-		/* Sub-heading: --wide rem on wide screens, along the shared heading curve (app.css), stopping at 75% of it. */
-		--wide: 2.4;
-		font-size: max(calc(var(--wide) * 0.75rem), calc(var(--heading-curve) * var(--wide) / 3.9));
+		font-size: var(--section-heading);
 	}
 
 	ul {

@@ -175,7 +175,7 @@
 		/* A jump lands every heading's capitals 1rem from the top, as on Course description (whose heading is
 		   trimmed to its capitals): cancel the gap above the heading and the room the title font keeps above
 		   its capitals (--title-cap-room of the heading's size, app.css). */
-		--h2-size: max(calc(2.4 * 0.75rem), calc(var(--heading-curve) * 2.4 / 3.9));
+		--h2-size: var(--section-heading);
 		scroll-margin-top: calc(1rem - var(--section-gap) - var(--title-cap-room) * var(--h2-size));
 		transition:
 			opacity 700ms ease,
@@ -241,10 +241,8 @@
 	}
 
 	h2 {
-		/* Section header: 2.4rem on wide screens, along the shared heading curve (app.css). */
-		/* Sub-heading: --wide rem on wide screens, along the shared heading curve (app.css), stopping at 75% of it. */
-		--wide: 2.4;
-		font-size: max(calc(var(--wide) * 0.75rem), calc(var(--heading-curve) * var(--wide) / 3.9));
+		/* Section header (app.css). */
+		font-size: var(--section-heading);
 		margin-bottom: 1.25rem;
 	}
 

@@ -113,6 +113,10 @@
 	   screens (3.9rem at most), easing to 2.2rem + 1.5vw as it narrows. A heading's size is this curve
 	   times its wide-screen size / 3.9rem. */
 	--heading-curve: min(max(4.6vw, 2.2rem + 1.5vw), 3.9rem);
+	/* Section headings ("Schedule", "Staff", "Logistics"): on the curve as before on phones and tablets,
+	   stopping at 2rem on wide screens (heading review, 12/15: the references keep their section headings
+	   within a few px of the week names' 1.5rem at every width; 2.4rem read as display type). */
+	--section-heading: min(2rem, max(1.8rem, var(--heading-curve) * 2.4 / 3.9));
 	--font-body: 'Geologica', system-ui, sans-serif;
 	/* Geologica in three weights (type review, 12/15: steps closer than about 100 are not seen, so they
 	   only add noise): 350 for reading (Rhea, 12/15: 300 read thin) (running text, readings, footer), 400 for the interface (navigator

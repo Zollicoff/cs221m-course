@@ -53,10 +53,9 @@
 
 	h2 {
 		margin: 0 0 0.8rem;
-		/* Lecture heading: 1.7rem on wide screens, along the shared heading curve (app.css), stopping at 1.5rem
-		   on phones (a long title wraps there instead of shrinking further). */
-		--wide: 1.7;
-		font-size: max(1.5rem, calc(var(--heading-curve) * var(--wide) / 3.9));
+		/* Lecture heading: 1.5rem on every screen, the size of the schedule's week names (the same level:
+		   one item within a section; heading review, 12/15). A long title wraps. */
+		font-size: 1.5rem;
 	}
 
 	.buttons {
