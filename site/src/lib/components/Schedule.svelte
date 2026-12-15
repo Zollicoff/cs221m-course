@@ -344,14 +344,24 @@
 	.mat.rd {
 		grid-column: rd;
 	}
-	/* Nothing in this column for this lecture: a short dash in the rules' grey, at the column's center. */
+	/* Nothing in this column for this lecture: a short dash in the rules' grey, at the column's center and
+	   on the title's first line as the words beside it are (Rhea: a two-line title had it drop to the
+	   row's middle). It is set as a label with no word, its box trimmed to the labels' capitals and on their
+	   baseline, and the dash drawn across its middle. */
 	.none {
 		grid-row: 1;
-		align-self: center;
+		align-self: baseline;
 		justify-self: center;
+		display: inline-flex;
 		width: 0.75rem;
-		height: 1px;
-		background: var(--outline);
+		font-family: var(--font-label);
+		font-size: 0.75rem;
+		line-height: 1;
+		background: linear-gradient(var(--outline), var(--outline)) center / 100% 1px no-repeat;
+	}
+	.none::before {
+		content: '\200b';
+		text-box: trim-both cap alphabetic;
 	}
 	.none.nb {
 		grid-column: nb;
