@@ -707,8 +707,9 @@
 	}
 
 	/* As the week pages' caption (the footer's 0.8rem, the quieter ink), along the plots' foot (only their
-	   floor's faint grid is there, and Begin sits close below), so nothing moves when it shows; on a halo
-	   of the page's white, to read over the grid; shown while the pointer is over the plots, or its link has focus. Phones, which
+	   floor's faint grid is there, and Begin sits close below), so nothing moves when it shows; on a band
+	   of the page's white with no edges (it eases in from clear over 2rem above the text and 4rem at each
+	   side), so a path that runs under it fades out short of the words; shown while the pointer is over the plots, or its link has focus. Phones, which
 	   cannot point, have the footer's credit. */
 	.plots {
 		position: relative;
@@ -718,11 +719,19 @@
 		bottom: 0;
 		left: 50%;
 		translate: -50% 0;
-		width: min(var(--measure), 100%);
+		width: min(calc(var(--measure) + 8rem), 100%);
 		margin: 0;
-		text-shadow:
-			0 0 0.5em #fff,
-			0 0 0.25em #fff;
+		padding: 2rem 4rem 0.25rem;
+		background: #fff;
+		/* Eased, not straight, ramps, so the band's edge is never seen. */
+		-webkit-mask-image:
+			linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.15) 0.75rem, rgb(0 0 0 / 0.6) 1.4rem, #000 2rem),
+			linear-gradient(to right, transparent, rgb(0 0 0 / 0.6) 2.5rem, #000 4rem, #000 calc(100% - 4rem), rgb(0 0 0 / 0.6) calc(100% - 2.5rem), transparent);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.15) 0.75rem, rgb(0 0 0 / 0.6) 1.4rem, #000 2rem),
+			linear-gradient(to right, transparent, rgb(0 0 0 / 0.6) 2.5rem, #000 4rem, #000 calc(100% - 4rem), rgb(0 0 0 / 0.6) calc(100% - 2.5rem), transparent);
+		mask-composite: intersect;
 		font-size: 0.8rem;
 		line-height: 1.5;
 		color: var(--ink-soft);
