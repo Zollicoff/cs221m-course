@@ -180,7 +180,9 @@
 		white-space: nowrap;
 	}
 
-	.crumbs li + li::before {
+	/* The slash after each crumb but the last, so when the crumbs wrap (narrow phones) a line ends with one
+	   and none starts with it. */
+	.crumbs li:not(:last-child)::after {
 		content: '/';
 		margin: 0 0.5em;
 		color: rgba(26, 26, 26, 0.35);
