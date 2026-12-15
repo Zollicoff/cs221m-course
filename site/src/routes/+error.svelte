@@ -13,8 +13,8 @@
 	const title = $derived(missing ? 'Page not found' : 'Something went wrong');
 	const line = $derived(
 		missing
-			? "This page doesn't exist, or it has moved. You can return to the course home."
-			: "This page couldn't load. Try again in a moment, or return to the course home."
+			? "This page doesn't exist, or it has moved."
+			: "This page couldn't load. Try again in a moment."
 	);
 </script>
 
