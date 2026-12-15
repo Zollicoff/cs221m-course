@@ -2,6 +2,7 @@
 	import LeadIn from '#lib/components/LeadIn.svelte';
 	import LectureList from '#lib/components/LectureList.svelte';
 	import NextStep from '#lib/components/NextStep.svelte';
+	import NotebookToc from '#lib/components/NotebookToc.svelte';
 	import { progressFor, weeks } from '../../../lib/course';
 	import type { PageProps } from './$types';
 
@@ -12,6 +13,9 @@
 <svelte:head>
 	<title>Week {week.n} | CS 221M</title>
 </svelte:head>
+
+<!-- The bridging text's headings as the notebooks' rail (Rhea: short, but the same way to move). -->
+<NotebookToc sections={data.sections} />
 
 <LeadIn
 	storyId={week.storyId}
