@@ -122,7 +122,7 @@
 					>{:else}{m.name}{/if}</span
 			>
 			<span class="role">
-				<span class="line first"><span class="lead" class:hang={more.length > 0}><img class="badge" src={badges[m.org]} alt={m.org} width="14" height="14" />{first}</span></span>{#each more as line}<span class="line">{line}</span>{/each}
+				<span class="line first"><span class="lead"><img class="badge" src={badges[m.org]} alt={m.org} width="14" height="14" />{first}</span></span>{#each more as line}<span class="line">{line}</span>{/each}
 			</span>
 		</li>
 	{/each}
@@ -341,9 +341,13 @@
 		display: block;
 	}
 
-	/* A one-line role: the badge and the words centered together as one unit under the photo. A role on two
-	   lines: the words centered on their own, so both lines share one center, with the badge hung just to
-	   the left of the first, outside the centering (Rhea). */
+	/* Every line of a role centered under the photo with what is on it: the first line's badge and words
+	   as one unit (Rhea), any further line on its own. */
+	/* A flex row, so the first line is exactly one line tall (an inline unit would add room under it). */
+	.line.first {
+		display: flex;
+		justify-content: center;
+	}
 	.lead {
 		display: inline-flex;
 		align-items: center;
@@ -354,17 +358,6 @@
 		width: auto;
 		height: 1em;
 		object-fit: contain;
-	}
-	.lead.hang {
-		position: relative;
-		display: inline;
-	}
-	.hang .badge {
-		position: absolute;
-		right: 100%;
-		top: 50%;
-		translate: 0 -50%;
-		margin-right: 0.3rem;
 	}
 
 </style>
