@@ -47,15 +47,15 @@
 	     story plot alone (apps that crop to a square keep it whole), at the live site's address (crawlers need a full URL). -->
 	<meta property="og:site_name" content="CS 221M: Mechanistic Interpretability" />
 	<meta property="og:type" content="website" />
-	<!-- One plot, square, for the apps that show a link's image whole (Messages, WhatsApp, Slack); X crops
-	     to a wide shape, so it gets two plots side by side. -->
-	<meta property="og:image" content={`${origin}/og-square.png`} />
+	<!-- Week 3's plot, square, for the apps that show a link's image whole (Messages, WhatsApp, Slack); X
+	     crops to a wide shape, so it gets Weeks 2 and 4 side by side. -->
+	<meta property="og:image" content={`${origin}/og-week-3.png`} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="1200" />
-	<meta property="og:image:alt" content="A story's trajectory through a language model's activations, drawn over a cloud of colored points" />
+	<meta property="og:image:alt" content="The course's path through a language model's activations, drawn up to Week 3 over a cloud of colored points" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image" content={`${origin}/og-wide.png`} />
-	<meta name="twitter:image:alt" content="Two stories' trajectories through a language model's activations, each drawn over a cloud of colored points" />
+	<meta name="twitter:image" content={`${origin}/og-weeks-2-4.png`} />
+	<meta name="twitter:image:alt" content="The course's path through a language model's activations, drawn up to Week 2 and up to Week 4, side by side" />
 	<!-- Every font the site uses, early: they block until loaded (app.css), and preloading them all
 	     means none arrives after its text is on screen (no late pop-in). About 90KB in total. -->
 	{#each ['Playfair-Variable', 'Geologica-Variable', 'GeistMono-Variable'] as font (font)}
