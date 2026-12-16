@@ -2,6 +2,7 @@
 	import { citeEnd, lectureAnchor, lectureLabel, slidesUrl, type Lecture } from '../course';
 	import { notebookPages } from '../notebooks';
 	import { href, linkHref } from '../paths';
+	import { hug } from '../hug';
 
 	let { lecture }: { lecture: Lecture } = $props();
 </script>
@@ -16,7 +17,7 @@
 	<div class="buttons">
 		{#each notebookPages.filter((p) => p.lecture === lecture) as nb}
 			<a class="btn-quiet" href={href(nb.href)}>
-				<span class="label">Notebook{nb.notebook.title ? `: ${nb.notebook.title}` : ''}</span>
+				<span class="label" use:hug>Notebook{nb.notebook.title ? `: ${nb.notebook.title}` : ''}</span>
 			</a>
 		{/each}
 		{#if lecture.slides}
@@ -64,7 +65,8 @@
 		gap: 0.7rem;
 	}
 	/* A long notebook name wraps inside its pill where the column is narrower than it (phones), so the
-	   page never scrolls sideways; its lines balanced and as far apart as the label's own size allows. */
+	   page never scrolls sideways; its lines balanced and as far apart as the label's own size allows. The
+	   pill then fits its widest line (hug.ts), so it stays a pill around its text. */
 	.buttons .btn-quiet {
 		max-width: 100%;
 		white-space: normal;
