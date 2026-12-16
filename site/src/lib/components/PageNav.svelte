@@ -144,15 +144,27 @@
 	   the first screen is the hero alone; back at the top it steps away again. */
 	const HOLD_UNTIL_REM = 3;
 	let nearTop = $state(true);
-	const held = $derived(path === '/' && nearTop && !open);
+	/* Scrolled into the footer, the bar steps away too (as Notion's does), so it never sits over the credits.
+	   Only where the footer starts below the first screen: on a page short enough to show it from the start,
+	   the bar would otherwise never appear. */
+	let atFooter = $state(false);
+	const held = $derived(((path === '/' && nearTop) || atFooter) && !open);
 	function trackTop() {
 		nearTop = window.scrollY < HOLD_UNTIL_REM * parseFloat(getComputedStyle(document.documentElement).fontSize);
+		const footer = document.querySelector('.site-footer');
+		const top = footer?.getBoundingClientRect().top ?? Infinity;
+		atFooter = top < window.innerHeight && top + window.scrollY > window.innerHeight;
 	}
 	onMount(() => {
 		trackTop();
 		window.addEventListener('scroll', trackTop, { passive: true });
-		return () => window.removeEventListener('scroll', trackTop);
+		window.addEventListener('resize', trackTop, { passive: true });
+		return () => {
+			window.removeEventListener('scroll', trackTop);
+			window.removeEventListener('resize', trackTop);
+		};
 	});
+	afterNavigate(() => trackTop());
 
 	async function toggle() {
 		open = !open;
