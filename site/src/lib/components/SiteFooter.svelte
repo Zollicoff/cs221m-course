@@ -36,7 +36,7 @@
 			<p class="credit">
 				Trajectory visuals are adapted from Goodfire’s
 				“<a href="https://www.goodfire.com/research/stories-in-space" target="_blank" rel="noopener">Meandering on Manifolds</a>”
-				(<a href="https://arxiv.org/abs/2605.12412" target="_blank" rel="noopener">Bigelow et al., 2026</a>). Each line shows the
+				(<a href="https://arxiv.org/abs/2605.12412" target="_blank" rel="noopener">Bigelow et al., 2026</a>). Each plot shows the
 				activations of a language model as it reads a short story.
 			</p>
 			<p class="credit">
