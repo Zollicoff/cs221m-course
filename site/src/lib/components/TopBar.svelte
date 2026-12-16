@@ -207,7 +207,10 @@
 	}
 	/* The logo at its full 4rem, one size everywhere and always (Rhea, 12/15: the bar has room for it).
 	   Once the page has moved, the bar is a plain white band, so text passes under it. */
-	.topbar.pinned {
+	.topbar.pinned,
+	/* A reload put back partway down the page (marked before the first paint, app.html): white from the
+	   first frame, before the app starts, so the strip under the phone's clock never flickers. */
+	:global(html[data-landed]) .topbar {
 		background: var(--bg);
 	}
 	.topbar.away {
