@@ -161,9 +161,6 @@
 			await tick();
 			const here = card?.querySelector<HTMLElement>('[aria-current="location"]') ?? card?.querySelector<HTMLElement>('[aria-current="page"]');
 			here?.scrollIntoView({ block: 'center' });
-			// Into the contents, at the page you are on, so a keyboard carries on from there (the bar
-			// behind it is inert while it is open, so focus would otherwise fall to the page).
-			(here ?? card?.querySelector<HTMLElement>('a'))?.focus({ preventScroll: true });
 		}
 	}
 
@@ -410,9 +407,10 @@
 		   text, plus the 'Lecture N' column, its gap and the menu's padding, about 404px). */
 		--nav-w: min(25.5rem, calc(100vw - 2 * var(--gutter)));
 		--nav-h: 2.75rem;
-		/* One outline and one soft shadow for the bar, the desktop menu and the phone sheet, on every screen size. */
+		/* One outline and one soft shadow for the bar, the desktop menu and the phone sheet, on every screen size.
+		   The shadow a step darker than the site's other floating chrome (0.25), so the bar is noticed. */
 		--nav-outline: var(--chrome-outline);
-		--nav-shadow: var(--chrome-shadow);
+		--nav-shadow: var(--chrome-outline), 0 14px 28px -6px rgba(0, 0, 0, 0.33);
 		position: fixed;
 		left: 0;
 		right: 0;
