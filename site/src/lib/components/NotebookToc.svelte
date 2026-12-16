@@ -126,7 +126,8 @@
 		align-items: center;
 		width: max-content;
 		height: 1.5rem;
-		padding-left: 0.6rem;
+		/* The arrows start at the page margin, where the header's logo does. */
+		padding-left: var(--gutter);
 		text-decoration: none;
 	}
 
