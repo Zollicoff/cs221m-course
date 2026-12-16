@@ -129,11 +129,11 @@
 		cancelAutoScroll = cancel;
 	}
 
-	let dragStart: { x: number; y: number; yaw: number; pitch: number; id: number } | null = null;
+	let dragStart: { x: number; y: number; yaw: number; pitch: number; id: number; sideways: boolean } | null = null;
 
 	function onDragDown(e: PointerEvent) {
 		if (e.pointerType === 'mouse' && e.button !== 0) return;
-		dragStart = { x: e.clientX, y: e.clientY, yaw: dragYaw, pitch: dragPitch, id: e.pointerId };
+		dragStart = { x: e.clientX, y: e.clientY, yaw: dragYaw, pitch: dragPitch, id: e.pointerId, sideways: e.pointerType !== 'touch' };
 		dragging = true;
 		(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
 	}
@@ -141,8 +141,13 @@
 	function onDragMove(e: PointerEvent) {
 		if (!dragStart || e.pointerId !== dragStart.id) return;
 		dragYaw = dragStart.yaw + (e.clientX - dragStart.x) * DRAG_YAW;
-		// Touch keeps vertical swipes for scrolling, so only mouse and pen tilt the view.
-		if (e.pointerType !== 'touch') {
+		// A finger tilts the view too, once its swipe has started sideways: the browser keeps a swipe that
+		// starts up or down for scrolling the page (touch-action: pan-y), and these few moves before it
+		// takes over should not tilt.
+		const dx = Math.abs(e.clientX - dragStart.x);
+		const dy = Math.abs(e.clientY - dragStart.y);
+		if (!dragStart.sideways && dx > 8 && dx > dy) dragStart.sideways = true;
+		if (dragStart.sideways) {
 			const next = dragStart.pitch + (e.clientY - dragStart.y) * DRAG_PITCH;
 			dragPitch = Math.min(MAX_PITCH, Math.max(-MAX_PITCH, next));
 		}
