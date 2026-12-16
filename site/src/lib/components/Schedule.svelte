@@ -504,6 +504,11 @@
 	.list li:last-child {
 		margin-bottom: 0;
 	}
+	/* Notebook names are titles, not citations, so a wrapped one starts its next line at the margin. */
+	.list.notebooks li {
+		padding-left: 0;
+		text-indent: 0;
+	}
 	/* Its links take the site's link style (app.css); authors in the site's one bold weight, as on the
 	   materials pages. */
 	.list strong {
