@@ -44,6 +44,10 @@
 				away = true;
 			}
 		};
+		// A reload put back partway down the page fires no scroll, so set the band from where the page is now,
+		// and again once SvelteKit has restored the scroll position.
+		pinned = scrollY > 0;
+		requestAnimationFrame(() => (pinned = scrollY > 0));
 		addEventListener('scroll', onScroll, { passive: true });
 		addEventListener('click', onClick, true);
 		return () => {
