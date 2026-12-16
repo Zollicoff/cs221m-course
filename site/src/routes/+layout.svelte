@@ -11,6 +11,9 @@
 
 	let { children }: LayoutProps = $props();
 
+	/** Link previews need full image URLs: the preview copy's own, so it never shows the live site's. */
+	const origin = import.meta.env.VITE_NOINDEX === '1' ? 'https://rkapur102.github.io/cs221m-course' : 'https://cs221m.github.io';
+
 	onMount(() => installTapFeedback());
 
 	// A reload that lands partway down the page shows it in place, with no intro or fade (app.html marks
@@ -44,11 +47,15 @@
 	     story plot alone (apps that crop to a square keep it whole), at the live site's address (crawlers need a full URL). -->
 	<meta property="og:site_name" content="CS 221M: Mechanistic Interpretability" />
 	<meta property="og:type" content="website" />
-	<meta property="og:image" content="https://cs221m.github.io/og.png" />
+	<!-- One plot, square, for the apps that show a link's image whole (Messages, WhatsApp, Slack); X crops
+	     to a wide shape, so it gets two plots side by side. -->
+	<meta property="og:image" content={`${origin}/og-square.png`} />
 	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
+	<meta property="og:image:height" content="1200" />
 	<meta property="og:image:alt" content="A story's trajectory through a language model's activations, drawn over a cloud of colored points" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={`${origin}/og-wide.png`} />
+	<meta name="twitter:image:alt" content="Two stories' trajectories through a language model's activations, each drawn over a cloud of colored points" />
 	<!-- Every font the site uses, early: they block until loaded (app.css), and preloading them all
 	     means none arrives after its text is on screen (no late pop-in). About 90KB in total. -->
 	{#each ['Playfair-Variable', 'Geologica-Variable', 'GeistMono-Variable'] as font (font)}
