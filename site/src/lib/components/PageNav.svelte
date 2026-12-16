@@ -85,7 +85,22 @@
 		if (pinned || spyFrame) return;
 		spyFrame = requestAnimationFrame(() => {
 			spyFrame = 0;
-			const line = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize); // near the top, where a jumped-to section lands
+			// A section is reached once its top passes a line near the top, where a jumped-to section lands.
+			// On a tall window the footer (where the bar steps away) can come into view before the last
+			// section's top gets that high. Only then, over the last screen, the line slides down just far
+			// enough to reach that section a quarter screen before the footer shows.
+			const near = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+			const footer = document.querySelector('.site-footer');
+			const toFooter = footer
+				? footer.getBoundingClientRect().top - innerHeight
+				: document.documentElement.scrollHeight - innerHeight - scrollY;
+			const tops = sectionIds
+				.map((id) => document.getElementById(id)?.getBoundingClientRect().top)
+				.filter((t): t is number => t !== undefined);
+			const lastTop = tops.length ? Math.max(...tops) : -Infinity;
+			const target = lastTop - toFooter + innerHeight / 4; // where its top is, a quarter screen before
+			const slide = Math.min(1, Math.max(0, (innerHeight - toFooter) / (0.75 * innerHeight)));
+			const line = target > near ? near + (target - near) * slide : near;
 			const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
 			// By position on the page, not menu order (guest lectures, listed last, link into the schedule).
 			let found: string | null = null;
