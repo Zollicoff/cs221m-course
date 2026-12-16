@@ -126,15 +126,14 @@
 		align-items: center;
 		width: max-content;
 		height: 1.5rem;
-		/* The arrows start at the page margin, where the header's logo does. */
-		padding-left: var(--gutter);
+		padding-left: 0.6rem;
 		text-decoration: none;
 	}
 
 	/* At rest a small grey path; the section you are in a longer one, in the logo's ink to orange. */
 	.arrow {
 		display: block;
-		width: 1.6rem;
+		width: 1.8rem;
 		height: auto;
 		overflow: visible;
 		transition: width 150ms ease;
@@ -150,7 +149,7 @@
 	}
 
 	a[aria-current='location'] .arrow {
-		width: 2.1rem;
+		width: 2.5rem;
 	}
 
 	a[aria-current='location'] .body,

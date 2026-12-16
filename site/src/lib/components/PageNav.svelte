@@ -480,7 +480,7 @@
 		transition: opacity 150ms ease;
 	}
 	.arrow :global(.arrow-glyph) {
-		width: calc(var(--arrow-cell) * 0.583);
+		width: calc(var(--arrow-cell) * 0.667);
 	}
 	/* Hover with a mouse; on phones a tap lights it and it fades out just after (tap.ts), since a phone
 	   would otherwise keep :hover after the tap and leave the fill stuck on. */
