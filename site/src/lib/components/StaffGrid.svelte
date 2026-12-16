@@ -28,15 +28,15 @@
 
 	const staff: Member[] = [
 		{ name: 'Thomas Icard', role: 'Instructor', org: 'Stanford', photo: icard, url: 'https://web.stanford.edu/~icard/' },
-		{ name: 'Atticus Geiger', role: 'Instructor', org: 'Goodfire', photo: geiger, position: 'center 25%', url: 'https://atticusg.github.io/' },
-		{ name: 'Amir Zur', role: 'Instructor', org: 'Stanford', photo: zur, url: 'https://amirzur.github.io/' },
-		{ name: 'Jing Huang', role: 'Instructor', org: 'Stanford', photo: huang, url: 'https://explanare.github.io/' },
-		{ name: 'Junyi Tao', role: 'Teaching Assistant', org: 'Stanford', photo: tao, position: 'center 25%', url: 'https://www.junyitao.com/' },
-		{ name: 'Taka Yamakoshi', role: 'Teaching Assistant', org: 'Stanford', photo: yamakoshi, position: 'center 25%', url: 'https://taka-yamakoshi.github.io/' },
+		{ name: 'Atticus Geiger', role: 'Contributor', org: 'Goodfire', photo: geiger, position: 'center 25%', url: 'https://atticusg.github.io/' },
+		{ name: 'Amir Zur', role: 'Contributor', org: 'Stanford', photo: zur, url: 'https://amirzur.github.io/' },
+		{ name: 'Jing Huang', role: 'Contributor', org: 'Stanford', photo: huang, url: 'https://explanare.github.io/' },
+		{ name: 'Junyi Tao', role: 'Contributor', org: 'Stanford', photo: tao, position: 'center 25%', url: 'https://www.junyitao.com/' },
+		{ name: 'Taka Yamakoshi', role: 'Contributor', org: 'Stanford', photo: yamakoshi, position: 'center 25%', url: 'https://taka-yamakoshi.github.io/' },
 		{
 			name: 'Rhea Kapur',
-			// Two lines at every width: the badge's line short, the second "Teaching Assistant" as for the TAs.
-			role: 'Designer &\nTeaching Assistant',
+			// Two lines at every width: the badge's line short, "Contributor" on the second, as for the others.
+			role: 'Designer &\nContributor',
 			org: 'Stanford',
 			photo: kapur,
 			url: 'https://www.rheakapur.info/'
@@ -323,7 +323,7 @@
 		color: var(--muted);
 	}
 
-	/* Phones: roles one step smaller, so "Teaching Assistant" and its badge fit the narrower columns. Names
+	/* Phones: roles one step smaller, so the longest role and its badge fit the narrower columns. Names
 	   keep their size, a step above the roles, and may wrap (the rows grow to fit). */
 	@media (max-width: 30rem) {
 		li {
