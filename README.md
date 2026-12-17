@@ -31,14 +31,14 @@ Then open http://localhost:5173. Build the static site with `npm run build`.
 | **Week 4**  | Mon. April 20 | Causal mediation analysis                  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/07_causal_mediation_analysis.ipynb) |
 |             | Wed. April 22 | Theory of causal abstraction               | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/08_causal_abstraction_i.ipynb) |
 | **Week 5**  | Mon. April 27 | Designing counterfactuals                  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/09_counterfactual_design.ipynb) |
-|             | Wed. April 29 | Automated causal interpretability          | (i) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/10_causal_abstraction_ii.ipynb) (ii) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/10_automated_causal_interpretability.ipynb) |
+|             | Wed. April 29 | Automated causal interpretability          | (i) Abstraction Under Translation [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/10_causal_abstraction_ii.ipynb) (ii) Localizing and Disentangling High-Level Concepts, read-only [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rkapur102/cs221m-course/blob/main/10_automated_causal_interpretability.ipynb) |
 | **Week 6**  | Mon. May 4    | Guest lecture: Chris Potts                 | — |
 |             | Wed. May 6    | Guest lecture: Jack Merullo                | — |
 | **Week 7**  | Mon. May 11   | Guest lecture: David Bau                   | — |
 |             | Wed. May 13   | Mid-project check-in                       | — |
 | **Week 8**  | Mon. May 18   | Guest lecture: Neel Nanda                  | — |
 |             | Wed. May 20   | Guest lecture: Jing Huang                  | — |
-| **Week 9**  | Mon. May 25   | —                                          | — |
+| **Week 9**  | Mon. May 25   | No lecture (Memorial Day)                  | — |
 |             | Wed. May 27   | Guest lecture: Jack Lindsey                | — |
 | **Week 10** | Mon. June 1   | Guest lecture: Naomi Saphra                | — |
 |             | Wed. June 3   | Project presentations                      | — |
@@ -57,7 +57,7 @@ Then open http://localhost:5173. Build the static site with `npm run build`.
  - No notebook for this lecture; see the [slides](materials/01_slides.pdf)
 
 #### 2. Review of language models
- - Reviewing fundamentals of language models with an eye towards understaning their components
+ - Reviewing fundamentals of language models with an eye towards understanding their components
  - Autoregressive modeling - activations can only be affected by previous tokens
  - Residual stream, attention (moving information between tokens), and MLP (processing/recalling information)
 
@@ -73,7 +73,7 @@ Then open http://localhost:5173. Build the static site with `npm run build`.
  - No notebook for this lecture; see the [slides](materials/05_slides.pdf)
 
 #### 6. Interventions for steering activations
- - Survey different types of interventions an their respective goals
+ - Survey different types of interventions and their respective goals
  - Iterative nullspace projection for erasing information
  - Interchange interventions for localizing representations
  - Representation fine-tuning for controlling model behavior
@@ -97,8 +97,15 @@ Then open http://localhost:5173. Build the static site with `npm run build`.
  - Disentangling entity and relation in RAVEL
  - Theory of abstraction under translation
  - Walkthrough example of DAS on hierarchical equality
+ - Notebook (ii) is read-only: its figures came from training scripts that are not yet public, so read its code alongside the saved outputs
 
 #### Extra. Pragmatic inference and Rational Speech Acts
  - The Rational Speech Act model of pragmatic inference (literal listener, pragmatic speaker, pragmatic listener)
  - Testing whether language models behave like pragmatic listeners
  - Interchange interventions for targeting each step of the inference separately
+
+#### Extra. Sparse autoencoders
+ - Interpreting model components (MLP neurons, learned SAE features) through their activating examples and logit effects
+ - The superposition hypothesis as one explanation for polysemantic MLP neurons
+ - Training a sparse autoencoder to find more monosemantic features
+ - Testing SAE features causally by steering with them, and finding pretrained SAEs for larger models (Neuronpedia and SAELens)
