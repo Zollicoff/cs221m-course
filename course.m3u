@@ -1,0 +1,27 @@
+#EXTM3U
+#EXTINF:190,Intro · Course introduction
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/00.mp4
+#EXTINF:1701,01 · Explaining a black box
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/01.mp4
+#EXTINF:648,02 · Language models
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/02.mp4
+#EXTINF:573,03 · Behavior and attribution
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/03.mp4
+#EXTINF:517,04 · Probing activations
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/04.mp4
+#EXTINF:568,05 · Causal methods
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/05.mp4
+#EXTINF:516,06 · Interventions
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/06.mp4
+#EXTINF:536,07 · Causal mediation
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/07.mp4
+#EXTINF:536,08 · Causal abstraction
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/08.mp4
+#EXTINF:494,09 · Counterfactual design
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/09.mp4
+#EXTINF:678,10 · Automated interpretability
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/10.mp4
+#EXTINF:467,Extra A · Pragmatic inference
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/A.mp4
+#EXTINF:667,Extra B · Sparse autoencoders
+https://github.com/Zollicoff/cs221m-course/releases/download/companion-series-v1/B.mp4
