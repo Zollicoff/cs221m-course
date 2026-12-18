@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:03,200
+Finish this sentence. The key to the cabinets...
+
+2
+00:00:03,200 --> 00:00:05,450
+Would you say “is” or “are”?
+
+3
+00:00:05,450 --> 00:00:08,025
+One key, so the answer is “is.”
+
+4
+00:00:08,025 --> 00:00:10,900
+But how does a language model get that right?
+
+5
+00:00:10,900 --> 00:00:15,025
+Maybe it keeps track of whether the subject is singular or plural.
+
+6
+00:00:15,025 --> 00:00:20,400
+Imagine we can read that information from a pattern of numbers inside the model.
+
+7
+00:00:20,400 --> 00:00:23,050
+That pattern is called an activation.
+
+8
+00:00:23,050 --> 00:00:27,625
+Here's the catch. The model could store that information and still ignore it.
+
+9
+00:00:27,625 --> 00:00:29,825
+So let's try an intervention.
+
+10
+00:00:29,825 --> 00:00:32,900
+Run the model again, this time with two keys.
+
+11
+00:00:32,900 --> 00:00:35,350
+The keys to the cabinets are missing.
+
+12
+00:00:35,350 --> 00:00:39,750
+Save the activation at the end of that prompt, just before the verb.
+
+13
+00:00:39,750 --> 00:00:43,350
+Now go back to the original sentence, with one key.
+
+14
+00:00:43,350 --> 00:00:45,400
+Keep every word the same.
+
+15
+00:00:45,400 --> 00:00:50,625
+At the same layer and position, swap in the activation from the plural example.
+
+16
+00:00:50,625 --> 00:00:54,050
+Suppose the model now prefers “are” over “is.”
+
+17
+00:00:54,050 --> 00:00:57,700
+That switch tells us the activation influenced the choice.
+
+18
+00:00:57,700 --> 00:01:00,450
+But did we isolate grammatical number?
+
+19
+00:01:00,450 --> 00:01:05,675
+Try more noun pairs, and swap between two singular examples as a control.
+
+20
+00:01:05,675 --> 00:01:10,225
+The stronger test is whether the verb changes when we predict it should.
+
