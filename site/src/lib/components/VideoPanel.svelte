@@ -88,12 +88,13 @@
 		bind:currentTime
 		controls
 		playsinline
+		crossorigin="anonymous"
 		preload="metadata"
 		poster={asset(`${id}.jpg`)}
 		aria-label={title}
 		onerror={() => (failed = true)}
 	>
-		<source src={asset(`${id}.mp4`)} type="video/mp4" />
+		<source src={asset(`${id}.mp4`)} type="video/mp4" onerror={() => (failed = true)} />
 		<track kind="captions" srclang="en" label="English" src={asset(`${id}.vtt`)} />
 	</video>
 	{#if failed}
