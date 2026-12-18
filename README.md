@@ -14,6 +14,12 @@ cd site && npm install && npm run dev
 
 Then open http://localhost:5173. Build the static site with `npm run build`.
 
+## Companion videos
+
+Self-hosted narrated companion videos for the course overview, Lectures 1–10, and both extra topics live in `materials/videos/` (1080p MP4s, WebVTT/SRT captions, chapter metadata, poster frames, and Markdown lesson guides) and open inline on the course website alongside the slides and notebooks.
+
+These videos were created as study aids from the published course materials using original diagrams rendered with [Hyperframes](https://github.com/heygen-com/hyperframes) (with GSAP and FFmpeg) and synthetic narration generated locally with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (`af_heart`). They contain no classroom recordings. Everything is served directly from `materials/videos/` via the site's static build; set `VITE_VIDEO_BASE` at build time if hosting the video files on a separate static origin.
+
 ## Syllabus
 
 **Weeks 1-5**: core materials.
