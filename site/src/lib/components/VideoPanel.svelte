@@ -1,17 +1,25 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { clock, parseTranscript, renderGuide, videoAsset, type Cue } from '../companion';
-	import { base, linkHref } from '../paths';
+	import {
+		clock,
+		parseGuide,
+		parseTranscript,
+		videoAsset,
+		type Cue,
+		type GuideBlock,
+		type GuideInline
+	} from '../companion';
+	import { base } from '../paths';
 
 	let { id, title }: { id: string; title: string } = $props();
 
 	const configuredBase = import.meta.env.VITE_VIDEO_BASE ?? '';
-	const asset = (file: string) => linkHref(videoAsset(file, configuredBase));
+	const asset = (file: string) => videoAsset(file, configuredBase, base);
 
 	let film: HTMLVideoElement;
 	let chapters = $state<Cue[]>([]);
 	let transcript = $state<Cue[]>([]);
-	let guideHtml = $state('');
+	let guideBlocks = $state<GuideBlock[]>([]);
 	let tab = $state<'chapters' | 'transcript' | 'guide'>('chapters');
 	let query = $state('');
 	let currentTime = $state(0);
@@ -22,10 +30,11 @@
 	const timeline = $derived(tab === 'transcript' ? transcript : chapters);
 	const entries = $derived(
 		timeline
-			.map(([start, text], i) => ({
+			.map(([start, text, cueEnd], i) => ({
+				key: `${start}-${i}`,
 				start,
 				text,
-				end: timeline[i + 1]?.[0] ?? Infinity
+				end: cueEnd ?? timeline[i + 1]?.[0] ?? Infinity
 			}))
 			.filter(
 				(item) =>
@@ -51,7 +60,7 @@
 					transcript = parseTranscript(await res.text());
 				}),
 				get(`${id}.md`).then(async (res) => {
-					guideHtml = renderGuide(await res.text(), base);
+					guideBlocks = parseGuide(await res.text(), base);
 				})
 			]);
 			loading = false;
@@ -64,6 +73,7 @@
 	});
 
 	async function seek(start: number) {
+		if (!film) return;
 		film.currentTime = start;
 		try {
 			await film.play();
@@ -81,6 +91,64 @@
 		}
 	}
 </script>
+
+{#snippet renderInlines(nodes: GuideInline[])}
+	{#each nodes as node, i (i)}
+		{#if node.type === 'text'}
+			{node.text}
+		{:else if node.type === 'strong'}
+			<strong>{@render renderInlines(node.children)}</strong>
+		{:else if node.type === 'em'}
+			<em>{@render renderInlines(node.children)}</em>
+		{:else if node.type === 'del'}
+			<del>{@render renderInlines(node.children)}</del>
+		{:else if node.type === 'code'}
+			<code>{node.text}</code>
+		{:else if node.type === 'br'}
+			<br />
+		{:else if node.type === 'link'}
+			<a href={node.href} target="_blank" rel="noopener">{@render renderInlines(node.children)}</a>
+		{/if}
+	{/each}
+{/snippet}
+
+{#snippet renderBlocks(blocks: GuideBlock[])}
+	{#each blocks as block, i (i)}
+		{#if block.type === 'heading'}
+			{#if block.depth === 1}
+				<h3>{@render renderInlines(block.children)}</h3>
+			{:else if block.depth === 2}
+				<h4>{@render renderInlines(block.children)}</h4>
+			{:else}
+				<h5>{@render renderInlines(block.children)}</h5>
+			{/if}
+		{:else if block.type === 'paragraph'}
+			<p>{@render renderInlines(block.children)}</p>
+		{:else if block.type === 'inline'}
+			{@render renderInlines(block.children)}
+		{:else if block.type === 'list'}
+			{#if block.ordered}
+				<ol start={block.start}>
+					{#each block.items as item, j (j)}
+						<li>{@render renderBlocks(item)}</li>
+					{/each}
+				</ol>
+			{:else}
+				<ul>
+					{#each block.items as item, j (j)}
+						<li>{@render renderBlocks(item)}</li>
+					{/each}
+				</ul>
+			{/if}
+		{:else if block.type === 'blockquote'}
+			<blockquote>{@render renderBlocks(block.blocks)}</blockquote>
+		{:else if block.type === 'code'}
+			<pre><code>{block.text}</code></pre>
+		{:else if block.type === 'hr'}
+			<hr />
+		{/if}
+	{/each}
+{/snippet}
 
 <section aria-label="{title} video" class="companion">
 	<video
@@ -127,8 +195,8 @@
 	{/if}
 	{#if tab === 'guide'}
 		<div class="guide" role="tabpanel">
-			{#if guideHtml}
-				{@html guideHtml}
+			{#if guideBlocks.length}
+				{@render renderBlocks(guideBlocks)}
 			{:else}
 				<p class="empty">{loading ? 'Loading…' : 'Lesson guide unavailable.'}</p>
 			{/if}
@@ -136,7 +204,7 @@
 	{:else}
 		{#key tab}
 			<div class="cues" role="tabpanel">
-				{#each entries as { start, end, text } (start)}
+				{#each entries as { key, start, end, text } (key)}
 					<button
 						type="button"
 						aria-current={currentTime >= start && currentTime < end ? 'true' : undefined}
@@ -252,25 +320,60 @@
 		padding: 0.85rem 0.5rem;
 		line-height: 1.55;
 	}
-	.guide :global(h1) {
+	.guide h3,
+	.guide h4,
+	.guide h5 {
+		font-family: var(--font-title);
+		font-weight: var(--title-weight);
+		line-height: 1.25;
+	}
+	.guide h3 {
 		font-size: 1.15rem;
 		margin: 0 0 0.6rem;
 	}
-	.guide :global(h2) {
+	.guide h4 {
 		font-size: 1rem;
 		margin: 1rem 0 0.45rem;
 	}
-	.guide :global(p),
-	.guide :global(ul),
-	.guide :global(ol) {
+	.guide h5 {
+		font-size: 0.9375rem;
+		margin: 0.85rem 0 0.35rem;
+	}
+	.guide p,
+	.guide ul,
+	.guide ol,
+	.guide blockquote,
+	.guide pre {
 		margin: 0 0 0.65rem;
 	}
-	.guide :global(ul),
-	.guide :global(ol) {
+	.guide ul,
+	.guide ol {
 		padding-left: 1.25rem;
 	}
-	.guide :global(li) {
+	.guide li {
 		margin-bottom: 0.3rem;
+	}
+	.guide blockquote {
+		padding-left: 0.75rem;
+		border-left: 2px solid var(--outline);
+		color: var(--ink-soft);
+	}
+	.guide pre {
+		overflow-x: auto;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--outline);
+		border-radius: 0.4rem;
+		font-family: var(--font-label);
+		font-size: 0.8125rem;
+	}
+	.guide code {
+		font-family: var(--font-label);
+		font-size: 0.85em;
+	}
+	.guide hr {
+		border: 0;
+		border-top: 1px solid var(--outline);
+		margin: 0.85rem 0;
 	}
 	.empty {
 		margin: 0.75rem 0.5rem;

@@ -6,7 +6,7 @@
 	import ChevronUp from '@lucide/svelte/icons/chevron-up';
 	import VideoPanel from './VideoPanel.svelte';
 	import { videoAsset } from '../companion';
-	import { linkHref } from '../paths';
+	import { base } from '../paths';
 
 	let { id, title, children }: { id?: string; title: string; children?: Snippet } = $props();
 	const configuredBase = import.meta.env.VITE_VIDEO_BASE ?? '';
@@ -40,7 +40,7 @@
 			{/if}
 		</button>
 		<noscript>
-			<a href={linkHref(videoAsset(`${id}.mp4`, configuredBase))}>Watch {title}</a>
+			<a href={videoAsset(`${id}.mp4`, configuredBase, base)}>Watch {title}</a>
 		</noscript>
 	{/if}
 </div>
